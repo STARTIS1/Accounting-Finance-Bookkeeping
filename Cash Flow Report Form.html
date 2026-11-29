@@ -1,0 +1,1036 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cash Flow Report Form</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #eef1f5;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    font-size: 13px;
+}
+
+.toolbar {
+    max-width: 950px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    border-radius: 4px;
+    padding: 9px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.print-btn {
+    background: #17365d;
+    color: white;
+}
+
+.reset-btn {
+    background: #e2e7ed;
+    color: #26374b;
+}
+
+.add-btn {
+    background: #e9eff7;
+    color: #17365d;
+    border: 1px solid #ccd8e6;
+    padding: 6px 10px;
+}
+
+.remove-btn {
+    background: #f4e7e7;
+    color: #8b3030;
+    padding: 5px 8px;
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 950px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.form-container {
+    max-width: 950px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border: 1px solid #d9dfe7;
+    box-shadow: 0 4px 18px rgba(0,0,0,.06);
+}
+
+.company-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    border-bottom: 2px solid #17365d;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+}
+
+.logo-area {
+    width: 180px;
+    min-width: 150px;
+}
+
+.logo-preview {
+    width: 150px;
+    height: 90px;
+    border: 1px dashed #c7d0db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8b96a5;
+    overflow: hidden;
+    margin-bottom: 8px;
+    background: #fafbfd;
+}
+
+.logo-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.company-info {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 15px;
+}
+
+input, select, textarea {
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.company-info input {
+    border: none;
+    border-bottom: 1px solid #d6dce4;
+    padding: 7px 4px;
+    width: 100%;
+    outline: none;
+}
+
+.report-title {
+    text-align: center;
+    margin: 20px 0 24px;
+}
+
+.report-title h1 {
+    font-size: 24px;
+    color: #17365d;
+    margin: 0 0 7px;
+    letter-spacing: .5px;
+}
+
+.report-title p {
+    color: #68788b;
+    margin: 0;
+    font-size: 12px;
+}
+
+.section {
+    margin-bottom: 22px;
+}
+
+.section-heading {
+    background: #17365d;
+    color: white;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+    font-size: 11px;
+    color: #475569;
+    margin-bottom: 5px;
+}
+
+.field input, .field select, .field textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #d4dce6;
+    border-radius: 3px;
+    min-height: 33px;
+    background: white;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 65px;
+}
+
+.cash-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.cash-table th {
+    background: #edf2f7;
+    color: #304760;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 9px 7px;
+    border: 1px solid #d5dde7;
+    text-align: left;
+}
+
+.cash-table td {
+    border: 1px solid #d5dde7;
+    padding: 6px;
+    vertical-align: middle;
+}
+
+.cash-table input, .cash-table select {
+    width: 100%;
+    padding: 7px 5px;
+    border: 1px solid #e0e5ec;
+    border-radius: 2px;
+    min-width: 0;
+    background: white;
+    font-size: 11px;
+}
+
+.cash-table .amount-input {
+    text-align: right;
+}
+
+.cash-table .row-number {
+    text-align: center;
+    font-size: 11px;
+    color: #66758a;
+}
+
+.cash-table .action-cell {
+    text-align: center;
+    width: 45px;
+}
+
+.summary-box {
+    max-width: 440px;
+    margin-left: auto;
+    border: 1px solid #d5dde7;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e3e8ef;
+    gap: 15px;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-row strong {
+    color: #304760;
+}
+
+.summary-row input {
+    width: 150px;
+    text-align: right;
+    border: 1px solid #d4dce6;
+    padding: 7px;
+}
+
+.summary-row.total {
+    background: #17365d;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.summary-row.total strong {
+    color: white;
+}
+
+.summary-row.total input {
+    font-weight: bold;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.signature-box {
+    padding-top: 35px;
+    border-top: 1px solid #333;
+}
+
+.signature-box label {
+    font-size: 11px;
+    color: #555;
+}
+
+.footer-note {
+    text-align: center;
+    color: #738195;
+    font-size: 10px;
+    border-top: 1px solid #dce2e9;
+    padding-top: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width:700px) {
+    body {
+        padding: 8px;
+    }
+
+    .form-container {
+        padding: 18px 12px;
+    }
+
+    .company-header {
+        flex-direction: column;
+    }
+
+    .company-info {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .meta-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .signature-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    .cash-table {
+        min-width: 650px;
+    }
+
+    .report-title h1 {
+        font-size: 20px;
+    }
+}
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        font-size: 10px;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    .company-header {
+        break-inside: avoid;
+    }
+
+    input, textarea, select {
+        color: #000;
+        background: transparent;
+        box-shadow: none;
+        border-color: #999;
+        font-size: 10px;
+    }
+
+    input::placeholder, textarea::placeholder {
+        color: transparent !important;
+    }
+
+    .cash-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .cash-table th {
+        background: #edf2f7 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    .section-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    button {
+        display: none !important;
+    }
+
+    .summary-row.total {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .footer-note {
+        margin-top: 15px;
+    }
+}
+
+body.letter-print @page {
+    size: Letter portrait;
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="toolbar no-print">
+    <button class="print-btn" onclick="window.print()">PRINT FORM / SAVE PDF</button>
+    <button class="reset-btn" onclick="resetForm()">RESET FORM</button>
+</div>
+
+<div class="form-container">
+
+    <!-- Company Header -->
+    <div class="company-header">
+
+        <div class="logo-area">
+            <div class="logo-preview" id="logoPreview">
+                <span>Company Logo</span>
+            </div>
+
+            <input type="file" id="logoUpload" accept=".jpg,.jpeg,.png,.svg,.webp,image/*" hidden>
+
+            <button type="button" class="add-btn no-print"
+                onclick="document.getElementById('logoUpload').click()">
+                Upload Company Logo
+            </button>
+        </div>
+
+        <div class="company-info">
+            <input type="text" placeholder="Company Name" aria-label="Company Name">
+            <input type="text" placeholder="Business Address" aria-label="Business Address">
+            <input type="tel" placeholder="Phone Number" aria-label="Phone Number">
+            <input type="email" placeholder="Email Address" aria-label="Email Address">
+            <input type="url" placeholder="Website" aria-label="Website">
+            <input type="text" placeholder="Business Registration Number" aria-label="Business Registration Number">
+        </div>
+
+    </div>
+
+    <!-- Report Title -->
+    <div class="report-title">
+        <h1>Cash Flow Report</h1>
+        <p>Cash Movement Summary & Financial Position</p>
+    </div>
+
+    <!-- Report Information -->
+    <div class="section">
+        <div class="section-heading">REPORT INFORMATION</div>
+
+        <div class="meta-grid">
+            <div class="field">
+                <label>Report Number</label>
+                <input type="text" placeholder="CFR-001">
+            </div>
+
+            <div class="field">
+                <label>Reporting Period Start</label>
+                <input type="date" id="periodStart">
+            </div>
+
+            <div class="field">
+                <label>Reporting Period End</label>
+                <input type="date" id="periodEnd">
+            </div>
+
+            <div class="field">
+                <label>Report Prepared Date</label>
+                <input type="date">
+            </div>
+
+            <div class="field">
+                <label>Accounting Method</label>
+                <select>
+                    <option value="">Select Method</option>
+                    <option>Cash Basis</option>
+                    <option>Accrual Basis</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Currency</label>
+                <select id="currency">
+                <option value="USD">USD - US Dollar</option>
+                <option value="EUR">EUR - Euro</option>
+                <option value="GBP">GBP - British Pound</option>
+                <option value="PKR">PKR - Pakistani Rupee</option>
+                <option value="CAD">CAD - Canadian Dollar</option>
+                <option value="AUD">AUD - Australian Dollar</option>
+                <option value="AED">AED - UAE Dirham</option>
+                <option value="SAR">SAR - Saudi Riyal</option>
+                <option value="INR">INR - Indian Rupee</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cash Position -->
+    <div class="section">
+        <div class="section-heading">OPENING CASH POSITION</div>
+
+        <div class="meta-grid">
+            <div class="field">
+                <label>Opening Cash Balance</label>
+                <input type="number" id="openingCash" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="field">
+                <label>Cash on Hand</label>
+                <input type="number" id="cashOnHand" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="field">
+                <label>Cash in Bank</label>
+                <input type="number" id="cashInBank" min="0" step="0.01" value="0">
+            </div>
+        </div>
+    </div>
+
+    <!-- Cash Inflows -->
+    <div class="section">
+        <div class="section-heading">CASH INFLOWS (RECEIPTS)</div>
+
+        <div class="table-wrap">
+            <table class="cash-table" id="inflowTable">
+                <thead>
+                    <tr>
+                        <th style="width:35px">#</th>
+                        <th style="width:125px">Date</th>
+                        <th>Source / Description</th>
+                        <th style="width:140px">Category</th>
+                        <th style="width:125px">Amount</th>
+                        <th class="no-print action-cell">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+
+        <button class="add-btn no-print" onclick="addRow('inflowTable')">+ Add Cash Inflow</button>
+    </div>
+
+    <!-- Cash Outflows -->
+    <div class="section">
+        <div class="section-heading">CASH OUTFLOWS (PAYMENTS)</div>
+
+        <div class="table-wrap">
+            <table class="cash-table" id="outflowTable">
+                <thead>
+                    <tr>
+                        <th style="width:35px">#</th>
+                        <th style="width:125px">Date</th>
+                        <th>Payment / Description</th>
+                        <th style="width:140px">Category</th>
+                        <th style="width:125px">Amount</th>
+                        <th class="no-print action-cell">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+
+        <button class="add-btn no-print" onclick="addRow('outflowTable')">+ Add Cash Outflow</button>
+    </div>
+
+    <!-- Cash Flow Summary -->
+    <div class="section">
+        <div class="section-heading">CASH FLOW SUMMARY</div>
+
+        <div class="summary-box">
+            <div class="summary-row">
+                <strong>Total Cash Inflows</strong>
+                <span id="totalInflows">0.00</span>
+            </div>
+
+            <div class="summary-row">
+                <strong>Total Cash Outflows</strong>
+                <span id="totalOutflows">0.00</span>
+            </div>
+
+            <div class="summary-row">
+                <strong>Net Cash Flow</strong>
+                <span id="netCashFlow">0.00</span>
+            </div>
+
+            <div class="summary-row">
+                <strong>Opening Cash Balance</strong>
+                <span id="summaryOpening">0.00</span>
+            </div>
+
+            <div class="summary-row total">
+                <strong>Closing Cash Balance</strong>
+                <span id="closingCash">0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cash Flow Categories -->
+    <div class="section">
+        <div class="section-heading">CASH FLOW BY ACTIVITY</div>
+
+        <div class="meta-grid">
+            <div class="field">
+                <label>Operating Activities (Net)</label>
+                <input type="number" id="operatingCash" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="field">
+                <label>Investing Activities (Net)</label>
+                <input type="number" id="investingCash" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="field">
+                <label>Financing Activities (Net)</label>
+                <input type="number" id="financingCash" min="0" step="0.01" value="0">
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="section">
+        <div class="section-heading">NOTES & COMMENTS</div>
+
+        <div class="notes-grid">
+            <div class="field">
+                <label>Cash Flow Analysis / Explanation</label>
+                <textarea placeholder="Explain significant cash movements, trends, or unusual transactions..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Financial Recommendations / Action Plan</label>
+                <textarea placeholder="Record recommendations, cash management actions, or future plans..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signatures -->
+    <div class="section">
+        <div class="section-heading">PREPARATION & APPROVAL</div>
+
+        <div class="meta-grid">
+            <div class="field">
+                <label>Prepared By</label>
+                <input type="text" placeholder="Name">
+            </div>
+
+            <div class="field">
+                <label>Reviewed By</label>
+                <input type="text" placeholder="Reviewer Name">
+            </div>
+
+            <div class="field">
+                <label>Approved By</label>
+                <input type="text" placeholder="Approver Name">
+            </div>
+        </div>
+
+        <div class="signature-grid">
+            <div class="signature-box">
+                <label>Prepared By Signature / Date</label>
+            </div>
+
+            <div class="signature-box">
+                <label>Reviewed By Signature / Date</label>
+            </div>
+
+            <div class="signature-box">
+                <label>Approved By Signature / Date</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        Cash Flow Report • Confidential Financial Information
+    </div>
+
+</div>
+
+<script>
+const inflowCategories = [
+    "Sales Revenue",
+    "Service Income",
+    "Customer Payments",
+    "Interest Income",
+    "Loan Received",
+    "Investment Received",
+    "Asset Sale",
+    "Owner Contribution",
+    "Other Income"
+];
+
+const outflowCategories = [
+    "Operating Expenses",
+    "Payroll",
+    "Rent",
+    "Utilities",
+    "Supplier Payments",
+    "Taxes",
+    "Loan Repayment",
+    "Equipment Purchase",
+    "Inventory Purchase",
+    "Owner Withdrawal",
+    "Other Expense"
+];
+
+function addRow(tableId) {
+    const table = document.getElementById(tableId);
+    const tbody = table.querySelector("tbody");
+    const isInflow = tableId === "inflowTable";
+
+    const categories = isInflow ? inflowCategories : outflowCategories;
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td class="row-number"></td>
+        <td><input type="date" class="entry-date"></td>
+        <td><input type="text" class="entry-description" placeholder="Enter description"></td>
+        <td>
+            <select class="entry-category">
+                <option value="">Select Category</option>
+                ${categories.map(c => `<option>${c}</option>`).join("")}
+            </select>
+        </td>
+        <td><input type="number" class="amount-input entry-amount" min="0" step="0.01" value="0"></td>
+        <td class="no-print action-cell">
+            <button type="button" class="remove-btn" onclick="removeRow(this)">Remove</button>
+        </td>
+    `;
+
+    tbody.appendChild(row);
+
+    row.querySelector(".entry-amount").addEventListener("input", calculateTotals);
+    renumberRows(table);
+    calculateTotals();
+}
+
+function removeRow(button) {
+    const row = button.closest("tr");
+    const table = row.closest("table");
+    row.remove();
+    renumberRows(table);
+    calculateTotals();
+}
+
+function renumberRows(table) {
+    table.querySelectorAll("tbody tr").forEach((row, index) => {
+        row.querySelector(".row-number").textContent = index + 1;
+    });
+}
+
+function getTotal(tableId) {
+    let total = 0;
+
+    document.querySelectorAll(`#${tableId} .entry-amount`).forEach(input => {
+        const value = parseFloat(input.value);
+        if (!isNaN(value) && value > 0) {
+            total += value;
+        }
+    });
+
+    return total;
+}
+
+function getCurrency() {
+    return document.getElementById("currency").value || "USD";
+}
+
+function formatMoney(amount) {
+    const currency = getCurrency();
+
+    try {
+        return new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: currency
+        }).format(amount);
+    } catch {
+        return amount.toFixed(2);
+    }
+}
+
+function calculateTotals() {
+    const inflows = getTotal("inflowTable");
+    const outflows = getTotal("outflowTable");
+
+    const opening = Math.max(
+        0,
+        parseFloat(document.getElementById("openingCash").value) || 0
+    );
+
+    const net = inflows - outflows;
+    const closing = opening + net;
+
+    document.getElementById("totalInflows").textContent = formatMoney(inflows);
+    document.getElementById("totalOutflows").textContent = formatMoney(outflows);
+    document.getElementById("netCashFlow").textContent = formatMoney(net);
+    document.getElementById("summaryOpening").textContent = formatMoney(opening);
+    document.getElementById("closingCash").textContent = formatMoney(closing);
+}
+
+document.getElementById("openingCash").addEventListener("input", calculateTotals);
+document.getElementById("currency").addEventListener("change", calculateTotals);
+
+document.getElementById("logoUpload").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image file.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        document.getElementById("logoPreview").innerHTML =
+            `<img src="${e.target.result}" alt="Company Logo">`;
+    };
+
+    reader.readAsDataURL(file);
+});
+
+function resetForm() {
+    if (!confirm("Are you sure you want to reset the entire Cash Flow Report? All entered information will be cleared.")) {
+        return;
+    }
+
+    document.querySelectorAll(".form-container input, .form-container textarea, .form-container select").forEach(element => {
+        if (element.type === "file") {
+            element.value = "";
+        } else if (element.type === "checkbox" || element.type === "radio") {
+            element.checked = false;
+        } else {
+            element.value = "";
+        }
+    });
+
+    document.getElementById("logoPreview").innerHTML = "<span>Company Logo</span>";
+
+    document.querySelectorAll("#inflowTable tbody, #outflowTable tbody").forEach(tbody => {
+        tbody.innerHTML = "";
+    });
+
+    calculateTotals();
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    addRow("inflowTable");
+    addRow("outflowTable");
+    calculateTotals();
+});
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

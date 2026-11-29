@@ -1,0 +1,1270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Request Form</title>
+
+<style>
+:root {
+    --navy: #17365d;
+    --blue: #285a91;
+    --light-blue: #eef4fa;
+    --border: #d5dce5;
+    --text: #273444;
+    --muted: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #edf1f5;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 1000px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+
+.form-container {
+    max-width: 1000px;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    border: 1px solid #dfe5eb;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.print-btn {
+    background: var(--navy);
+    color: white;
+}
+
+.reset-btn {
+    background: #e8edf2;
+    color: #26374a;
+}
+
+.add-btn {
+    background: var(--blue);
+    color: white;
+}
+
+.remove-btn {
+    background: #fff0f0;
+    color: #b42318;
+    padding: 6px 10px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--navy);
+}
+
+.logo-area {
+    width: 180px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.logo-preview {
+    max-width: 170px;
+    max-height: 100px;
+    object-fit: contain;
+    display: none;
+}
+
+.logo-placeholder {
+    width: 150px;
+    height: 85px;
+    border: 1px dashed #b8c5d3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7b8998;
+    text-align: center;
+    font-size: 12px;
+    padding: 10px;
+}
+
+.company-info {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.company-info .full {
+    grid-column: 1 / -1;
+}
+
+.document-title {
+    text-align: center;
+    padding: 22px 0;
+}
+
+.document-title h1 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+}
+
+.document-title p {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.section {
+    margin-bottom: 22px;
+}
+
+.section-heading {
+    background: var(--light-blue);
+    color: var(--navy);
+    padding: 10px 12px;
+    font-weight: 700;
+    border-left: 4px solid var(--navy);
+    margin-bottom: 13px;
+    font-size: 13px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px 16px;
+}
+
+.grid.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: 600;
+    color: #39495c;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    min-height: 36px;
+    padding: 8px 9px;
+    font: inherit;
+    color: var(--text);
+    background: #fff;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px rgba(40,90,145,0.12);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    min-height: auto;
+}
+
+.required {
+    color: #c0392b;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 5px;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 8px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #f3f6f9;
+    color: #33465c;
+    font-size: 12px;
+}
+
+td input,
+td select {
+    min-width: 65px;
+    border: none;
+    padding: 5px;
+    min-height: 32px;
+    background: transparent;
+}
+
+.budget-table th:nth-child(1) { width: 5%; }
+.budget-table th:nth-child(2) { width: 34%; }
+.budget-table th:nth-child(3) { width: 13%; }
+.budget-table th:nth-child(4) { width: 16%; }
+.budget-table th:nth-child(5) { width: 17%; }
+.budget-table th:nth-child(6) { width: 15%; }
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.total-box {
+    width: 320px;
+    max-width: 100%;
+    margin-left: auto;
+    margin-top: 15px;
+    border: 1px solid var(--border);
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    font-weight: 700;
+    background: var(--light-blue);
+    color: var(--navy);
+}
+
+.total-row input {
+    max-width: 150px;
+    text-align: right;
+    font-weight: 700;
+    border: none;
+    background: transparent;
+    color: var(--navy);
+}
+
+.checkbox-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 25px;
+    padding: 5px 0;
+}
+
+.checkbox-list label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 400;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 15px;
+}
+
+.signature-box {
+    border: 1px solid var(--border);
+    padding: 12px;
+    min-height: 115px;
+}
+
+.signature-box textarea {
+    min-height: 45px;
+}
+
+.small-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.error {
+    border-color: #dc2626 !important;
+    background: #fff7f7 !important;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 10px;
+    }
+
+    .form-container {
+        padding: 15px;
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .company-info {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .grid,
+    .grid.three,
+    .signature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .document-title h1 {
+        font-size: 21px;
+    }
+
+    .toolbar {
+        justify-content: stretch;
+    }
+
+    .toolbar button {
+        flex: 1;
+    }
+
+    .budget-table {
+        min-width: 750px;
+    }
+}
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        font-size: 10pt;
+        color: #000;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .header {
+        gap: 15px;
+        padding-bottom: 12px;
+    }
+
+    .logo-area {
+        width: 140px;
+    }
+
+    .logo-preview {
+        max-width: 130px;
+        max-height: 80px;
+    }
+
+    input,
+    textarea,
+    select {
+        color: #000 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border-color: #999 !important;
+        font-size: 9pt !important;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        appearance: auto;
+    }
+
+    textarea {
+        overflow: visible;
+        resize: none;
+    }
+
+    .section-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+        background: #eef4fa !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #f3f6f9 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .table-wrap {
+        overflow: visible;
+    }
+
+    .total-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .signature-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .document-title {
+        padding: 14px 0;
+    }
+
+    button {
+        display: none !important;
+    }
+
+    .error {
+        background: transparent !important;
+        border-color: #999 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="form-container">
+
+    <!-- ACTION BUTTONS -->
+    <div class="toolbar no-print">
+        <button class="print-btn" type="button" onclick="printForm()">PRINT FORM</button>
+        <button class="reset-btn" type="button" onclick="resetForm()">RESET FORM</button>
+    </div>
+
+    <!-- COMPANY HEADER -->
+    <div class="header">
+
+        <div class="logo-area">
+            <div class="logo-placeholder" id="logoPlaceholder">
+                Company Logo
+            </div>
+
+            <img id="logoPreview" class="logo-preview" alt="Company Logo">
+
+            <div class="no-print" style="margin-top:10px;">
+                <label for="logoUpload" style="font-size:12px;">Upload Company Logo</label>
+                <input type="file" id="logoUpload" accept=".jpg,.jpeg,.png,.svg,.webp,image/jpeg,image/png,image/svg+xml,image/webp" style="font-size:11px;padding:5px;border:none;">
+            </div>
+        </div>
+
+        <div class="company-info">
+            <div class="field full">
+                <label>Company Name</label>
+                <input type="text" name="companyName" placeholder="Enter company name">
+            </div>
+
+            <div class="field full">
+                <label>Business Address</label>
+                <input type="text" name="companyAddress" placeholder="Enter business address">
+            </div>
+
+            <div class="field">
+                <label>Phone Number</label>
+                <input type="tel" name="companyPhone" placeholder="Enter phone number">
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" name="companyEmail" placeholder="Enter email address">
+            </div>
+
+            <div class="field">
+                <label>Website</label>
+                <input type="url" name="companyWebsite" placeholder="https://www.example.com">
+            </div>
+
+            <div class="field">
+                <label>Business Registration Number</label>
+                <input type="text" name="companyRegistration" placeholder="Registration number">
+            </div>
+        </div>
+    </div>
+
+    <!-- FORM TITLE -->
+    <div class="document-title">
+        <h1>Budget Request Form</h1>
+        <p>Budget Planning, Funding Request & Approval</p>
+    </div>
+
+    <!-- REQUEST INFORMATION -->
+    <div class="section">
+        <div class="section-heading">1. Budget Request Information</div>
+
+        <div class="grid">
+            <div class="field">
+                <label>Request Number <span class="required">*</span></label>
+                <input type="text" name="requestNumber" required placeholder="BR-0001">
+            </div>
+
+            <div class="field">
+                <label>Request Date <span class="required">*</span></label>
+                <input type="date" name="requestDate" required>
+            </div>
+
+            <div class="field">
+                <label>Budget Period / Fiscal Year <span class="required">*</span></label>
+                <input type="text" name="budgetPeriod" required placeholder="e.g. FY 2027 or Jan–Dec 2027">
+            </div>
+
+            <div class="field">
+                <label>Request Type <span class="required">*</span></label>
+                <select name="requestType" required>
+                    <option value="">Select request type</option>
+                    <option>Annual Budget</option>
+                    <option>Quarterly Budget</option>
+                    <option>Monthly Budget</option>
+                    <option>Project Budget</option>
+                    <option>Additional Funding</option>
+                    <option>Budget Revision</option>
+                    <option>Emergency Funding</option>
+                    <option>Capital Expenditure (CAPEX)</option>
+                    <option>Operating Expenditure (OPEX)</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Request Title <span class="required">*</span></label>
+                <input type="text" name="requestTitle" required placeholder="Enter budget request title">
+            </div>
+
+            <div class="field">
+                <label>Requesting Department <span class="required">*</span></label>
+                <input type="text" name="department" required placeholder="Enter department name">
+            </div>
+
+            <div class="field">
+                <label>Cost Center / Department Code</label>
+                <input type="text" name="costCenter" placeholder="Enter cost center code">
+            </div>
+
+            <div class="field">
+                <label>Project / Program Name</label>
+                <input type="text" name="projectName" placeholder="Enter project or program">
+            </div>
+        </div>
+    </div>
+
+    <!-- REQUESTER INFORMATION -->
+    <div class="section">
+        <div class="section-heading">2. Requester Information</div>
+
+        <div class="grid">
+            <div class="field">
+                <label>Requester Name <span class="required">*</span></label>
+                <input type="text" name="requesterName" required placeholder="Full name">
+            </div>
+
+            <div class="field">
+                <label>Job Title / Position</label>
+                <input type="text" name="requesterPosition" placeholder="Enter job title">
+            </div>
+
+            <div class="field">
+                <label>Contact Email <span class="required">*</span></label>
+                <input type="email" name="requesterEmail" required placeholder="Enter email address">
+            </div>
+
+            <div class="field">
+                <label>Contact Number</label>
+                <input type="tel" name="requesterPhone" placeholder="Enter contact number">
+            </div>
+        </div>
+    </div>
+
+    <!-- BUDGET DETAILS -->
+    <div class="section">
+        <div class="section-heading">3. Budget Details</div>
+
+        <div class="grid three">
+            <div class="field">
+                <label>Budget Category <span class="required">*</span></label>
+                <select name="budgetCategory" required>
+                    <option value="">Select category</option>
+                    <option>Personnel / Salaries</option>
+                    <option>Office Supplies</option>
+                    <option>Equipment & Machinery</option>
+                    <option>Technology & Software</option>
+                    <option>Marketing & Advertising</option>
+                    <option>Travel & Transportation</option>
+                    <option>Training & Development</option>
+                    <option>Facilities & Maintenance</option>
+                    <option>Professional Services</option>
+                    <option>Operations</option>
+                    <option>Capital Expenditure</option>
+                    <option>Research & Development</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Funding Source</label>
+                <select name="fundingSource">
+                    <option value="">Select funding source</option>
+                    <option>Department Budget</option>
+                    <option>Operating Funds</option>
+                    <option>Capital Funds</option>
+                    <option>Grant / Funding</option>
+                    <option>Project Funds</option>
+                    <option>Reserve Funds</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Priority Level <span class="required">*</span></label>
+                <select name="priority" required>
+                    <option value="">Select priority</option>
+                    <option>Low</option>
+                    <option>Normal</option>
+                    <option>High</option>
+                    <option>Urgent</option>
+                    <option>Critical</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Currency</label>
+                <select name="currency" id="currency">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="PKR">PKR - Pakistani Rupee</option>
+                    <option value="AED">AED - UAE Dirham</option>
+                    <option value="SAR">SAR - Saudi Riyal</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                    <option value="JPY">JPY - Japanese Yen</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Budget Start Date</label>
+                <input type="date" name="budgetStart">
+            </div>
+
+            <div class="field">
+                <label>Budget End Date</label>
+                <input type="date" name="budgetEnd">
+            </div>
+        </div>
+    </div>
+
+    <!-- ITEMIZED BUDGET -->
+    <div class="section">
+        <div class="section-heading">4. Itemized Budget Request</div>
+
+        <div class="table-wrap">
+            <table class="budget-table" id="budgetTable">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Budget Item / Description</th>
+                        <th>Quantity</th>
+                        <th>Unit Cost</th>
+                        <th>Frequency</th>
+                        <th>Line Total</th>
+                        <th class="no-print">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="budgetBody">
+                    <tr>
+                        <td class="row-number">1</td>
+                        <td><input type="text" name="itemDescription[]" placeholder="Item description"></td>
+                        <td><input type="number" name="itemQuantity[]" min="0" step="0.01" value="1" class="quantity"></td>
+                        <td><input type="number" name="itemUnitCost[]" min="0" step="0.01" placeholder="0.00" class="unit-cost"></td>
+                        <td>
+                            <select name="itemFrequency[]">
+                                <option>One-Time</option>
+                                <option>Monthly</option>
+                                <option>Quarterly</option>
+                                <option>Annually</option>
+                            </select>
+                        </td>
+                        <td class="line-total">0.00</td>
+                        <td class="no-print">
+                            <button type="button" class="remove-btn" onclick="removeRow(this)">Remove</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="no-print" style="margin-top:10px;">
+            <button type="button" class="add-btn" onclick="addRow()">+ Add Budget Item</button>
+        </div>
+
+        <div class="total-box">
+            <div class="total-row">
+                <span>Total Requested Budget</span>
+                <input type="text" id="grandTotal" value="0.00" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- JUSTIFICATION -->
+    <div class="section">
+        <div class="section-heading">5. Budget Justification & Business Need</div>
+
+        <div class="grid">
+            <div class="field full">
+                <label>Purpose of Request <span class="required">*</span></label>
+                <textarea name="requestPurpose" required placeholder="Explain the purpose of this budget request and what the funds will be used for."></textarea>
+            </div>
+
+            <div class="field full">
+                <label>Business Need / Problem to be Addressed</label>
+                <textarea name="businessNeed" placeholder="Describe the business need, operational issue, or opportunity."></textarea>
+            </div>
+
+            <div class="field full">
+                <label>Expected Benefits / Outcomes</label>
+                <textarea name="expectedBenefits" placeholder="Describe expected results, savings, improvements, or business benefits."></textarea>
+            </div>
+
+            <div class="field full">
+                <label>Alternative Options Considered</label>
+                <textarea name="alternatives" placeholder="List alternative solutions and explain why this request is preferred."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUPPORTING DOCUMENTS -->
+    <div class="section">
+        <div class="section-heading">6. Supporting Information</div>
+
+        <div class="grid">
+            <div class="field">
+                <label>Vendor / Supplier (if applicable)</label>
+                <input type="text" name="vendorName" placeholder="Enter vendor or supplier">
+            </div>
+
+            <div class="field">
+                <label>Quotation / Reference Number</label>
+                <input type="text" name="quotationNumber" placeholder="Enter quotation number">
+            </div>
+
+            <div class="field full">
+                <label>Supporting Documents / References</label>
+                <textarea name="supportingDocuments" placeholder="List quotations, proposals, attachments, or supporting references."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPROVAL -->
+    <div class="section">
+        <div class="section-heading">7. Review & Approval</div>
+
+        <div class="grid">
+            <div class="field">
+                <label>Department Manager / Reviewer</label>
+                <input type="text" name="managerName" placeholder="Reviewer name">
+            </div>
+
+            <div class="field">
+                <label>Review Date</label>
+                <input type="date" name="reviewDate">
+            </div>
+
+            <div class="field full">
+                <label>Review Comments</label>
+                <textarea name="reviewComments" placeholder="Enter review comments or recommendations."></textarea>
+            </div>
+
+            <div class="field full">
+                <label>Approval Decision</label>
+            </div>
+
+            <div class="field full">
+                <div class="checkbox-list">
+                    <label><input type="radio" name="approvalDecision" value="Approved"> Approved</label>
+                    <label><input type="radio" name="approvalDecision" value="Rejected"> Rejected</label>
+                    <label><input type="radio" name="approvalDecision" value="Pending"> Pending</label>
+            </div>
+            </div>
+
+            <div class="field">
+                <label>Approved Budget Amount</label>
+                <input type="number" name="approvedAmount" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Approval Date</label>
+                <input type="date" name="approvalDate">
+            </div>
+        </div>
+
+        <div class="signature-grid">
+            <div class="signature-box">
+                <label>Requester Signature</label>
+                <textarea name="requesterSignature" placeholder="Signature"></textarea>
+                <div class="field" style="margin-top:8px;">
+                    <label>Date</label>
+                    <input type="date" name="requesterSignatureDate">
+                </div>
+            </div>
+
+            <div class="signature-box">
+                <label>Manager / Approver Signature</label>
+                <textarea name="approverSignature" placeholder="Signature"></textarea>
+                <div class="field" style="margin-top:8px;">
+                    <label>Date</label>
+                    <input type="date" name="approverSignatureDate">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TERMS -->
+    <div class="section">
+        <div class="section-heading">8. Request Declaration</div>
+
+        <div class="field full">
+            <label class="checkbox-list" style="align-items:flex-start;">
+                <input type="checkbox" name="declaration" required>
+                <span>I confirm that the information provided in this budget request is accurate, reasonable, and submitted for legitimate business purposes. I understand that requested funds are subject to review, approval, and applicable company budget policies.</span>
+            </label>
+        </div>
+    </div>
+
+    <div class="small-note">
+        This form is intended for internal budget planning and approval purposes. Submission or completion of this form does not guarantee funding approval.
+    </div>
+
+</div>
+
+<script>
+/* =========================
+   LOGO UPLOAD & PREVIEW
+========================= */
+const logoUpload = document.getElementById("logoUpload");
+const logoPreview = document.getElementById("logoPreview");
+const logoPlaceholder = document.getElementById("logoPlaceholder");
+
+logoUpload.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/svg+xml",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please upload a JPG, PNG, SVG, or WebP logo.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        logoPreview.src = event.target.result;
+        logoPreview.style.display = "block";
+        logoPlaceholder.style.display = "none";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+/* =========================
+   ADD BUDGET ITEM ROW
+========================= */
+function addRow() {
+    const tbody = document.getElementById("budgetBody");
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td class="row-number"></td>
+
+        <td>
+            <input type="text" name="itemDescription[]" placeholder="Item description">
+        </td>
+
+        <td>
+            <input type="number" name="itemQuantity[]" min="0" step="0.01" value="1" class="quantity">
+        </td>
+
+        <td>
+            <input type="number" name="itemUnitCost[]" min="0" step="0.01" placeholder="0.00" class="unit-cost">
+        </td>
+
+        <td>
+            <select name="itemFrequency[]">
+                <option>One-Time</option>
+                <option>Monthly</option>
+                <option>Quarterly</option>
+                <option>Annually</option>
+            </select>
+        </td>
+
+        <td class="line-total">0.00</td>
+
+        <td class="no-print">
+            <button type="button" class="remove-btn" onclick="removeRow(this)">Remove</button>
+        </td>
+    `;
+
+    tbody.appendChild(row);
+    updateTotals();
+}
+
+/* =========================
+   REMOVE ROW
+========================= */
+function removeRow(button) {
+    const tbody = document.getElementById("budgetBody");
+
+    if (tbody.rows.length <= 1) {
+        alert("At least one budget item row is required.");
+        return;
+    }
+
+    button.closest("tr").remove();
+    updateTotals();
+}
+
+/* =========================
+   CALCULATIONS
+========================= */
+function updateTotals() {
+    const rows = document.querySelectorAll("#budgetBody tr");
+    let grandTotal = 0;
+
+    rows.forEach((row, index) => {
+        row.querySelector(".row-number").textContent = index + 1;
+
+        const quantity = parseFloat(row.querySelector(".quantity").value) || 0;
+        const unitCost = parseFloat(row.querySelector(".unit-cost").value) || 0;
+
+        const lineTotal = quantity * unitCost;
+
+        row.querySelector(".line-total").textContent = lineTotal.toLocaleString(
+            undefined,
+            {minimumFractionDigits: 2, maximumFractionDigits: 2}
+        );
+
+        grandTotal += lineTotal;
+    });
+
+    document.getElementById("grandTotal").value = grandTotal.toLocaleString(
+        undefined,
+        {minimumFractionDigits: 2, maximumFractionDigits: 2}
+    );
+}
+
+/* Recalculate when quantity or unit cost changes */
+document.addEventListener("input", function(event) {
+    if (
+        event.target.classList.contains("quantity") ||
+        event.target.classList.contains("unit-cost")
+    ) {
+        updateTotals();
+    }
+});
+
+/* =========================
+   PRINT FORM
+========================= */
+function printForm() {
+    const form = document.querySelector(".form-container");
+    const requiredFields = form.querySelectorAll("[required]");
+    let valid = true;
+
+    requiredFields.forEach(field => {
+        field.classList.remove("error");
+
+        if (field.type === "checkbox") {
+            if (!field.checked) {
+                field.classList.add("error");
+                valid = false;
+            }
+        } else if (field.type === "radio") {
+            const checked = form.querySelector(
+                'input[name="' + field.name + '"]:checked'
+            );
+            if (!checked) {
+                field.classList.add("error");
+                valid = false;
+            }
+        } else if (!field.value.trim()) {
+            field.classList.add("error");
+            valid = false;
+        }
+
+        if (field.type === "email" && field.value.trim() && !field.validity.valid) {
+            field.classList.add("error");
+            valid = false;
+        }
+    });
+
+    if (!valid) {
+        alert("Please complete all required fields correctly before printing.");
+        const firstError = form.querySelector(".error");
+        if (firstError) firstError.scrollIntoView({behavior: "smooth", block: "center"});
+        return;
+    }
+
+    window.print();
+}
+
+/* =========================
+   RESET FORM
+========================= */
+function resetForm() {
+    if (!confirm("Are you sure you want to reset the entire Budget Request Form? All entered information will be cleared.")) {
+        return;
+    }
+
+    document.querySelectorAll(".form-container input, .form-container textarea, .form-container select").forEach(element => {
+        if (element.type === "file") {
+            element.value = "";
+        } else if (element.type === "checkbox" || element.type === "radio") {
+            element.checked = false;
+        } else if (element.id !== "grandTotal") {
+            element.value = "";
+        }
+    });
+
+    /* Restore default quantity */
+    const firstRow = document.querySelector("#budgetBody tr");
+    firstRow.querySelector(".quantity").value = "1";
+    firstRow.querySelector(".unit-cost").value = "";
+
+    /* Remove extra budget rows */
+    const tbody = document.getElementById("budgetBody");
+    while (tbody.rows.length > 1) {
+        tbody.deleteRow(1);
+    }
+
+    /* Reset logo */
+    logoPreview.src = "";
+    logoPreview.style.display = "none";
+    logoPlaceholder.style.display = "flex";
+
+    updateTotals();
+}
+
+/* =========================
+   INITIALIZE
+========================= */
+updateTotals();
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

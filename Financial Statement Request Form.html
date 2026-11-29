@@ -1,0 +1,1115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Statement Request Form</title>
+
+<style>
+:root {
+    --navy: #183153;
+    --blue: #315c91;
+    --light-blue: #eaf1f8;
+    --border: #d5dce5;
+    --text: #263445;
+    --muted: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #eef2f6;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 900px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.form-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border: 1px solid #dce2e9;
+    box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+
+.toolbar {
+    max-width: 900px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.print-btn {
+    background: var(--navy);
+    color: white;
+}
+
+.reset-btn {
+    background: #e5eaf0;
+    color: #263445;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    border-bottom: 3px solid var(--navy);
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.logo-section {
+    width: 180px;
+    min-width: 150px;
+}
+
+.logo-box {
+    width: 150px;
+    height: 100px;
+    border: 1px dashed #c5cfdb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #8290a2;
+    background: #fafbfd;
+    text-align: center;
+    font-size: 11px;
+}
+
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.company-info {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.company-info input {
+    font-size: 11px;
+    padding: 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px rgba(49,92,145,.08);
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #36475e;
+    font-size: 12px;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.section-heading {
+    background: var(--light-blue);
+    border-left: 4px solid var(--navy);
+    padding: 11px 13px;
+    color: var(--navy);
+    font-weight: bold;
+    font-size: 13px;
+    margin: 25px 0 15px;
+}
+
+.form-title {
+    text-align: center;
+    margin: 5px 0 25px;
+}
+
+.form-title h1 {
+    font-size: 23px;
+    color: var(--navy);
+    margin: 0 0 7px;
+}
+
+.form-title p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 12px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+}
+
+.check-item input {
+    width: 15px;
+    min-width: 15px;
+    height: 15px;
+    margin: 0;
+}
+
+.check-item label {
+    margin: 0;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+.note {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 12px;
+    font-size: 11px;
+    color: #536477;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+.radio-group {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.radio-item input {
+    width: auto;
+    margin: 0;
+}
+
+.radio-item label {
+    margin: 0;
+    font-weight: normal;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.signature-box {
+    padding-top: 25px;
+}
+
+.signature-line {
+    border-bottom: 1px solid #566578;
+    min-height: 35px;
+}
+
+.signature-box label {
+    margin-top: 8px;
+}
+
+.footer {
+    margin-top: 30px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: #788697;
+    font-size: 10px;
+}
+
+.required {
+    color: #b42318;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 10px;
+    }
+
+    .form-container {
+        padding: 18px;
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .logo-section {
+        width: 100%;
+    }
+
+    .company-info {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .grid-2, .grid-3, .grid-4,
+    .checkbox-grid, .signature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-title h1 {
+        font-size: 20px;
+    }
+}
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        font-size: 11px;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    input, textarea, select {
+        color: #000;
+        background: transparent;
+        box-shadow: none !important;
+        border: 1px solid #aaa;
+        font-size: 10.5px;
+        padding: 6px;
+    }
+
+    input[type="checkbox"], input[type="radio"] {
+        appearance: auto;
+        width: 13px;
+        height: 13px;
+    }
+
+    button {
+        display: none !important;
+    }
+
+    .section-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+        background: #eaf1f8 !important;
+        color: #183153 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    textarea {
+        overflow: visible;
+    }
+
+    .header {
+        break-inside: avoid;
+    }
+
+    .footer {
+        color: #555;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="toolbar no-print">
+    <button class="print-btn" onclick="window.print()">PRINT FORM / SAVE PDF</button>
+    <button class="reset-btn" onclick="resetForm()">RESET FORM</button>
+</div>
+
+<div class="form-container">
+
+<form id="financialRequestForm">
+
+<!-- HEADER -->
+<div class="header">
+
+    <div class="logo-section">
+        <div class="logo-box" id="logoPreview">
+            Company Logo
+        </div>
+
+        <input type="file"
+               id="logoUpload"
+               accept=".jpg,.jpeg,.png,.svg,.webp"
+               class="no-print"
+               style="margin-top:8px;border:none;padding:0;font-size:10px;">
+
+        <small class="no-print">Upload JPG, PNG, SVG or WebP</small>
+    </div>
+
+    <div class="company-info">
+        <input type="text" placeholder="Company Name">
+        <input type="text" placeholder="Business Registration Number">
+        <input type="text" placeholder="Business Address">
+        <input type="tel" placeholder="Phone Number">
+        <input type="email" placeholder="Email Address">
+        <input type="url" placeholder="Website">
+    </div>
+
+</div>
+
+<!-- FORM TITLE -->
+<div class="form-title">
+    <h1>FINANCIAL STATEMENT REQUEST FORM</h1>
+    <p>Request for preparation, review, or delivery of financial statements</p>
+</div>
+
+<!-- REQUEST INFORMATION -->
+<div class="section-heading">1. Request Information</div>
+
+<div class="grid-3">
+    <div class="field">
+        <label>Request Number</label>
+        <input type="text" placeholder="Request Number">
+    </div>
+
+    <div class="field">
+        <label>Request Date <span class="required">*</span></label>
+        <input type="date" required>
+    </div>
+
+    <div class="field">
+        <label>Requested Completion Date</label>
+        <input type="date">
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="field">
+        <label>Request Type <span class="required">*</span></label>
+        <select required>
+            <option value="">Select Request Type</option>
+            <option>New Financial Statements</option>
+            <option>Updated Financial Statements</option>
+            <option>Revised Financial Statements</option>
+            <option>Review of Existing Statements</option>
+            <option>Audit Preparation</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label>Priority</label>
+        <select>
+            <option>Normal</option>
+            <option>Low</option>
+            <option>High</option>
+            <option>Urgent</option>
+        </select>
+    </div>
+</div>
+
+<!-- REQUESTER DETAILS -->
+<div class="section-heading">2. Requester Information</div>
+
+<div class="grid-2">
+    <div class="field">
+        <label>Requester Name <span class="required">*</span></label>
+        <input type="text" required>
+    </div>
+
+    <div class="field">
+        <label>Job Title / Position</label>
+        <input type="text">
+    </div>
+
+    <div class="field">
+        <label>Department</label>
+        <input type="text">
+    </div>
+
+    <div class="field">
+        <label>Contact Number</label>
+        <input type="tel">
+    </div>
+
+    <div class="field">
+        <label>Requester Email <span class="required">*</span></label>
+        <input type="email" required>
+    </div>
+
+    <div class="field">
+        <label>Business / Client Name</label>
+        <input type="text">
+    </div>
+</div>
+
+<!-- FINANCIAL PERIOD -->
+<div class="section-heading">3. Financial Reporting Period</div>
+
+<div class="grid-3">
+    <div class="field">
+        <label>Period Start Date <span class="required">*</span></label>
+        <input type="date" required>
+    </div>
+
+    <div class="field">
+        <label>Period End Date <span class="required">*</span></label>
+        <input type="date" required>
+    </div>
+
+    <div class="field">
+        <label>Reporting Frequency</label>
+        <select>
+            <option value="">Select Frequency</option>
+            <option>Monthly</option>
+            <option>Quarterly</option>
+            <option>Semi-Annually</option>
+            <option>Annually</option>
+            <option>Custom Period</option>
+        </select>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="field">
+        <label>Accounting Basis</label>
+        <select>
+            <option value="">Select Accounting Basis</option>
+            <option>Accrual Basis</option>
+            <option>Cash Basis</option>
+            <option>Modified Cash Basis</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label>Reporting Currency</label>
+        <select>
+            <option value="">Select Currency</option>
+            <option>USD - US Dollar</option>
+            <option>EUR - Euro</option>
+            <option>GBP - British Pound</option>
+            <option>PKR - Pakistani Rupee</option>
+            <option>AED - UAE Dirham</option>
+            <option>CAD - Canadian Dollar</option>
+            <option>AUD - Australian Dollar</option>
+            <option>Other</option>
+        </select>
+    </div>
+</div>
+
+<!-- STATEMENTS -->
+<div class="section-heading">4. Financial Statements Requested</div>
+
+<div class="checkbox-grid">
+
+    <div class="check-item">
+        <input type="checkbox" id="incomeStatement">
+        <label for="incomeStatement">Income Statement (Profit & Loss Statement)</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="balanceSheet">
+        <label for="balanceSheet">Balance Sheet (Statement of Financial Position)</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="cashFlow">
+        <label for="cashFlow">Cash Flow Statement</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="equityStatement">
+        <label for="equityStatement">Statement of Changes in Equity</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="trialBalance">
+        <label for="trialBalance">Trial Balance</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="generalLedger">
+        <label for="generalLedger">General Ledger Report</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="accountsReceivable">
+        <label for="accountsReceivable">Accounts Receivable Aging</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="accountsPayable">
+        <label for="accountsPayable">Accounts Payable Aging</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="bankReconciliation">
+        <label for="bankReconciliation">Bank Reconciliation Report</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="budgetReport">
+        <label for="budgetReport">Budget vs. Actual Report</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="taxReport">
+        <label for="taxReport">Tax Summary / Tax Report</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="otherStatements">
+        <label for="otherStatements">Other Financial Reports</label>
+    </div>
+
+</div>
+
+<div class="field" style="margin-top:15px">
+    <label>Other Reports Requested / Details</label>
+    <textarea placeholder="Specify any additional financial reports or statements required..."></textarea>
+</div>
+
+<!-- PURPOSE -->
+<div class="section-heading">5. Purpose of Request</div>
+
+<div class="field">
+    <label>Purpose of Financial Statements <span class="required">*</span></label>
+
+    <select required>
+        <option value="">Select Purpose</option>
+        <option>Internal Management Review</option>
+        <option>Business Planning</option>
+        <option>Bank Loan / Financing Application</option>
+        <option>Investor Presentation</option>
+        <option>Tax Filing / Compliance</option>
+        <option>Audit Requirement</option>
+        <option>Regulatory Compliance</option>
+        <option>Business Sale / Valuation</option>
+        <option>Shareholder Reporting</option>
+        <option>Other</option>
+    </select>
+</div>
+
+<div class="field">
+    <label>Purpose Details</label>
+    <textarea placeholder="Explain how the financial statements will be used and any specific requirements..."></textarea>
+</div>
+
+<!-- ADDITIONAL DETAILS -->
+<div class="section-heading">6. Additional Requirements</div>
+
+<div class="grid-2">
+    <div class="field">
+        <label>Comparative Information Required?</label>
+        <select>
+            <option>No</option>
+            <option>Yes - Previous Period</option>
+            <option>Yes - Multiple Previous Periods</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label>Notes to Financial Statements Required?</label>
+        <select>
+            <option>Yes</option>
+            <option>No</option>
+            <option>As Applicable</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label>Review / Audit Requirement</label>
+        <select>
+            <option>Not Required</option>
+            <option>Internal Review</option>
+            <option>External Accountant Review</option>
+            <option>Independent Audit</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label>Required Format</label>
+        <select>
+            <option>PDF</option>
+            <option>Excel</option>
+            <option>Word</option>
+            <option>PDF and Excel</option>
+            <option>Printed Copy</option>
+            <option>Other</option>
+        </select>
+    </div>
+</div>
+
+<div class="field">
+    <label>Special Instructions / Additional Information</label>
+    <textarea placeholder="Enter specific accounting requirements, reporting standards, presentation preferences, or additional instructions..."></textarea>
+</div>
+
+<!-- DELIVERY -->
+<div class="section-heading">7. Delivery Information</div>
+
+<div class="grid-2">
+    <div class="field">
+        <label>Preferred Delivery Method</label>
+        <select>
+            <option>Email</option>
+            <option>Secure File Sharing</option>
+            <option>Printed Copy</option>
+            <option>In-Person Collection</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label>Delivery Email / Recipient</label>
+        <input type="email" placeholder="Recipient email address">
+    </div>
+</div>
+
+<div class="field">
+    <label>Delivery Address (if printed)</label>
+    <textarea placeholder="Enter delivery address"></textarea>
+</div>
+
+<!-- DOCUMENTS -->
+<div class="section-heading">8. Supporting Documents</div>
+
+<div class="checkbox-grid">
+    <div class="check-item">
+        <input type="checkbox" id="bankRecords">
+        <label for="bankRecords">Bank Statements</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="invoicesRecords">
+        <label for="invoicesRecords">Sales Invoices / Receipts</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="expenseRecords">
+        <label for="expenseRecords">Expense Records</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="payrollRecords">
+        <label for="payrollRecords">Payroll Records</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="taxRecords">
+        <label for="taxRecords">Tax Documents</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="priorStatements">
+        <label for="priorStatements">Previous Financial Statements</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="inventoryRecords">
+        <label for="inventoryRecords">Inventory Records</label>
+    </div>
+
+    <div class="check-item">
+        <input type="checkbox" id="otherDocuments">
+        <label for="otherDocuments">Other Supporting Documents</label>
+    </div>
+</div>
+
+<div class="field" style="margin-top:15px">
+    <label>Supporting Documents Notes</label>
+    <textarea placeholder="List attached files or documents that will be provided..."></textarea>
+</div>
+
+<!-- AUTHORIZATION -->
+<div class="section-heading">9. Authorization & Approval</div>
+
+<div class="grid-2">
+    <div class="field">
+        <label>Authorized By</label>
+        <input type="text" placeholder="Name of authorized person">
+    </div>
+
+    <div class="field">
+        <label>Authorization Position</label>
+        <input type="text" placeholder="Position / Title">
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="field">
+        <label>Authorization Date</label>
+        <input type="date">
+    </div>
+
+    <div class="field">
+        <label>Request Status</label>
+        <select>
+            <option>Draft</option>
+            <option>Submitted</option>
+            <option>Approved</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+            <option>On Hold</option>
+            <option>Rejected</option>
+        </select>
+    </div>
+</div>
+
+<div class="signature-grid">
+
+    <div class="signature-box">
+        <div class="signature-line">
+            <input type="text" aria-label="Requester Signature" placeholder="Requester Signature / Name">
+        </div>
+        <label>Requester Signature</label>
+        <input type="date" aria-label="Requester Signature Date">
+    </div>
+
+    <div class="signature-box">
+        <div class="signature-line">
+            <input type="text" aria-label="Approver Signature" placeholder="Approver Signature / Name">
+        </div>
+        <label>Authorized Approval Signature</label>
+        <input type="date" aria-label="Approval Date">
+    </div>
+
+</div>
+
+<!-- ACCOUNTING USE -->
+<div class="section-heading">10. Accounting Department Use Only</div>
+
+<div class="grid-3">
+    <div class="field">
+        <label>Received By</label>
+        <input type="text">
+    </div>
+
+    <div class="field">
+        <label>Received Date</label>
+        <input type="date">
+    </div>
+
+    <div class="field">
+        <label>Assigned Accountant</label>
+        <input type="text">
+    </div>
+</div>
+
+<div class="grid-3">
+    <div class="field">
+        <label>Completion Date</label>
+        <input type="date">
+    </div>
+
+    <div class="field">
+        <label>Reviewed By</label>
+        <input type="text">
+    </div>
+
+    <div class="field">
+        <label>Final Status</label>
+        <select>
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+            <option>Returned for Information</option>
+        </select>
+    </div>
+</div>
+
+<div class="field">
+    <label>Internal Notes</label>
+    <textarea placeholder="Internal accounting department notes..."></textarea>
+</div>
+
+<div class="note">
+    <strong>Confidentiality Notice:</strong>
+    Financial information and supporting documents provided with this request
+    should be handled confidentially and shared only with authorized personnel.
+    This request form does not constitute a financial statement, audit opinion,
+    or independent assurance report.
+</div>
+
+<div class="footer">
+    Financial Statement Request Form | Accounting & Finance Department
+</div>
+
+</form>
+</div>
+
+<script>
+// LOGO UPLOAD
+document.getElementById("logoUpload").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/svg+xml",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please upload JPG, PNG, SVG, or WebP image.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        const preview = document.getElementById("logoPreview");
+
+        preview.innerHTML = "";
+
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        img.alt = "Company Logo";
+
+        preview.appendChild(img);
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// RESET FORM
+function resetForm() {
+    if (confirm("Are you sure you want to reset all form information?")) {
+        document.getElementById("financialRequestForm").reset();
+
+        document.getElementById("logoPreview").innerHTML = "Company Logo";
+    }
+}
+
+// DATE VALIDATION
+document.getElementById("financialRequestForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+});
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

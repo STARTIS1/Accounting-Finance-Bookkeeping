@@ -1,0 +1,2290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Application Form</title>
+
+<style>
+:root {
+    --navy: #17365d;
+    --blue: #245a92;
+    --light-blue: #eef4fa;
+    --border: #cbd5e1;
+    --text: #273444;
+    --muted: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #f1f4f8;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    font-size: 13px;
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 950px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.form-container {
+    max-width: 950px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 30px 35px;
+    border: 1px solid #d7dee8;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 4px;
+    padding: 9px 15px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #244d78;
+}
+
+.btn-secondary {
+    background: #e8edf3;
+    color: #26384b;
+}
+
+.btn-secondary:hover {
+    background: #dce4ec;
+}
+
+.btn-danger {
+    background: #f8e8e8;
+    color: #a12626;
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+.btn-small {
+    padding: 6px 11px;
+    font-size: 11px;
+}
+
+.print-setting {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #475569;
+    margin-right: auto;
+}
+
+.print-setting select {
+    padding: 7px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* HEADER */
+
+.company-header {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 25px;
+    align-items: start;
+    padding-bottom: 22px;
+    border-bottom: 2px solid var(--navy);
+    margin-bottom: 20px;
+}
+
+.logo-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.logo-area {
+    height: 115px;
+    width: 175px;
+    border: 1px dashed #aab7c8;
+    background: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+    padding: 8px;
+}
+
+.logo-area img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.logo-placeholder {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.company-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 12px;
+}
+
+.company-info .full {
+    grid-column: 1 / -1;
+}
+
+.company-info input {
+    font-size: 12px;
+}
+
+/* DOCUMENT TITLE */
+
+.document-title {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.document-title h1 {
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: var(--navy);
+    margin: 0 0 7px;
+}
+
+.document-title p {
+    color: #64748b;
+    margin: 0;
+    font-size: 12px;
+}
+
+/* SECTIONS */
+
+.section {
+    margin-top: 22px;
+}
+
+.section-heading {
+    background: var(--light-blue);
+    border-left: 4px solid var(--navy);
+    color: var(--navy);
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 13px;
+}
+
+.grid-2,
+.grid-3 {
+    display: grid;
+    gap: 13px 15px;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #425269;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 9px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: #1f2937;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: white;
+    outline: none;
+}
+
+input,
+select {
+    min-height: 34px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+    line-height: 1.5;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px rgba(36,90,146,0.10);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    min-height: auto;
+    padding: 0;
+    margin: 0;
+}
+
+.choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    padding: 5px 0;
+}
+
+.choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+.help-text {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.error-message {
+    display: none;
+    color: #b42318;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.invalid {
+    border-color: #dc2626 !important;
+    background: #fff8f8 !important;
+}
+
+.invalid + .error-message {
+    display: block;
+}
+
+/* TABLES */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th,
+td {
+    border: 1px solid #cbd5e1;
+    padding: 8px;
+    vertical-align: middle;
+    text-align: left;
+    font-size: 11px;
+}
+
+th {
+    background: #f1f5f9;
+    color: #34475e;
+    font-weight: bold;
+}
+
+td input,
+td select {
+    border: none;
+    background: transparent;
+    padding: 5px;
+    width: 100%;
+    min-width: 0;
+}
+
+.obligation-table th:nth-child(1) { width: 34%; }
+.obligation-table th:nth-child(2) { width: 25%; }
+.obligation-table th:nth-child(3) { width: 25%; }
+.obligation-table th:nth-child(4) { width: 16%; }
+
+.row-actions {
+    margin-top: 10px;
+}
+
+.total-box {
+    max-width: 360px;
+    margin-left: auto;
+    margin-top: 15px;
+    border: 1px solid var(--border);
+    padding: 13px;
+    background: #f8fafc;
+}
+
+.total-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    font-size: 12px;
+}
+
+.total-line strong {
+    color: var(--navy);
+}
+
+.total-line.final {
+    border-top: 1px solid #cbd5e1;
+    margin-top: 5px;
+    padding-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.calculation-box {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    padding: 14px;
+    margin-top: 10px;
+}
+
+.calculation-box h3 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--navy);
+}
+
+.calculation-note {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+/* TERMS */
+
+.terms-box {
+    border: 1px solid #d5dde7;
+    padding: 12px;
+    font-size: 11px;
+    line-height: 1.7;
+    background: #fbfcfe;
+}
+
+.terms-box ul {
+    padding-left: 18px;
+    margin: 6px 0;
+}
+
+.declaration {
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+/* SIGNATURES */
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 12px;
+}
+
+.signature-box {
+    border: 1px solid var(--border);
+    padding: 12px;
+    min-height: 130px;
+}
+
+.signature-box h3 {
+    font-size: 12px;
+    color: var(--navy);
+    margin: 0 0 12px;
+}
+
+.signature-line {
+    margin-top: 18px;
+}
+
+.signature-line input {
+    border: none;
+    border-bottom: 1px solid #64748b;
+    border-radius: 0;
+    background: transparent;
+}
+
+.footer-note {
+    margin-top: 25px;
+    padding-top: 12px;
+    border-top: 1px solid #dbe2ea;
+    text-align: center;
+    font-size: 10px;
+    color: #64748b;
+}
+
+.required-mark {
+    color: #b42318;
+}
+
+/* SCREEN RESPONSIVE */
+
+@media (max-width: 700px) {
+    body {
+        padding: 10px;
+    }
+
+    .form-container {
+        padding: 18px 14px;
+    }
+
+    .company-header {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .logo-area {
+        width: 100%;
+        max-width: 220px;
+    }
+
+    .grid-2,
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .company-info {
+        grid-template-columns: 1fr;
+    }
+
+    .company-info .full {
+        grid-column: auto;
+    }
+
+    .document-title h1 {
+        font-size: 20px;
+    }
+
+    .signature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+        justify-content: flex-start;
+    }
+
+    .print-setting {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .table-wrap table {
+        min-width: 570px;
+    }
+}
+
+/* PRINT SETTINGS */
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@page letter {
+    size: Letter portrait;
+    margin: 12mm;
+}
+
+body.print-letter {
+    page: letter;
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    html,
+    body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    body {
+        font-size: 10pt;
+        color: #000;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .form-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .company-header {
+        grid-template-columns: 155px 1fr;
+        gap: 18px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+    }
+
+    .logo-area {
+        width: 150px;
+        height: 95px;
+        border: 1px solid #999;
+        background: white !important;
+    }
+
+    .document-title {
+        margin: 15px 0;
+    }
+
+    .document-title h1 {
+        font-size: 18pt;
+    }
+
+    .section {
+        margin-top: 16px;
+    }
+
+    .section-heading {
+        background: #eaf0f7 !important;
+        color: #17365d !important;
+        border-left: 3px solid #17365d;
+        padding: 7px 9px;
+        margin-bottom: 9px;
+        break-after: avoid;
+        page-break-after: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    input,
+    textarea,
+    select {
+        color: #000 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        font-size: 10pt;
+        border: 1px solid #aaa;
+        border-radius: 0;
+    }
+
+    input,
+    select {
+        min-height: 25px;
+        height: auto;
+        padding: 4px 5px;
+    }
+
+    textarea {
+        min-height: 50px;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        appearance: auto !important;
+        -webkit-appearance: auto !important;
+        border: initial !important;
+        width: 12px !important;
+        height: 12px !important;
+        min-height: 12px !important;
+    }
+
+    input[type="file"] {
+        display: none !important;
+    }
+
+    .table-wrap {
+        overflow: visible !important;
+    }
+
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        table-layout: fixed;
+    }
+
+    th,
+    td {
+        border: 1px solid #888 !important;
+        padding: 5px !important;
+        font-size: 9pt;
+        overflow-wrap: anywhere;
+    }
+
+    th {
+        background: #eaf0f7 !important;
+        color: #1e293b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    .section,
+    .signature-grid,
+    .calculation-box,
+    .terms-box {
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .field,
+    .grid-2,
+    .grid-3 {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    button,
+    .toolbar,
+    .row-actions {
+        display: none !important;
+    }
+
+    .total-box,
+    .calculation-box,
+    .terms-box,
+    .signature-box {
+        background: transparent !important;
+    }
+
+    .signature-box {
+        min-height: 120px;
+    }
+
+    .footer-note {
+        margin-top: 15px;
+    }
+
+    .invalid {
+        background: transparent !important;
+        border-color: #aaa !important;
+    }
+
+    .error-message {
+        display: none !important;
+    }
+
+    .section-heading,
+    .total-box,
+    .calculation-box,
+    .terms-box {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="form-container" id="loanFormContainer">
+
+    <!-- TOOLBAR -->
+    <div class="toolbar no-print">
+
+        <div class="print-setting">
+            <label for="paperSize">Paper Size:</label>
+            <select id="paperSize">
+                <option value="A4">A4 Portrait</option>
+                <option value="Letter">US Letter</option>
+            </select>
+        </div>
+
+        <button type="button" class="btn-secondary" id="resetBtn">
+            Reset Form
+        </button>
+
+        <button type="button" class="btn-primary" id="printBtn">
+            PRINT FORM
+        </button>
+    </div>
+
+    <!-- COMPANY HEADER -->
+    <header class="company-header">
+
+        <div class="logo-column">
+
+            <div class="logo-area" id="logoArea">
+                <span class="logo-placeholder" id="logoPlaceholder">
+                    Company Logo<br>
+                    <small>Upload your logo</small>
+                </span>
+
+                <img id="logoPreview" alt="Company Logo" style="display:none;">
+            </div>
+
+            <input
+                type="file"
+                id="logoUpload"
+                accept=".jpg,.jpeg,.png,.svg,.webp"
+                class="no-print"
+                style="display:none;"
+            >
+
+            <button
+                type="button"
+                class="btn-secondary btn-small no-print"
+                id="uploadLogoBtn"
+            >
+                Upload Company Logo
+            </button>
+
+        </div>
+
+        <div class="company-info">
+
+            <div class="field full">
+                <label>Company Name</label>
+                <input type="text" id="companyName" placeholder="Company / Lending Institution Name">
+            </div>
+
+            <div class="field full">
+                <label>Business Address</label>
+                <input type="text" id="companyAddress" placeholder="Business address">
+            </div>
+
+            <div class="field">
+                <label>Phone Number</label>
+                <input type="tel" id="companyPhone" placeholder="Phone number">
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" id="companyEmail" placeholder="Email address">
+            </div>
+
+            <div class="field">
+                <label>Website</label>
+                <input type="text" id="companyWebsite" placeholder="Website">
+            </div>
+
+            <div class="field">
+                <label>Business Registration Number</label>
+                <input type="text" id="companyRegistration" placeholder="Registration number">
+            </div>
+
+        </div>
+    </header>
+
+    <!-- TITLE -->
+    <div class="document-title">
+        <h1>LOAN APPLICATION FORM</h1>
+        <p>Please complete all required fields accurately and provide the requested supporting information.</p>
+    </div>
+
+    <!-- SECTION 1 -->
+    <section class="section">
+
+        <div class="section-heading">1. Application Information</div>
+
+        <div class="grid-3">
+
+            <div class="field">
+                <label>Application Number</label>
+                <input type="text" id="applicationNumber" placeholder="Application reference">
+            </div>
+
+            <div class="field">
+                <label>Application Date <span class="required-mark">*</span></label>
+                <input type="date" id="applicationDate" required>
+                <span class="error-message">Application date is required.</span>
+            </div>
+
+            <div class="field">
+                <label>Loan Officer / Representative</label>
+                <input type="text" id="loanOfficer" placeholder="Loan officer name">
+            </div>
+
+            <div class="field">
+                <label>Loan Type <span class="required-mark">*</span></label>
+                <select id="loanType" required>
+                    <option value="">Select Loan Type</option>
+                    <option>Personal Loan</option>
+                    <option>Business Loan</option>
+                    <option>Home Loan / Mortgage</option>
+                    <option>Auto Loan</option>
+                    <option>Education Loan</option>
+                    <option>Agricultural Loan</option>
+                    <option>Working Capital Loan</option>
+                    <option>Equipment / Machinery Loan</option>
+                    <option>Debt Consolidation Loan</option>
+                    <option>Other</option>
+                </select>
+                <span class="error-message">Please select a loan type.</span>
+            </div>
+
+            <div class="field">
+                <label>Loan Application Channel</label>
+                <select id="applicationChannel">
+                    <option value="">Select Channel</option>
+                    <option>In Person</option>
+                    <option>Online</option>
+                    <option>Telephone</option>
+                    <option>Referral</option>
+                    <option>Agent / Broker</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Preferred Contact Method</label>
+                <select id="contactMethod">
+                    <option value="">Select Method</option>
+                    <option>Phone</option>
+                    <option>Email</option>
+                    <option>SMS</option>
+                    <option>WhatsApp</option>
+                    <option>Postal Mail</option>
+                </select>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section">
+
+        <div class="section-heading">2. Applicant Information</div>
+
+        <div class="grid-2">
+
+            <div class="field">
+                <label>Applicant Type <span class="required-mark">*</span></label>
+                <select id="applicantType" required>
+                    <option value="">Select Applicant Type</option>
+                    <option>Individual</option>
+                    <option>Sole Proprietor</option>
+                    <option>Partnership</option>
+                    <option>Company / Corporation</option>
+                    <option>Other Legal Entity</option>
+                </select>
+                <span class="error-message">Applicant type is required.</span>
+            </div>
+
+            <div class="field">
+                <label>Full Legal Name / Business Name <span class="required-mark">*</span></label>
+                <input type="text" id="applicantName" required placeholder="Full legal name">
+                <span class="error-message">Applicant name is required.</span>
+            </div>
+
+            <div class="field">
+                <label>Father's / Spouse's Name</label>
+                <input type="text" id="relativeName" placeholder="Father's or spouse's name">
+            </div>
+
+            <div class="field">
+                <label>Date of Birth / Incorporation</label>
+                <input type="date" id="birthDate">
+            </div>
+
+            <div class="field">
+                <label>National ID / Registration Number</label>
+                <input type="text" id="nationalId" placeholder="ID or registration number">
+            </div>
+
+            <div class="field">
+                <label>Passport Number (if applicable)</label>
+                <input type="text" id="passportNumber" placeholder="Passport number">
+            </div>
+
+            <div class="field">
+                <label>Nationality</label>
+                <input type="text" id="nationality" placeholder="Nationality">
+            </div>
+
+            <div class="field">
+                <label>Marital Status</label>
+                <select id="maritalStatus">
+                    <option value="">Select Status</option>
+                    <option>Single</option>
+                    <option>Married</option>
+                    <option>Divorced</option>
+                    <option>Widowed</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Primary Phone Number <span class="required-mark">*</span></label>
+                <input type="tel" id="applicantPhone" required placeholder="Phone number">
+                <span class="error-message">Phone number is required.</span>
+            </div>
+
+            <div class="field">
+                <label>Alternate Phone Number</label>
+                <input type="tel" id="alternatePhone" placeholder="Alternate phone">
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" id="applicantEmail" placeholder="Email address">
+            </div>
+
+            <div class="field">
+                <label>Residential Status</label>
+                <select id="residentialStatus">
+                    <option value="">Select Status</option>
+                    <option>Owner</option>
+                    <option>Tenant</option>
+                    <option>Living with Family</option>
+                    <option>Employer Provided</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label>Current Residential Address <span class="required-mark">*</span></label>
+                <textarea id="residentialAddress" required placeholder="House / Street / City / State / Postal Code"></textarea>
+                <span class="error-message">Residential address is required.</span>
+            </div>
+
+            <div class="field full">
+                <label>Permanent Address</label>
+                <textarea id="permanentAddress" placeholder="Permanent address"></textarea>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section">
+
+        <div class="section-heading">3. Loan Request Details</div>
+
+        <div class="grid-3">
+
+            <div class="field">
+                <label>Requested Loan Amount <span class="required-mark">*</span></label>
+                <input type="number" id="loanAmount" min="0" step="0.01" required placeholder="0.00">
+                <span class="error-message">Enter a valid loan amount greater than zero.</span>
+            </div>
+
+            <div class="field">
+                <label>Currency</label>
+                <select id="currency">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="PKR">PKR - Pakistani Rupee</option>
+                    <option value="GBP">GBP - Pound Sterling</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="AED">AED - UAE Dirham</option>
+                    <option value="SAR">SAR - Saudi Riyal</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Loan Term</label>
+                <input type="number" id="loanTerm" min="1" max="600" step="1" placeholder="Number of months">
+            </div>
+
+            <div class="field">
+                <label>Preferred Interest Rate (% per annum)</label>
+                <input type="number" id="interestRate" min="0" max="100" step="0.01" placeholder="Annual interest rate">
+            </div>
+
+            <div class="field">
+                <label>Loan Purpose <span class="required-mark">*</span></label>
+                <select id="loanPurpose" required>
+                    <option value="">Select Purpose</option>
+                    <option>Business Expansion</option>
+                    <option>Working Capital</option>
+                    <option>Purchase of Equipment</option>
+                    <option>Property Purchase</option>
+                    <option>Home Renovation</option>
+                    <option>Vehicle Purchase</option>
+                    <option>Education</option>
+                    <option>Medical Expenses</option>
+                    <option>Debt Consolidation</option>
+                    <option>Agriculture</option>
+                    <option>Personal Expenses</option>
+                    <option>Other</option>
+                </select>
+                <span class="error-message">Loan purpose is required.</span>
+            </div>
+
+            <div class="field">
+                <label>Preferred Repayment Frequency</label>
+                <select id="repaymentFrequency">
+                    <option value="Monthly">Monthly</option>
+                    <option value="Biweekly">Biweekly</option>
+                    <option value="Weekly">Weekly</option>
+                    <option value="Quarterly">Quarterly</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Preferred Loan Start Date</label>
+                <input type="date" id="loanStartDate">
+            </div>
+
+            <div class="field">
+                <label>Preferred First Payment Date</label>
+                <input type="date" id="firstPaymentDate">
+            </div>
+
+            <div class="field">
+                <label>Loan Repayment Method</label>
+                <select id="repaymentMethod">
+                    <option value="">Select Method</option>
+                    <option>Bank Transfer</option>
+                    <option>Automatic Debit</option>
+                    <option>Cash</option>
+                    <option>Cheque</option>
+                    <option>Online Payment</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label>Detailed Explanation of Loan Purpose <span class="required-mark">*</span></label>
+                <textarea id="loanPurposeDetails" required placeholder="Explain how the requested funds will be used."></textarea>
+                <span class="error-message">Please explain the purpose of the loan.</span>
+            </div>
+
+        </div>
+
+        <!-- LOAN CALCULATOR -->
+        <div class="calculation-box">
+
+            <h3>Estimated Loan Repayment</h3>
+
+            <div class="grid-3">
+
+                <div class="field">
+                    <label>Estimated Monthly Payment</label>
+                    <input type="text" id="monthlyPaymentDisplay" readonly placeholder="Calculated automatically">
+                </div>
+
+                <div class="field">
+                    <label>Estimated Total Repayment</label>
+                    <input type="text" id="totalRepaymentDisplay" readonly placeholder="Calculated automatically">
+                </div>
+
+                <div class="field">
+                    <label>Estimated Total Interest</label>
+                    <input type="text" id="totalInterestDisplay" readonly placeholder="Calculated automatically">
+                </div>
+
+            </div>
+
+            <div class="calculation-note">
+                Estimates are based on the requested loan amount, annual interest rate,
+                and loan term. Actual payments may vary depending on lender approval,
+                fees, taxes, insurance, payment frequency, and final loan terms.
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section">
+
+        <div class="section-heading">4. Employment & Income Information</div>
+
+        <div class="grid-2">
+
+            <div class="field">
+                <label>Employment Status</label>
+                <select id="employmentStatus">
+                    <option value="">Select Status</option>
+                    <option>Employed - Full Time</option>
+                    <option>Employed - Part Time</option>
+                    <option>Self Employed</option>
+                    <option>Business Owner</option>
+                    <option>Contract Worker</option>
+                    <option>Retired</option>
+                    <option>Unemployed</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Employer / Business Name</label>
+                <input type="text" id="employerName" placeholder="Employer or business name">
+            </div>
+
+            <div class="field">
+                <label>Job Title / Occupation</label>
+                <input type="text" id="occupation" placeholder="Occupation">
+            </div>
+
+            <div class="field">
+                <label>Employment Start Date</label>
+                <input type="date" id="employmentStartDate">
+            </div>
+
+            <div class="field">
+                <label>Employer Phone</label>
+                <input type="tel" id="employerPhone" placeholder="Employer phone number">
+            </div>
+
+            <div class="field">
+                <label>Monthly Gross Income</label>
+                <input type="number" id="grossIncome" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Monthly Net Income</label>
+                <input type="number" id="netIncome" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Other Monthly Income</label>
+                <input type="number" id="otherIncome" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Other Income Source</label>
+                <input type="text" id="otherIncomeSource" placeholder="Rental income, investment, etc.">
+            </div>
+
+            <div class="field">
+                <label>Total Monthly Household Income</label>
+                <input type="number" id="householdIncome" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="section">
+
+        <div class="section-heading">5. Monthly Expenses & Financial Obligations</div>
+
+        <div class="grid-3">
+
+            <div class="field">
+                <label>Monthly Housing Expense</label>
+                <input type="number" id="housingExpense" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Monthly Utilities</label>
+                <input type="number" id="utilitiesExpense" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Monthly Food & Living Expenses</label>
+                <input type="number" id="livingExpense" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Monthly Transport Expenses</label>
+                <input type="number" id="transportExpense" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Monthly Medical Expenses</label>
+                <input type="number" id="medicalExpense" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Other Monthly Expenses</label>
+                <input type="number" id="otherExpense" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+        </div>
+
+        <div class="section" style="margin-top:18px;">
+
+            <label style="display:block;margin-bottom:8px;">
+                Existing Loans / Credit / Financial Obligations
+            </label>
+
+            <div class="table-wrap">
+                <table class="obligation-table" id="obligationTable">
+
+                    <thead>
+                        <tr>
+                            <th>Creditor / Institution</th>
+                            <th>Outstanding Balance</th>
+                            <th>Monthly Payment</th>
+                            <th class="no-print">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="obligationBody">
+
+                        <tr>
+                            <td>
+                                <input type="text" class="creditorName" placeholder="Creditor name">
+                            </td>
+                            <td>
+                                <input type="number" class="outstandingBalance" min="0" step="0.01" placeholder="0.00">
+                            </td>
+                            <td>
+                                <input type="number" class="monthlyObligation" min="0" step="0.01" placeholder="0.00">
+                            </td>
+                            <td class="no-print">
+                                <button type="button" class="btn-danger removeObligation">Remove</button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="row-actions no-print">
+                <button type="button" class="btn-secondary btn-small" id="addObligation">
+                    + Add Financial Obligation
+                </button>
+            </div>
+
+        </div>
+
+        <div class="total-box">
+
+            <div class="total-line">
+                <span>Total Monthly Income</span>
+                <strong id="displayTotalIncome">0.00</strong>
+            </div>
+
+            <div class="total-line">
+                <span>Total Monthly Living Expenses</span>
+                <strong id="displayTotalExpenses">0.00</strong>
+            </div>
+
+            <div class="total-line">
+                <span>Existing Monthly Loan Payments</span>
+                <strong id="displayExistingLoans">0.00</strong>
+            </div>
+
+            <div class="total-line final">
+                <span>Estimated Disposable Income</span>
+                <strong id="displayDisposableIncome">0.00</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 6 -->
+    <section class="section">
+
+        <div class="section-heading">6. Assets & Collateral Information</div>
+
+        <div class="grid-2">
+
+            <div class="field">
+                <label>Will Collateral Be Provided?</label>
+                <select id="collateralProvided">
+                    <option value="">Select Option</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                    <option>To Be Determined</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Collateral Type</label>
+                <select id="collateralType">
+                    <option value="">Select Collateral Type</option>
+                    <option>Real Estate / Property</option>
+                    <option>Vehicle</option>
+                    <option>Equipment / Machinery</option>
+                    <option>Cash Deposit</option>
+                    <option>Inventory</option>
+                    <option>Investment / Securities</option>
+                    <option>Personal Guarantee</option>
+                    <option>Business Assets</option>
+                    <option>Other</option>
+                    <option>Unsecured Loan</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Estimated Collateral Value</label>
+                <input type="number" id="collateralValue" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Collateral Ownership</label>
+                <select id="collateralOwnership">
+                    <option value="">Select Ownership</option>
+                    <option>Applicant Owned</option>
+                    <option>Jointly Owned</option>
+                    <option>Third Party Owned</option>
+                    <option>Business Owned</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label>Collateral Description / Location / Details</label>
+                <textarea id="collateralDescription" placeholder="Provide asset details, identification, address, condition, or other relevant information."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Guarantor Available?</label>
+                <select id="guarantorAvailable">
+                    <option value="">Select Option</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                    <option>To Be Determined</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Guarantor Name</label>
+                <input type="text" id="guarantorName" placeholder="Guarantor full name">
+            </div>
+
+            <div class="field">
+                <label>Guarantor Phone</label>
+                <input type="tel" id="guarantorPhone" placeholder="Guarantor contact number">
+            </div>
+
+            <div class="field">
+                <label>Relationship to Applicant</label>
+                <input type="text" id="guarantorRelationship" placeholder="Relationship">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 7 -->
+    <section class="section">
+
+        <div class="section-heading">7. Bank Account Information</div>
+
+        <div class="grid-2">
+
+            <div class="field">
+                <label>Bank Name</label>
+                <input type="text" id="bankName" placeholder="Bank name">
+            </div>
+
+            <div class="field">
+                <label>Account Holder Name</label>
+                <input type="text" id="accountHolder" placeholder="Account holder">
+            </div>
+
+            <div class="field">
+                <label>Account Number / IBAN</label>
+                <input type="text" id="accountNumber" placeholder="Account number or IBAN">
+            </div>
+
+            <div class="field">
+                <label>Branch Name</label>
+                <input type="text" id="bankBranch" placeholder="Branch">
+            </div>
+
+            <div class="field">
+                <label>Account Type</label>
+                <select id="accountType">
+                    <option value="">Select Account Type</option>
+                    <option>Current</option>
+                    <option>Savings</option>
+                    <option>Business</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Loan Disbursement Preference</label>
+                <select id="disbursementMethod">
+                    <option value="">Select Preference</option>
+                    <option>Bank Transfer</option>
+                    <option>Cheque</option>
+                    <option>Cash (if permitted)</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 8 -->
+    <section class="section">
+
+        <div class="section-heading">8. Supporting Documents Checklist</div>
+
+        <div class="grid-2">
+
+            <div class="field full">
+                <label>Documents Provided</label>
+
+                <div class="choice-group">
+
+                    <label class="choice">
+                        <input type="checkbox" id="docIdentity">
+                        Identity Document
+                    </label>
+
+                    <label class="choice">
+                        <input type="checkbox" id="docAddress">
+                        Proof of Address
+                    </label>
+
+                    <label class="choice">
+                        <input type="checkbox" id="docIncome">
+                        Income Proof / Salary Slips
+                    </label>
+
+                    <label class="choice">
+                        <input type="checkbox" id="docBank">
+                        Bank Statements
+                    </label>
+
+                    <label class="choice">
+                        <input type="checkbox" id="docEmployment">
+                        Employment Verification
+                    </label>
+
+                    <label class="choice">
+                        <input type="checkbox" id="docBusiness">
+                        Business Documents
+                    </label>
+
+                    <label class="choice">
+                        <input type="checkbox" id="docTax">
+                        Tax Returns
+                    </label>
+
+                    <label class="choice">
+                        <input type="checkbox" id="docCollateral">
+                        Collateral Documents
+                    </label>
+
+                    <label class="choice">
+                        <input type="checkbox" id="docGuarantor">
+                        Guarantor Documents
+                    </label>
+
+                    <label class="choice">
+                        <input type="checkbox" id="docOther">
+                        Other Documents
+                    </label>
+
+                </div>
+            </div>
+
+            <div class="field full">
+                <label>Other Documents / Missing Documents</label>
+                <textarea id="otherDocuments" placeholder="List any additional, pending, or missing documents."></textarea>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 9 -->
+    <section class="section">
+
+        <div class="section-heading">9. Applicant Declaration & Consent</div>
+
+        <div class="terms-box">
+
+            <p><strong>Applicant Declaration</strong></p>
+
+            <p>
+                I declare that the information provided in this loan application is true,
+                accurate, complete, and correct to the best of my knowledge. I understand
+                that the lending institution may request additional documents or information
+                to assess my application.
+            </p>
+
+            <ul>
+                <li>I authorize the lender to verify the information provided in this application.</li>
+                <li>I understand that submitting this application does not guarantee loan approval.</li>
+                <li>I understand that the loan amount, interest rate, repayment period, fees, and other terms are subject to lender review and approval.</li>
+                <li>I agree to provide additional information or documentation reasonably required for the assessment of my application.</li>
+                <li>I understand that inaccurate or incomplete information may affect the application decision.</li>
+            </ul>
+
+        </div>
+
+        <div class="field full" style="margin-top:12px;">
+
+            <div class="choice-group">
+
+                <label class="choice">
+                    <input type="checkbox" id="declarationAgree" required>
+                    I confirm that I have read and agree to the declaration above.
+                    <span class="required-mark">*</span>
+                </label>
+
+            </div>
+
+            <span class="error-message" id="declarationError">
+                Please confirm the declaration before printing.
+            </span>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 10 -->
+    <section class="section">
+
+        <div class="section-heading">10. Applicant Signature</div>
+
+        <div class="grid-2">
+
+            <div class="field">
+                <label>Applicant / Authorized Representative Name</label>
+                <input type="text" id="signatureApplicantName" placeholder="Name">
+            </div>
+
+            <div class="field">
+                <label>Applicant Signature (Type Name)</label>
+                <input type="text" id="applicantSignature" placeholder="Type signature name">
+            </div>
+
+            <div class="field">
+                <label>Signature Date</label>
+                <input type="date" id="applicantSignatureDate">
+            </div>
+
+            <div class="field">
+                <label>Place of Signing</label>
+                <input type="text" id="signatureLocation" placeholder="City / Location">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 11 -->
+    <section class="section">
+
+        <div class="section-heading">11. Lender / Internal Use Only</div>
+
+        <div class="grid-2">
+
+            <div class="field">
+                <label>Application Status</label>
+                <select id="applicationStatus">
+                    <option value="">Select Status</option>
+                    <option>Received</option>
+                    <option>Under Review</option>
+                    <option>Additional Documents Required</option>
+                    <option>Approved</option>
+                    <option>Conditionally Approved</option>
+                    <option>Rejected</option>
+                    <option>Withdrawn</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Credit Assessment</label>
+                <select id="creditAssessment">
+                    <option value="">Select Assessment</option>
+                    <option>Excellent</option>
+                    <option>Good</option>
+                    <option>Average</option>
+                    <option>High Risk</option>
+                    <option>Pending</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Approved Loan Amount</label>
+                <input type="number" id="approvedAmount" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Approved Interest Rate (%)</label>
+                <input type="number" id="approvedRate" min="0" max="100" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Reviewed By</label>
+                <input type="text" id="reviewedBy" placeholder="Reviewer name">
+            </div>
+
+            <div class="field">
+                <label>Review Date</label>
+                <input type="date" id="reviewDate">
+            </div>
+
+            <div class="field full">
+                <label>Internal Comments / Decision Notes</label>
+                <textarea id="internalComments" placeholder="Internal notes, review findings, or approval conditions."></textarea>
+            </div>
+
+        </div>
+
+        <div class="signature-grid">
+
+            <div class="signature-box">
+
+                <h3>Loan Officer / Reviewer</h3>
+
+                <div class="field">
+                    <label>Name</label>
+                    <input type="text" id="reviewerSignatureName">
+                </div>
+
+                <div class="field signature-line">
+                    <label>Signature</label>
+                    <input type="text" id="reviewerSignature">
+                </div>
+
+                <div class="field signature-line">
+                    <label>Date</label>
+                    <input type="date" id="reviewerSignatureDate">
+                </div>
+
+            </div>
+
+            <div class="signature-box">
+
+                <h3>Authorized Approval</h3>
+
+                <div class="field">
+                    <label>Name</label>
+                    <input type="text" id="approverName">
+                </div>
+
+                <div class="field signature-line">
+                    <label>Signature</label>
+                    <input type="text" id="approverSignature">
+                </div>
+
+                <div class="field signature-line">
+                    <label>Date</label>
+                    <input type="date" id="approverSignatureDate">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="footer-note">
+        Loan Application Form — Confidential Applicant Information
+    </div>
+
+</div>
+
+<script>
+(function () {
+    "use strict";
+
+    const formContainer = document.getElementById("loanFormContainer");
+
+    /* --------------------------------
+       LOGO UPLOAD
+    -------------------------------- */
+
+    const logoUpload = document.getElementById("logoUpload");
+    const logoPreview = document.getElementById("logoPreview");
+    const logoPlaceholder = document.getElementById("logoPlaceholder");
+    const uploadLogoBtn = document.getElementById("uploadLogoBtn");
+
+    uploadLogoBtn.addEventListener("click", function () {
+        logoUpload.click();
+    });
+
+    logoUpload.addEventListener("change", function () {
+        const file = this.files[0];
+
+        if (!file) return;
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/svg+xml",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert("Please upload a JPG, PNG, SVG, or WebP image.");
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+            logoPreview.src = event.target.result;
+            logoPreview.style.display = "block";
+            logoPlaceholder.style.display = "none";
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    /* --------------------------------
+       PAPER SIZE
+    -------------------------------- */
+
+    const paperSize = document.getElementById("paperSize");
+
+    paperSize.addEventListener("change", function () {
+        document.body.classList.toggle(
+            "print-letter",
+            this.value === "Letter"
+        );
+    });
+
+    /* --------------------------------
+       PRINT
+    -------------------------------- */
+
+    document.getElementById("printBtn").addEventListener("click", function () {
+
+        if (!validateForm()) {
+            alert("Please complete all required fields and correct any errors before printing.");
+            const firstInvalid = document.querySelector(".invalid");
+
+            if (firstInvalid) {
+                firstInvalid.focus();
+                firstInvalid.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+
+            return;
+        }
+
+        window.print();
+    });
+
+    /* --------------------------------
+       RESET
+    -------------------------------- */
+
+    document.getElementById("resetBtn").addEventListener("click", function () {
+
+        const confirmReset = confirm(
+            "Are you sure you want to reset the entire loan application? All entered information will be cleared."
+        );
+
+        if (!confirmReset) return;
+
+        formContainer.querySelectorAll("input, textarea, select").forEach(function (element) {
+
+            if (element.type === "checkbox" || element.type === "radio") {
+                element.checked = false;
+            } else if (element.type !== "file") {
+                element.value = "";
+            }
+        });
+
+        // Restore the default currency
+        document.getElementById("currency").value = "USD";
+
+        // Restore repayment frequency
+        document.getElementById("repaymentFrequency").value = "Monthly";
+
+        // Restore the default obligation row
+        document.getElementById("obligationBody").innerHTML = "";
+
+        addObligationRow();
+
+        // Remove uploaded logo
+        logoPreview.src = "";
+        logoPreview.style.display = "none";
+        logoPlaceholder.style.display = "block";
+        logoUpload.value = "";
+
+        // Reset paper size
+        paperSize.value = "A4";
+        document.body.classList.remove("print-letter");
+
+        // Clear validation messages
+        document.querySelectorAll(".invalid").forEach(function (element) {
+            element.classList.remove("invalid");
+        });
+
+        updateCalculations();
+    });
+
+    /* --------------------------------
+       FINANCIAL OBLIGATION TABLE
+    -------------------------------- */
+
+    const obligationBody = document.getElementById("obligationBody");
+
+    function addObligationRow() {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>
+                <input type="text" class="creditorName" placeholder="Creditor name">
+            </td>
+            <td>
+                <input type="number" class="outstandingBalance" min="0" step="0.01" placeholder="0.00">
+            </td>
+            <td>
+                <input type="number" class="monthlyObligation" min="0" step="0.01" placeholder="0.00">
+            </td>
+            <td class="no-print">
+                <button type="button" class="btn-danger removeObligation">Remove</button>
+            </td>
+        `;
+
+        obligationBody.appendChild(row);
+    }
+
+    document.getElementById("addObligation").addEventListener("click", function () {
+        addObligationRow();
+    });
+
+    obligationBody.addEventListener("click", function (event) {
+
+        if (!event.target.classList.contains("removeObligation")) return;
+
+        const rows = obligationBody.querySelectorAll("tr");
+
+        if (rows.length <= 1) {
+            rows[0].querySelectorAll("input").forEach(function (input) {
+                input.value = "";
+            });
+        } else {
+            event.target.closest("tr").remove();
+        }
+
+        updateCalculations();
+    });
+
+    /* --------------------------------
+       CALCULATIONS
+    -------------------------------- */
+
+    function getNumber(id) {
+        const value = parseFloat(document.getElementById(id).value);
+        return isFinite(value) && value >= 0 ? value : 0;
+    }
+
+    function formatCurrency(amount) {
+
+        const currency = document.getElementById("currency").value || "USD";
+
+        try {
+            return new Intl.NumberFormat(undefined, {
+                style: "currency",
+                currency: currency,
+                maximumFractionDigits: 2
+            }).format(amount);
+        } catch (error) {
+            return currency + " " + amount.toFixed(2);
+        }
+    }
+
+    function calculateLoan() {
+
+        const principal = getNumber("loanAmount");
+        const annualRate = getNumber("interestRate");
+        const months = getNumber("loanTerm");
+
+        if (principal <= 0 || months <= 0) {
+            return {
+                monthly: 0,
+                total: 0,
+                interest: 0
+            };
+        }
+
+        const monthlyRate = annualRate / 100 / 12;
+
+        let monthlyPayment;
+
+        if (monthlyRate === 0) {
+            monthlyPayment = principal / months;
+        } else {
+            const factor = Math.pow(1 + monthlyRate, months);
+            monthlyPayment = principal * monthlyRate * factor / (factor - 1);
+        }
+
+        const totalRepayment = monthlyPayment * months;
+        const totalInterest = totalRepayment - principal;
+
+        return {
+            monthly: monthlyPayment,
+            total: totalRepayment,
+            interest: totalInterest
+        };
+    }
+
+    function updateCalculations() {
+
+        const loan = calculateLoan();
+
+        document.getElementById("monthlyPaymentDisplay").value =
+            loan.monthly > 0 ? formatCurrency(loan.monthly) : "";
+
+        document.getElementById("totalRepaymentDisplay").value =
+            loan.total > 0 ? formatCurrency(loan.total) : "";
+
+        document.getElementById("totalInterestDisplay").value =
+            loan.interest >= 0 && loan.total > 0
+            ? formatCurrency(loan.interest)
+            : "";
+
+        // Income calculations
+        const netIncome = getNumber("netIncome");
+        const otherIncome = getNumber("otherIncome");
+        const householdIncome = getNumber("householdIncome");
+
+        const totalIncome = netIncome + otherIncome + householdIncome;
+
+        // Living expenses
+        const expenses =
+            getNumber("housingExpense") +
+            getNumber("utilitiesExpense") +
+            getNumber("livingExpense") +
+            getNumber("transportExpense") +
+            getNumber("medicalExpense") +
+            getNumber("otherExpense");
+
+        // Existing financial commitments
+        let monthlyLoans = 0;
+
+        obligationBody.querySelectorAll(".monthlyObligation").forEach(function (input) {
+            monthlyLoans += Math.max(0, parseFloat(input.value) || 0);
+        });
+
+        const disposableIncome = totalIncome - expenses - monthlyLoans;
+
+        document.getElementById("displayTotalIncome").textContent =
+            formatCurrency(totalIncome);
+
+        document.getElementById("displayTotalExpenses").textContent =
+            formatCurrency(expenses);
+
+        document.getElementById("displayExistingLoans").textContent =
+            formatCurrency(monthlyLoans);
+
+        document.getElementById("displayDisposableIncome").textContent =
+            formatCurrency(disposableIncome);
+    }
+
+    formContainer.addEventListener("input", function () {
+        updateCalculations();
+    });
+
+    formContainer.addEventListener("change", function () {
+        updateCalculations();
+    });
+
+    /* --------------------------------
+       VALIDATION
+    -------------------------------- */
+
+    function validateForm() {
+
+        let valid = true;
+
+        // Clear previous validation
+        document.querySelectorAll(".invalid").forEach(function (element) {
+            element.classList.remove("invalid");
+        });
+
+        const requiredFields = [
+            "applicationDate",
+            "loanType",
+            "applicantType",
+            "applicantName",
+            "applicantPhone",
+            "residentialAddress",
+            "loanAmount",
+            "loanPurpose",
+            "loanPurposeDetails"
+        ];
+
+        requiredFields.forEach(function (id) {
+
+            const element = document.getElementById(id);
+
+            if (!element.value.trim()) {
+                element.classList.add("invalid");
+                valid = false;
+            }
+        });
+
+        // Loan amount must be greater than zero
+        const loanAmount = document.getElementById("loanAmount");
+
+        if (loanAmount.value !== "" && parseFloat(loanAmount.value) <= 0) {
+            loanAmount.classList.add("invalid");
+            valid = false;
+        }
+
+        // Email validation
+        const emailFields = [
+            "companyEmail",
+            "applicantEmail"
+        ];
+
+        emailFields.forEach(function (id) {
+
+            const element = document.getElementById(id);
+
+            if (element.value.trim() !== "" && !element.checkValidity()) {
+                element.classList.add("invalid");
+                valid = false;
+            }
+        });
+
+        // Interest rate validation
+        const rate = document.getElementById("interestRate");
+
+        if (rate.value !== "" && (
+            parseFloat(rate.value) < 0 ||
+            parseFloat(rate.value) > 100
+        )) {
+            rate.classList.add("invalid");
+            valid = false;
+        }
+
+        // Loan term validation
+        const term = document.getElementById("loanTerm");
+
+        if (term.value !== "" && (
+            parseInt(term.value, 10) <= 0 ||
+            parseInt(term.value, 10) > 600
+        )) {
+            term.classList.add("invalid");
+            valid = false;
+        }
+
+        // Date validation: first payment should not precede loan start date
+        const startDate = document.getElementById("loanStartDate");
+        const firstPayment = document.getElementById("firstPaymentDate");
+
+        if (
+            startDate.value &&
+            firstPayment.value &&
+            firstPayment.value < startDate.value
+        ) {
+            firstPayment.classList.add("invalid");
+            valid = false;
+        }
+
+        // Applicant declaration
+        const declaration = document.getElementById("declarationAgree");
+
+        if (!declaration.checked) {
+            declaration.classList.add("invalid");
+            valid = false;
+        }
+
+        return valid;
+    }
+
+    /* --------------------------------
+       INITIALIZATION
+    -------------------------------- */
+
+    // Default application date to today
+    const today = new Date();
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
+
+    document.getElementById("applicationDate").value = localDate;
+
+    // Initialize financial calculations
+    updateCalculations();
+
+})();
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

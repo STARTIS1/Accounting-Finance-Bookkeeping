@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Receipt Form</title>
+<style>
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 980px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+:root{
+  --navy:#183653;--blue:#28618c;--pale:#eaf1f7;--line:#cbd5df;
+  --ink:#263442;--muted:#637282;--white:#fff;--danger:#a52d2d;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#eef2f6;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45}
+.toolbar{max-width:980px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;align-items:center}
+button,.button-like{border:0;border-radius:5px;padding:10px 15px;font-weight:700;font-size:13px;cursor:pointer}
+.btn-primary{background:var(--navy);color:#fff}.btn-secondary{background:#e2eaf1;color:var(--navy);border:1px solid #c5d2df}
+.btn-danger{background:#fff1f1;color:#922b2b;border:1px solid #e6caca}
+.paper-size{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+.paper-size select{padding:8px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.form-container{max-width:980px;margin:0 auto;background:#fff;padding:34px 38px;box-shadow:0 5px 24px #1b344414;border:1px solid #e1e7ed}
+.company-header{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start;padding-bottom:22px;border-bottom:3px solid var(--navy)}
+.logo-panel{min-height:120px;border:1px dashed #aab8c5;border-radius:5px;display:flex;align-items:center;justify-content:center;position:relative;padding:8px;text-align:center;color:#8493a1;background:#fbfcfd}
+.logo-panel img{max-width:100%;max-height:112px;object-fit:contain;display:none}
+.logo-placeholder{font-size:12px}
+.logo-actions{margin-top:8px}
+.company-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label,.small-label{font-size:11px;font-weight:700;color:#536577;text-transform:uppercase;letter-spacing:.35px}
+input,select,textarea{width:100%;min-width:0;border:1px solid #cbd5df;border-radius:4px;padding:8px 9px;font:inherit;color:var(--ink);background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #b7d0e5;border-color:var(--blue)}
+textarea{resize:vertical;min-height:65px}
+.company-name{grid-column:1/-1}
+.document-heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:24px 0 18px}
+h1{margin:0;color:var(--navy);font-size:27px;line-height:1.2;letter-spacing:.5px}
+.subtitle{margin:5px 0 0;color:var(--muted);font-size:12px}
+.receipt-number{width:210px;text-align:right}
+.receipt-number label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.receipt-number input{text-align:right;font-weight:700;color:var(--navy)}
+.section{margin-top:18px}
+.section-heading{margin:0 0 11px;padding:8px 11px;background:var(--pale);border-left:4px solid var(--blue);color:var(--navy);font-size:13px;text-transform:uppercase;letter-spacing:.45px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px}
+.items-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.items-table th{background:var(--navy);color:#fff;text-align:left;font-size:11px;padding:9px 7px}
+.items-table td{border:1px solid var(--line);padding:6px}
+.items-table input{border:0;border-radius:0;padding:6px 4px;background:transparent}
+.items-table input:focus{outline:1px solid #8eb4d3}
+.items-table .num{text-align:right}
+.items-table .description-col{width:48%}.items-table .qty-col{width:13%}.items-table .rate-col{width:17%}.items-table .amount-col{width:17%}.items-table .action-col{width:5%}
+.row-remove{padding:4px 7px;background:#fff1f1;color:#922b2b;border:1px solid #e6caca}
+.add-row{margin-top:8px;padding:7px 11px}
+.summary-wrap{display:flex;justify-content:flex-end;margin-top:14px}
+.summary{width:min(360px,100%);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.summary-line{display:grid;grid-template-columns:1fr 135px;align-items:center;gap:12px;padding:8px 11px;border-bottom:1px solid #e6ebf0}
+.summary-line:last-child{border-bottom:0}
+.summary-line label{font-size:12px;color:#526273}
+.summary-line input{text-align:right;padding:6px}
+.summary-line.total{background:var(--pale);font-weight:700;color:var(--navy);font-size:15px}
+.summary-line.total input{font-weight:700;color:var(--navy)}
+.summary-line.balance{background:#f7f9fb;font-weight:700}
+.amount-words{margin-top:13px}
+.payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.payment-note{margin-top:10px;padding:11px 13px;background:#f8fafc;border:1px solid #dce4eb;border-radius:4px;color:#526273;font-size:12px}
+.signature-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:34px}
+.signature{padding-top:32px;border-bottom:1px solid #526273;min-height:60px}
+.signature-label{font-size:11px;color:var(--muted);margin-top:6px}
+.footer-note{margin-top:24px;padding-top:12px;border-top:1px solid #dce3e9;text-align:center;color:#718091;font-size:10px}
+.error{display:none;color:var(--danger);font-size:12px;margin:8px 0}
+@media(max-width:700px){
+ body{padding:10px}.form-container{padding:20px 15px}
+ .company-header{grid-template-columns:1fr}.logo-panel{max-width:180px}
+ .company-fields,.grid-2,.grid-3,.payment-grid{grid-template-columns:1fr}
+ .document-heading{flex-direction:column}.receipt-number{width:100%;text-align:left}
+ .receipt-number input{text-align:left}
+ .items-table{min-width:650px}.table-scroll{overflow-x:auto}
+ .signature-grid{gap:20px}
+}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+ body{margin:0;padding:0;background:#fff;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .toolbar,.no-print,.logo-actions,.row-remove-col{display:none!important}
+ .form-container{width:100%;max-width:none;margin:0;padding:0;border:0;box-shadow:none}
+ input,textarea,select{color:#000!important;background:transparent!important;box-shadow:none!important;border-color:transparent!important;padding:2px 1px}
+ input::placeholder,textarea::placeholder{color:transparent}
+ .company-header{grid-template-columns:125px 1fr;gap:16px}
+ .logo-panel{border:0;min-height:90px;padding:0}
+ .logo-panel img{max-height:85px}
+ .document-heading{padding:16px 0 12px}
+ h1{font-size:22pt}
+ .section{margin-top:13px}
+ .section-heading{break-after:avoid;page-break-after:avoid;padding:6px 8px}
+ .items-table{width:100%;min-width:0}
+ .items-table th{font-size:9pt;padding:6px 5px}
+ .items-table td{padding:4px}
+ .items-table input{font-size:9pt}
+ .summary{width:320px}
+ .summary-line{padding:5px 8px}
+ .payment-note{break-inside:avoid}
+ .signature-grid{break-inside:avoid}
+ tr{break-inside:avoid;page-break-inside:avoid}
+ thead{display:table-header-group}
+ .footer-note{margin-top:18px}
+}
+</style>
+</head>
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="toolbar no-print">
+  <label class="paper-size">Paper size
+    <select id="paperSize" aria-label="Print paper size">
+      <option value="A4">A4</option><option value="Letter">US Letter</option>
+    </select>
+  </label>
+  <button type="button" class="btn-secondary" id="resetBtn">Reset Form</button>
+  <button type="button" class="btn-primary" id="printBtn">PRINT FORM / SAVE AS PDF</button>
+</div>
+
+<main class="form-container">
+  <header class="company-header">
+    <div>
+      <div class="logo-panel" id="logoPanel">
+        <span class="logo-placeholder" id="logoPlaceholder">COMPANY<br>LOGO</span>
+        <img id="logoPreview" alt="Uploaded company logo">
+      </div>
+      <div class="logo-actions no-print">
+        <label class="button-like btn-secondary" for="logoUpload">Upload Logo</label>
+        <input id="logoUpload" type="file" accept=".jpg,.jpeg,.png,.svg,.webp,image/jpeg,image/png,image/svg+xml,image/webp" hidden>
+      </div>
+    </div>
+    <div class="company-fields">
+      <div class="field company-name"><label for="companyName">Company Name</label><input id="companyName" placeholder="Your Business Name"></div>
+      <div class="field"><label for="companyAddress">Business Address</label><input id="companyAddress" placeholder="Street, City, Country"></div>
+      <div class="field"><label for="companyPhone">Phone Number</label><input id="companyPhone" type="tel" placeholder="+1 000 000 0000"></div>
+      <div class="field"><label for="companyEmail">Email Address</label><input id="companyEmail" type="email" placeholder="name@business.com"></div>
+      <div class="field"><label for="companyWebsite">Website</label><input id="companyWebsite" placeholder="www.example.com"></div>
+      <div class="field"><label for="registrationNo">Business Registration No. (Optional)</label><input id="registrationNo" placeholder="Registration number"></div>
+      <div class="field"><label for="taxId">Tax ID (Optional)</label><input id="taxId" placeholder="Tax identification number"></div>
+    </div>
+  </header>
+
+  <section class="document-heading">
+    <div><h1>PAYMENT RECEIPT</h1><p class="subtitle">Official acknowledgement of payment received</p></div>
+    <div class="receipt-number">
+      <label for="receiptNo">Receipt Number</label>
+      <input id="receiptNo" value="REC-0001" required>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">Receipt Information</h2>
+    <div class="grid-3">
+      <div class="field"><label for="receiptDate">Receipt Date *</label><input id="receiptDate" type="date" required></div>
+      <div class="field"><label for="receiptTime">Time (Optional)</label><input id="receiptTime" type="time"></div>
+      <div class="field"><label for="currency">Currency</label>
+        <select id="currency">
+          <option value="USD" data-symbol="$">USD - US Dollar ($)</option>
+          <option value="PKR" data-symbol="Rs.">PKR - Pakistani Rupee (Rs.)</option>
+          <option value="GBP" data-symbol="£">GBP - Pound Sterling (£)</option>
+          <option value="EUR" data-symbol="€">EUR - Euro (€)</option>
+          <option value="AED" data-symbol="AED">AED - UAE Dirham</option>
+          <option value="CAD" data-symbol="C$">CAD - Canadian Dollar (C$)</option>
+          <option value="AUD" data-symbol="A$">AUD - Australian Dollar (A$)</option>
+          <option value="INR" data-symbol="₹">INR - Indian Rupee (₹)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">Received From</h2>
+    <div class="grid-2">
+      <div class="field"><label for="payerName">Customer / Payer Name *</label><input id="payerName" required placeholder="Full name or business name"></div>
+      <div class="field"><label for="payerPhone">Phone Number</label><input id="payerPhone" type="tel" placeholder="Contact number"></div>
+      <div class="field"><label for="payerEmail">Email Address</label><input id="payerEmail" type="email" placeholder="Email address"></div>
+      <div class="field"><label for="payerAddress">Billing Address</label><input id="payerAddress" placeholder="Address, city, country"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">Payment Details</h2>
+    <div class="table-scroll">
+      <table class="items-table" id="itemsTable">
+        <colgroup><col class="description-col"><col class="qty-col"><col class="rate-col"><col class="amount-col"><col class="action-col"></colgroup>
+        <thead><tr><th>Description / Payment For</th><th class="num">Qty</th><th class="num">Unit Price</th><th class="num">Amount</th><th class="row-remove-col no-print"></th></tr></thead>
+        <tbody id="itemsBody">
+          <tr>
+            <td><input aria-label="Description" class="desc" placeholder="Description of goods or services"></td>
+            <td><input aria-label="Quantity" class="qty num" type="number" min="0" step="0.01" value="1"></td>
+            <td><input aria-label="Unit price" class="rate num" type="number" min="0" step="0.01" value="0"></td>
+            <td><input aria-label="Line amount" class="line-amount num" value="0.00" readonly></td>
+            <td class="row-remove-col no-print"><button type="button" class="row-remove" aria-label="Remove row">×</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <button type="button" class="btn-secondary add-row no-print" id="addRow">+ Add Item</button>
+
+    <div class="summary-wrap">
+      <div class="summary">
+        <div class="summary-line"><label for="subtotal">Subtotal</label><input id="subtotal" value="0.00" readonly></div>
+        <div class="summary-line"><label for="discount">Discount</label><input id="discount" type="number" min="0" step="0.01" value="0"></div>
+        <div class="summary-line"><label for="taxRate">Tax (%)</label><input id="taxRate" type="number" min="0" max="100" step="0.01" value="0"></div>
+        <div class="summary-line"><label for="taxAmount">Tax Amount</label><input id="taxAmount" value="0.00" readonly></div>
+        <div class="summary-line total"><label for="grandTotal">Total Amount</label><input id="grandTotal" value="0.00" readonly></div>
+        <div class="summary-line"><label for="amountReceived">Amount Received *</label><input id="amountReceived" type="number" min="0" step="0.01" value="0" required></div>
+        <div class="summary-line balance"><label for="balanceDue">Balance Due</label><input id="balanceDue" value="0.00" readonly></div>
+      </div>
+    </div>
+    <div class="field amount-words"><label for="amountWords">Amount in Words (Optional)</label><textarea id="amountWords" placeholder="Write the received amount in words"></textarea></div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">Payment Method & Reference</h2>
+    <div class="payment-grid">
+      <div class="field"><label for="paymentMethod">Payment Method *</label>
+        <select id="paymentMethod" required>
+          <option value="">Select payment method</option>
+          <option>Cash</option><option>Bank Transfer</option><option>Credit Card</option>
+          <option>Debit Card</option><option>Cheque</option><option>Mobile Wallet</option><option>Online Payment</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label for="paymentStatus">Payment Status</label>
+        <select id="paymentStatus"><option>Paid in Full</option><option>Partially Paid</option><option>Advance Payment</option></select>
+      </div>
+      <div class="field"><label for="transactionRef">Transaction / Cheque Reference</label><input id="transactionRef" placeholder="Transaction ID or cheque number"></div>
+      <div class="field"><label for="bankName">Bank / Wallet Name (Optional)</label><input id="bankName" placeholder="Bank or wallet provider"></div>
+      <div class="field"><label for="relatedInvoice">Related Invoice / Order No.</label><input id="relatedInvoice" placeholder="Invoice or order reference"></div>
+      <div class="field"><label for="receivedBy">Payment Received By *</label><input id="receivedBy" required placeholder="Name of receiver"></div>
+    </div>
+    <div class="payment-note">This receipt confirms that the payment stated above has been received by the business. Please retain this document for your records.</div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">Additional Notes</h2>
+    <div class="field"><label for="notes">Notes / Remarks</label><textarea id="notes" placeholder="Enter any additional payment information or remarks"></textarea></div>
+  </section>
+
+  <section class="section">
+    <div class="signature-grid">
+      <div><div class="signature"></div><div class="signature-label">Authorized Signature / Stamp</div></div>
+      <div><div class="signature"></div><div class="signature-label">Payer Signature (Optional)</div></div>
+    </div>
+  </section>
+
+  <div class="footer-note">Thank you for your payment. This receipt is generated for record-keeping purposes.</div>
+  <p id="validationError" class="error" role="alert"></p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const itemsBody = $("itemsBody");
+  const numeric = value => {
+    const n = Number.parseFloat(value);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  };
+  const money = value => numeric(value).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  const currencySymbol = () => $("currency").selectedOptions[0]?.dataset.symbol || "";
+  const currencyInputs = ["subtotal","taxAmount","grandTotal","balanceDue"];
+
+  function updateTotals(){
+    let subtotal = 0;
+    [...itemsBody.querySelectorAll("tr")].forEach(row=>{
+      const qty = numeric(row.querySelector(".qty").value);
+      const rate = numeric(row.querySelector(".rate").value);
+      const amount = qty * rate;
+      row.querySelector(".line-amount").value = money(amount);
+      subtotal += amount;
+    });
+    const discount = Math.min(numeric($("discount").value),subtotal);
+    const taxable = Math.max(0,subtotal-discount);
+    const taxRate = Math.min(100,numeric($("taxRate").value));
+    const tax = taxable * taxRate / 100;
+    const total = taxable + tax;
+    const received = numeric($("amountReceived").value);
+    $("subtotal").value = money(subtotal);
+    $("taxAmount").value = money(tax);
+    $("grandTotal").value = money(total);
+    $("balanceDue").value = money(Math.max(0,total-received));
+    $("paymentStatus").value = received >= total && total > 0 ? "Paid in Full" : (received > 0 ? "Partially Paid" : "Advance Payment");
+    currencyInputs.forEach(id=>{ $(id).title = currencySymbol()+" "+$(id).value; });
+  }
+
+  function renumberRows(){
+    [...itemsBody.querySelectorAll("tr")].forEach((row,index)=>{
+      row.querySelector(".desc").setAttribute("aria-label","Description row "+(index+1));
+    });
+  }
+  function addRow(){
+    const row = document.createElement("tr");
+    row.innerHTML = '<td><input aria-label="Description" class="desc" placeholder="Description of goods or services"></td>'+
+      '<td><input aria-label="Quantity" class="qty num" type="number" min="0" step="0.01" value="1"></td>'+
+      '<td><input aria-label="Unit price" class="rate num" type="number" min="0" step="0.01" value="0"></td>'+
+      '<td><input aria-label="Line amount" class="line-amount num" value="0.00" readonly></td>'+
+      '<td class="row-remove-col no-print"><button type="button" class="row-remove" aria-label="Remove row">×</button></td>';
+    itemsBody.appendChild(row);
+    renumberRows();updateTotals();
+  }
+
+  $("addRow").addEventListener("click",addRow);
+  itemsBody.addEventListener("input",e=>{
+    if(e.target.matches(".qty,.rate")) updateTotals();
+  });
+  itemsBody.addEventListener("click",e=>{
+    const btn=e.target.closest(".row-remove");
+    if(!btn)return;
+    if(itemsBody.querySelectorAll("tr").length===1){
+      const row=btn.closest("tr");row.querySelector(".desc").value="";
+      row.querySelector(".qty").value="1";row.querySelector(".rate").value="0";
+    }else btn.closest("tr").remove();
+    renumberRows();updateTotals();
+  });
+  ["discount","taxRate","amountReceived","currency"].forEach(id=>$(id).addEventListener("input",updateTotals));
+  $("currency").addEventListener("change",updateTotals);
+
+  $("logoUpload").addEventListener("change",e=>{
+    const file=e.target.files && e.target.files[0];
+    if(!file)return;
+    const allowed=["image/jpeg","image/png","image/svg+xml","image/webp"];
+    if(!allowed.includes(file.type)){
+      alert("Please select a JPG, PNG, SVG or WebP image.");e.target.value="";return;
+    }
+    if(file.size>5*1024*1024){
+      alert("Please choose a logo smaller than 5 MB.");e.target.value="";return;
+    }
+    const reader=new FileReader();
+    reader.onload=()=>{
+      $("logoPreview").src=reader.result;
+      $("logoPreview").style.display="block";
+      $("logoPlaceholder").style.display="none";
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $("paperSize").addEventListener("change",e=>{
+    let style=$("dynamicPageStyle");
+    if(!style){style=document.createElement("style");style.id="dynamicPageStyle";document.head.appendChild(style);}
+    style.textContent="@page{size:"+ (e.target.value==="Letter"?"Letter":"A4") +" portrait;margin:12mm}";
+  });
+  $("printBtn").addEventListener("click",()=>{
+    const required=["receiptNo","receiptDate","payerName","paymentMethod","amountReceived","receivedBy"];
+    let firstInvalid=null;
+    required.forEach(id=>{
+      const el=$(id);
+      if(!el.value.trim() || (el.type==="number" && Number(el.value)<0)){
+        el.style.borderColor="#b33131";if(!firstInvalid)firstInvalid=el;
+      }else el.style.borderColor="";
+    });
+    if(firstInvalid){
+      $("validationError").textContent="Please complete all required fields marked with an asterisk before printing.";
+      $("validationError").style.display="block";firstInvalid.focus();return;
+    }
+    $("validationError").style.display="none";
+    window.print();
+  });
+  $("resetBtn").addEventListener("click",()=>{
+    if(!confirm("Reset all receipt information? This cannot be undone."))return;
+    document.querySelectorAll("input:not([type=file]),textarea").forEach(el=>{
+      if(el.id==="receiptNo")el.value="REC-0001";
+      else if(el.id==="currency")return;
+      else if(el.classList.contains("qty"))el.value="1";
+      else if(el.classList.contains("rate")||el.id==="discount"||el.id==="taxRate"||el.id==="amountReceived")el.value="0";
+      else if(el.classList.contains("line-amount"))el.value="0.00";
+      else el.value="";
+      el.style.borderColor="";
+    });
+    $("receiptDate").value=new Date().toISOString().slice(0,10);
+    $("paymentMethod").value="";
+    $("paymentStatus").value="Paid in Full";
+    $("logoUpload").value="";$("logoPreview").removeAttribute("src");
+    $("logoPreview").style.display="none";$("logoPlaceholder").style.display="block";
+    while(itemsBody.querySelectorAll("tr").length>1)itemsBody.lastElementChild.remove();
+    $("itemsBody .desc").value="";$("itemsBody .qty").value="1";$("itemsBody .rate").value="0";
+    $("notes").value="";$("amountWords").value="";
+    $("validationError").style.display="none";updateTotals();
+  });
+
+  $("receiptDate").value=new Date().toISOString().slice(0,10);
+  updateTotals();
+})();
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

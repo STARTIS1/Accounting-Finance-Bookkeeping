@@ -1,0 +1,1349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Application Form</title>
+
+<style>
+:root {
+    --navy: #1e3557;
+    --blue: #315b89;
+    --border: #d6dce5;
+    --light: #f4f7fa;
+    --text: #273444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef1f5;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.toolbar {
+    max-width: 950px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+button {
+    border: none;
+    border-radius: 4px;
+    padding: 9px 15px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.print-btn {
+    background: var(--navy);
+    color: #fff;
+}
+
+.reset-btn {
+    background: #e5e9ef;
+    color: #333;
+}
+
+.add-btn {
+    background: var(--blue);
+    color: #fff;
+    padding: 7px 12px;
+    font-size: 11px;
+}
+
+.remove-btn {
+    background: #f1e5e5;
+    color: #a33030;
+    padding: 5px 9px;
+    font-size: 11px;
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 950px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.form-container {
+    max-width: 950px;
+    margin: auto;
+    background: #fff;
+    padding: 35px;
+    border: 1px solid #dfe4eb;
+    box-shadow: 0 3px 15px rgba(20,40,60,0.07);
+}
+
+.header {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 25px;
+    padding-bottom: 22px;
+    border-bottom: 2px solid var(--navy);
+}
+
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.logo-box {
+    width: 160px;
+    min-height: 90px;
+    border: 1px dashed #b9c4d2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #8b96a5;
+    font-size: 12px;
+    text-align: center;
+    padding: 8px;
+}
+
+.logo-box img {
+    max-width: 100%;
+    max-height: 110px;
+    object-fit: contain;
+}
+
+.logo-controls {
+    margin-top: 8px;
+}
+
+.logo-controls button {
+    background: #edf2f7;
+    color: var(--navy);
+    font-size: 11px;
+    padding: 6px 9px;
+}
+
+.company-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 12px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #49586a;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    color: #222;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #6687ad;
+    box-shadow: 0 0 0 2px rgba(49,91,137,0.08);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 55px;
+}
+
+input[type="checkbox"], input[type="radio"] {
+    width: auto;
+    accent-color: var(--navy);
+}
+
+.document-title {
+    text-align: center;
+    margin: 24px 0;
+}
+
+.document-title h1 {
+    font-size: 23px;
+    color: var(--navy);
+    margin: 0 0 6px;
+    letter-spacing: 0.6px;
+}
+
+.document-title p {
+    margin: 0;
+    font-size: 11px;
+    color: #667587;
+}
+
+.section {
+    margin-top: 20px;
+}
+
+.section-heading {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 9px 11px;
+    margin: 0 0 12px;
+    letter-spacing: 0.3px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px 15px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.radio-group, .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 5px 0;
+}
+
+.choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+    font-size: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 5px;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 7px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #f0f3f7;
+    font-size: 11px;
+    font-weight: 600;
+    color: #34465d;
+}
+
+td input {
+    border: none;
+    padding: 5px;
+    min-width: 70px;
+    border-radius: 0;
+}
+
+td input:focus {
+    background: #f8fbff;
+    box-shadow: none;
+    border-bottom: 1px solid #6788aa;
+}
+
+.row-number {
+    text-align: center;
+    font-size: 12px;
+    width: 35px;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 15px;
+}
+
+.signature-box {
+    border-bottom: 1px solid #7b8795;
+    min-height: 50px;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 5px;
+    color: #667587;
+    font-size: 11px;
+}
+
+.signature-caption {
+    font-size: 10px;
+    color: #667587;
+    margin-top: 5px;
+}
+
+.notice {
+    background: #f6f8fb;
+    border: 1px solid #dce3ec;
+    padding: 12px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.review-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 12px;
+}
+
+.error-message {
+    color: #b42323;
+    font-size: 12px;
+    display: none;
+    margin-bottom: 10px;
+}
+
+input.invalid, select.invalid, textarea.invalid {
+    border: 1px solid #c93636 !important;
+    background: #fff6f6 !important;
+}
+
+.footer-note {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 10px;
+    color: #8490a0;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    body {
+        padding: 10px;
+    }
+
+    .form-container {
+        padding: 18px;
+    }
+
+    .header {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .company-grid, .grid-2, .grid-3, .grid-4,
+    .signature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .logo-box {
+        width: 140px;
+    }
+
+    .document-title h1 {
+        font-size: 20px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    .toolbar {
+        justify-content: center;
+    }
+}
+
+/* Print */
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+.form-container {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        font-size: 10pt;
+    }
+
+    .no-print, .toolbar, button, .logo-controls {
+        display: none !important;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    input, select, textarea {
+        color: #000 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border-color: #b8b8b8;
+        font-size: 9.5pt;
+    }
+
+    input[type="checkbox"], input[type="radio"] {
+        display: inline-block !important;
+    }
+
+    .section-heading {
+        background: #e8edf3 !important;
+        color: #172c47 !important;
+        border: 1px solid #b8c5d4;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #e8edf3 !important;
+        color: #172c47 !important;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    .header {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .section {
+        break-inside: auto;
+    }
+
+    .signature-grid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    textarea {
+        overflow: visible;
+    }
+}
+
+@media print and (max-width: 0) {
+    body {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="toolbar no-print">
+    <button class="print-btn" onclick="printForm()">PRINT FORM / SAVE PDF</button>
+    <button class="reset-btn" onclick="resetForm()">RESET FORM</button>
+</div>
+
+<div class="form-container" id="creditApplicationForm">
+
+<!-- HEADER -->
+<div class="header">
+
+    <div class="logo-area">
+        <div class="logo-box" id="logoPreview">
+            Company Logo
+        </div>
+        <div class="logo-controls no-print">
+            <input type="file" id="logoUpload" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+            <button type="button" onclick="document.getElementById('logoUpload').click()">Upload Logo</button>
+            <button type="button" onclick="removeLogo()">Remove Logo</button>
+        </div>
+    </div>
+
+    <div class="company-grid">
+        <div class="field">
+            <label>Company Name</label>
+            <input type="text" placeholder="Enter company name">
+        </div>
+        <div class="field">
+            <label>Business Registration Number</label>
+            <input type="text" placeholder="Registration number">
+        </div>
+        <div class="field full">
+            <label>Business Address</label>
+            <input type="text" placeholder="Street address, city, state, ZIP">
+        </div>
+        <div class="field">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Business phone">
+        </div>
+        <div class="field">
+            <label>Email Address</label>
+            <input type="email" placeholder="Business email">
+        </div>
+        <div class="field full">
+            <label>Website</label>
+            <input type="url" placeholder="https://www.example.com">
+        </div>
+    </div>
+</div>
+
+<!-- TITLE -->
+<div class="document-title">
+    <h1>Credit Application Form</h1>
+    <p>Please complete all applicable sections to request a business credit account.</p>
+</div>
+
+<div class="error-message" id="errorMessage">
+    Please complete the required fields and correct any invalid entries.
+</div>
+
+<!-- APPLICATION DETAILS -->
+<div class="section">
+    <div class="section-heading">1. Application Details</div>
+    <div class="grid-3">
+        <div class="field">
+            <label>Application Number</label>
+            <input type="text" placeholder="Application ID">
+        </div>
+        <div class="field">
+            <label>Application Date *</label>
+            <input type="date" required>
+        </div>
+        <div class="field">
+            <label>Requested Credit Limit *</label>
+            <input type="number" min="0" step="0.01" required placeholder="0.00">
+        </div>
+        <div class="field">
+            <label>Requested Payment Terms</label>
+            <select>
+                <option value="">Select terms</option>
+                <option>Due on Receipt</option>
+                <option>Net 7 Days</option>
+                <option>Net 15 Days</option>
+                <option>Net 30 Days</option>
+                <option>Net 45 Days</option>
+                <option>Net 60 Days</option>
+                <option>Other</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Account Type</label>
+            <select>
+                <option value="">Select account type</option>
+                <option>Business Account</option>
+                <option>Corporate Account</option>
+                <option>Individual Account</option>
+                <option>Wholesale Account</option>
+                <option>Trade Account</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Currency</label>
+            <input type="text" placeholder="e.g., USD, GBP, EUR">
+        </div>
+    </div>
+</div>
+
+<!-- APPLICANT -->
+<div class="section">
+    <div class="section-heading">2. Applicant / Customer Information</div>
+    <div class="grid-2">
+        <div class="field">
+            <label>Legal Business Name *</label>
+            <input type="text" required placeholder="Registered business name">
+        </div>
+        <div class="field">
+            <label>Trading Name / DBA</label>
+            <input type="text" placeholder="Trading name if different">
+        </div>
+        <div class="field">
+            <label>Business Type *</label>
+            <select required>
+                <option value="">Select business type</option>
+                <option>Sole Proprietorship</option>
+                <option>Partnership</option>
+                <option>Limited Liability Company (LLC)</option>
+                <option>Corporation</option>
+                <option>Private Limited Company</option>
+                <option>Public Limited Company</option>
+                <option>Non-Profit Organization</option>
+                <option>Other</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Business Registration / Tax ID</label>
+            <input type="text" placeholder="Registration or tax number">
+        </div>
+        <div class="field">
+            <label>Business Start Date</label>
+            <input type="date">
+        </div>
+        <div class="field">
+            <label>Years in Business</label>
+            <input type="number" min="0" step="0.1" placeholder="Years">
+        </div>
+        <div class="field">
+            <label>Business Phone *</label>
+            <input type="tel" required placeholder="Phone number">
+        </div>
+        <div class="field">
+            <label>Business Email *</label>
+            <input type="email" required placeholder="name@business.com">
+        </div>
+        <div class="field">
+            <label>Business Website</label>
+            <input type="url" placeholder="Website URL">
+        </div>
+        <div class="field">
+            <label>Business Industry</label>
+            <input type="text" placeholder="Industry / business activity">
+        </div>
+        <div class="field full">
+            <label>Business Address *</label>
+            <input type="text" required placeholder="Street address">
+        </div>
+        <div class="field">
+            <label>City</label>
+            <input type="text">
+        </div>
+        <div class="field">
+            <label>State / Province</label>
+            <input type="text">
+        </div>
+        <div class="field">
+            <label>Postal / ZIP Code</label>
+            <input type="text">
+        </div>
+        <div class="field">
+            <label>Country</label>
+            <input type="text">
+        </div>
+        <div class="field">
+            <label>Business Address Type</label>
+            <select>
+                <option value="">Select</option>
+                <option>Owned</option>
+                <option>Leased</option>
+                <option>Rented</option>
+                <option>Other</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Monthly Rent / Mortgage (Optional)</label>
+            <input type="number" min="0" step="0.01" placeholder="0.00">
+        </div>
+    </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section">
+    <div class="section-heading">3. Authorized Contact Information</div>
+    <div class="grid-3">
+        <div class="field">
+            <label>Contact Person Name *</label>
+            <input type="text" required>
+        </div>
+        <div class="field">
+            <label>Position / Title</label>
+            <input type="text" placeholder="Owner, Manager, Director">
+        </div>
+        <div class="field">
+            <label>Contact Phone *</label>
+            <input type="tel" required>
+        </div>
+        <div class="field">
+            <label>Contact Email *</label>
+            <input type="email" required>
+        </div>
+        <div class="field">
+            <label>Preferred Contact Method</label>
+            <select>
+                <option value="">Select</option>
+                <option>Phone</option>
+                <option>Email</option>
+                <option>Text Message</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Best Time to Contact</label>
+            <input type="text" placeholder="e.g., 9 AM – 5 PM">
+        </div>
+    </div>
+</div>
+
+<!-- OWNERSHIP -->
+<div class="section">
+    <div class="section-heading">4. Owner / Principal Information</div>
+    <div class="grid-2">
+        <div class="field">
+            <label>Owner / Principal Full Name</label>
+            <input type="text">
+        </div>
+        <div class="field">
+            <label>Title / Position</label>
+            <input type="text">
+        </div>
+        <div class="field">
+            <label>Owner Phone</label>
+            <input type="tel">
+        </div>
+        <div class="field">
+            <label>Owner Email</label>
+            <input type="email">
+        </div>
+        <div class="field">
+            <label>Owner / Principal Address</label>
+            <input type="text">
+        </div>
+        <div class="field">
+            <label>Ownership Percentage</label>
+            <input type="number" min="0" max="100" placeholder="%">
+        </div>
+    </div>
+</div>
+
+<!-- CREDIT -->
+<div class="section">
+    <div class="section-heading">5. Credit Request & Business Financial Information</div>
+    <div class="grid-3">
+        <div class="field">
+            <label>Estimated Monthly Purchases</label>
+            <input type="number" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="field">
+            <label>Estimated Annual Revenue</label>
+            <input type="number" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="field">
+            <label>Outstanding Business Debt</label>
+            <input type="number" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="field">
+            <label>Number of Employees</label>
+            <input type="number" min="0" step="1" placeholder="0">
+        </div>
+        <div class="field">
+            <label>Credit Purpose</label>
+            <select>
+                <option value="">Select purpose</option>
+                <option>Purchasing Goods</option>
+                <option>Purchasing Services</option>
+                <option>Operational Expenses</option>
+                <option>Business Expansion</option>
+                <option>Recurring Business Purchases</option>
+                <option>Other</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Requested Credit Duration</label>
+            <select>
+                <option value="">Select</option>
+                <option>Short-Term</option>
+                <option>Ongoing Account</option>
+                <option>Seasonal</option>
+                <option>Project-Based</option>
+            </select>
+        </div>
+        <div class="field full">
+            <label>Additional Credit Request Details</label>
+            <textarea placeholder="Explain your expected purchases, credit requirements, or other relevant information"></textarea>
+        </div>
+    </div>
+</div>
+
+<!-- BILLING -->
+<div class="section">
+    <div class="section-heading">6. Billing & Payment Information</div>
+    <div class="grid-2">
+        <div class="field">
+            <label>Billing Address</label>
+            <input type="text" placeholder="Billing street address">
+        </div>
+        <div class="field">
+            <label>Billing Contact Person</label>
+            <input type="text">
+        </div>
+        <div class="field">
+            <label>Billing Email</label>
+            <input type="email">
+        </div>
+        <div class="field">
+            <label>Billing Phone</label>
+            <input type="tel">
+        </div>
+        <div class="field">
+            <label>Preferred Invoice Delivery</label>
+            <select>
+                <option value="">Select</option>
+                <option>Email</option>
+                <option>Postal Mail</option>
+                <option>Online Portal</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Purchase Order Required?</label>
+            <div class="radio-group">
+                <label class="choice"><input type="radio" name="poRequired" value="Yes"> Yes</label>
+                <label class="choice"><input type="radio" name="poRequired" value="No"> No</label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BANK -->
+<div class="section">
+    <div class="section-heading">7. Bank Reference</div>
+    <div class="grid-2">
+        <div class="field">
+            <label>Bank Name</label>
+            <input type="text">
+        </div>
+        <div class="field">
+            <label>Bank Branch</label>
+            <input type="text">
+        </div>
+        <div class="field">
+            <label>Bank Contact Person</label>
+            <input type="text">
+        </div>
+        <div class="field">
+            <label>Bank Phone</label>
+            <input type="tel">
+        </div>
+        <div class="field">
+            <label>Account Type</label>
+            <select>
+                <option value="">Select</option>
+                <option>Business Checking</option>
+                <option>Business Savings</option>
+                <option>Commercial Account</option>
+                <option>Other</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Account Holder Name</label>
+            <input type="text">
+        </div>
+    </div>
+</div>
+
+<!-- TRADE REFERENCES -->
+<div class="section">
+    <div class="section-heading">8. Trade References</div>
+
+    <div class="table-wrap">
+        <table id="tradeTable">
+            <thead>
+                <tr>
+                    <th style="width:35px">#</th>
+                    <th>Supplier / Company Name</th>
+                    <th>Contact Person</th>
+                    <th>Phone / Email</th>
+                    <th>Account / Payment Terms</th>
+                    <th class="no-print" style="width:65px">Action</th>
+                </tr>
+            </thead>
+            <tbody id="tradeBody">
+                <tr>
+                    <td class="row-number">1</td>
+                    <td><input type="text" placeholder="Supplier name"></td>
+                    <td><input type="text" placeholder="Contact name"></td>
+                    <td><input type="text" placeholder="Contact details"></td>
+                    <td><input type="text" placeholder="Account / terms"></td>
+                    <td class="no-print"><button type="button" class="remove-btn" onclick="removeTradeRow(this)">Remove</button></td>
+                </tr>
+                <tr>
+                    <td class="row-number">2</td>
+                    <td><input type="text" placeholder="Supplier name"></td>
+                    <td><input type="text" placeholder="Contact name"></td>
+                    <td><input type="text" placeholder="Contact details"></td>
+                    <td><input type="text" placeholder="Account / terms"></td>
+                    <td class="no-print"><button type="button" class="remove-btn" onclick="removeTradeRow(this)">Remove</button></td>
+                </tr>
+                <tr>
+                    <td class="row-number">3</td>
+                    <td><input type="text" placeholder="Supplier name"></td>
+                    <td><input type="text" placeholder="Contact name"></td>
+                    <td><input type="text" placeholder="Contact details"></td>
+                    <td><input type="text" placeholder="Account / terms"></td>
+                    <td class="no-print"><button type="button" class="remove-btn" onclick="removeTradeRow(this)">Remove</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="no-print" style="margin-top:9px">
+        <button type="button" class="add-btn" onclick="addTradeRow()">+ Add Reference</button>
+    </div>
+</div>
+
+<!-- DOCUMENTS -->
+<div class="section">
+    <div class="section-heading">9. Supporting Documents</div>
+    <div class="checkbox-group">
+        <label class="choice"><input type="checkbox"> Business Registration Certificate</label>
+        <label class="choice"><input type="checkbox"> Tax Registration Document</label>
+        <label class="choice"><input type="checkbox"> Financial Statements</label>
+        <label class="choice"><input type="checkbox"> Bank Statement</label>
+        <label class="choice"><input type="checkbox"> Purchase Order</label>
+        <label class="choice"><input type="checkbox"> Other Supporting Documents</label>
+    </div>
+    <div class="field" style="margin-top:12px">
+        <label>Documents / Additional Information Submitted</label>
+        <textarea placeholder="List the supporting documents provided with this application"></textarea>
+    </div>
+</div>
+
+<!-- TERMS -->
+<div class="section">
+    <div class="section-heading">10. Credit Terms & Applicant Authorization</div>
+    <div class="notice">
+        I/We certify that the information provided in this credit application is accurate and complete to the best of my/our knowledge. I/We authorize the company receiving this application to verify the business, banking, and trade reference information provided, where legally permitted. I/We understand that submitting this application does not guarantee approval of credit. If credit is granted, I/We agree to comply with the credit terms, payment deadlines, and account policies communicated by the company. I/We acknowledge responsibility for payment of authorized purchases made on the credit account in accordance with the agreed terms.
+    </div>
+
+    <div style="margin-top:12px">
+        <label class="choice">
+            <input type="checkbox" id="authorizationCheck" required>
+            I have read and agree to the credit authorization and terms stated above. *
+        </label>
+    </div>
+
+    <div class="signature-grid">
+        <div>
+            <div class="signature-box">
+                <input type="text" aria-label="Authorized applicant signature" style="border:none;background:transparent;width:100%">
+            </div>
+            <div class="signature-caption">Authorized Applicant Signature / Name</div>
+        </div>
+        <div>
+            <div class="signature-box">
+                <input type="date" aria-label="Signature date" style="border:none;background:transparent;width:100%">
+            </div>
+            <div class="signature-caption">Date</div>
+        </div>
+        <div>
+            <div class="signature-box">
+                <input type="text" aria-label="Applicant printed name" style="border:none;background:transparent;width:100%">
+            </div>
+            <div class="signature-caption">Printed Name</div>
+        </div>
+        <div>
+            <div class="signature-box">
+                <input type="text" aria-label="Applicant title" style="border:none;background:transparent;width:100%">
+            </div>
+            <div class="signature-caption">Title / Position</div>
+        </div>
+    </div>
+</div>
+
+<!-- INTERNAL REVIEW -->
+<div class="section">
+    <div class="section-heading">11. Internal Credit Review — Office Use Only</div>
+
+    <div class="review-box">
+        <div class="grid-3">
+            <div class="field">
+                <label>Review Date</label>
+                <input type="date">
+            </div>
+            <div class="field">
+                <label>Reviewed By</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Credit Score / Rating</label>
+                <input type="text" placeholder="Internal rating">
+            </div>
+            <div class="field">
+                <label>Approved Credit Limit</label>
+                <input type="number" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div class="field">
+                <label>Approved Payment Terms</label>
+                <select>
+                    <option value="">Select</option>
+                    <option>Due on Receipt</option>
+                    <option>Net 7 Days</option>
+                    <option>Net 15 Days</option>
+                    <option>Net 30 Days</option>
+                    <option>Net 45 Days</option>
+                    <option>Net 60 Days</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Decision</label>
+                <select>
+                    <option value="">Select decision</option>
+                    <option>Approved</option>
+                    <option>Approved with Conditions</option>
+                    <option>Pending Further Review</option>
+                    <option>Declined</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="field" style="margin-top:12px">
+            <label>Review Notes / Conditions</label>
+            <textarea placeholder="Internal comments, approval conditions, or reasons for decision"></textarea>
+        </div>
+
+        <div class="signature-grid">
+            <div>
+                <div class="signature-box">
+                    <input type="text" aria-label="Credit reviewer signature" style="border:none;background:transparent;width:100%">
+                </div>
+                <div class="signature-caption">Credit Reviewer Signature</div>
+            </div>
+            <div>
+                <div class="signature-box">
+                    <input type="date" aria-label="Credit approval date" style="border:none;background:transparent;width:100%">
+                </div>
+                <div class="signature-caption">Approval Date</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer-note">
+    Credit Application Form • Please ensure all required information is complete before submitting.
+</div>
+
+</div>
+
+<script>
+/* Logo upload */
+const logoUpload = document.getElementById("logoUpload");
+const logoPreview = document.getElementById("logoPreview");
+
+logoUpload.addEventListener("change", function () {
+    const file = this.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image file.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+        logoPreview.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        img.alt = "Company Logo";
+        logoPreview.appendChild(img);
+    };
+
+    reader.readAsDataURL(file);
+});
+
+function removeLogo() {
+    logoUpload.value = "";
+    logoPreview.innerHTML = "Company Logo";
+}
+
+/* Add trade reference rows */
+function addTradeRow() {
+    const tbody = document.getElementById("tradeBody");
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td class="row-number"></td>
+        <td><input type="text" placeholder="Supplier name"></td>
+        <td><input type="text" placeholder="Contact name"></td>
+        <td><input type="text" placeholder="Contact details"></td>
+        <td><input type="text" placeholder="Account / terms"></td>
+        <td class="no-print">
+            <button type="button" class="remove-btn" onclick="removeTradeRow(this)">Remove</button>
+        </td>
+    `;
+
+    tbody.appendChild(row);
+    updateTradeNumbers();
+}
+
+function removeTradeRow(button) {
+    const tbody = document.getElementById("tradeBody");
+
+    if (tbody.rows.length <= 1) {
+        alert("At least one trade reference row must remain.");
+        return;
+    }
+
+    button.closest("tr").remove();
+    updateTradeNumbers();
+}
+
+function updateTradeNumbers() {
+    const rows = document.querySelectorAll("#tradeBody tr");
+
+    rows.forEach((row, index) => {
+        row.querySelector(".row-number").textContent = index + 1;
+    });
+}
+
+/* Print and PDF */
+function printForm() {
+    const form = document.getElementById("creditApplicationForm");
+
+    const requiredFields = form.querySelectorAll("[required]");
+    let valid = true;
+
+    requiredFields.forEach(field => {
+        if (field.type === "checkbox") {
+            if (!field.checked) valid = false;
+        } else if (!field.value.trim()) {
+            valid = false;
+        } else if (field.type === "email" && field.value) {
+            if (!field.checkValidity()) valid = false;
+        }
+    });
+
+    if (!valid) {
+        document.getElementById("errorMessage").style.display = "block";
+
+        requiredFields.forEach(field => {
+            if (
+                (field.type === "checkbox" && !field.checked) ||
+                (field.type !== "checkbox" && !field.value.trim()) ||
+                (field.type === "email" && field.value && !field.checkValidity())
+            ) {
+                field.classList.add("invalid");
+            }
+        });
+
+        alert("Please complete the required fields (*) before printing.");
+        return;
+    }
+
+    document.getElementById("errorMessage").style.display = "none";
+    window.print();
+}
+
+/* Reset form */
+function resetForm() {
+    if (!confirm("Are you sure you want to reset all entered information?")) {
+        return;
+    }
+
+    const form = document.getElementById("creditApplicationForm");
+
+    form.querySelectorAll("input, textarea, select").forEach(field => {
+        if (field.type === "checkbox" || field.type === "radio") {
+            field.checked = false;
+        } else if (field.type !== "file") {
+            field.value = "";
+        }
+    });
+
+    removeLogo();
+
+    document.getElementById("errorMessage").style.display = "none";
+
+    form.querySelectorAll(".invalid").forEach(field => {
+        field.classList.remove("invalid");
+    });
+
+    /* Restore the original 3 trade reference rows */
+    const tbody = document.getElementById("tradeBody");
+    tbody.innerHTML = "";
+
+    for (let i = 0; i < 3; i++) {
+        addTradeRow();
+    }
+}
+
+/* Clear validation highlighting when user edits fields */
+document.querySelectorAll("input, select, textarea").forEach(field => {
+    field.addEventListener("input", function () {
+        this.classList.remove("invalid");
+        document.getElementById("errorMessage").style.display = "none";
+    });
+
+    field.addEventListener("change", function () {
+        this.classList.remove("invalid");
+        document.getElementById("errorMessage").style.display = "none";
+    });
+});
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

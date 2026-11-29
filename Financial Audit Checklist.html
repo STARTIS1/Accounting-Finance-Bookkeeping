@@ -1,0 +1,1384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Audit Checklist</title>
+
+<style>
+:root {
+    --navy: #183153;
+    --blue: #315d92;
+    --light-blue: #eef4fa;
+    --border: #d5dce5;
+    --text: #263445;
+    --muted: #667085;
+    --bg: #f3f5f8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    font-size: 13px;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.toolbar {
+    max-width: 1100px;
+    margin: 20px auto 12px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 15px;
+}
+
+.toolbar button {
+    border: 0;
+    border-radius: 5px;
+    padding: 11px 17px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.print-btn {
+    background: var(--navy);
+    color: white;
+}
+
+.reset-btn {
+    background: #e6e9ee;
+    color: #344054;
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 1100px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.form-container {
+    background: white;
+    max-width: 1100px;
+    margin: 0 auto 30px;
+    padding: 30px;
+    border: 1px solid #e2e6ec;
+    box-shadow: 0 3px 16px rgba(25,45,70,.07);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 3px solid var(--navy);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.logo-area {
+    width: 210px;
+    min-width: 180px;
+}
+
+.logo-box {
+    height: 100px;
+    width: 190px;
+    border: 1px dashed #bdc8d5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #fafbfd;
+    color: #8591a1;
+    font-size: 12px;
+    text-align: center;
+}
+
+.logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.company-details {
+    flex: 1;
+}
+
+.company-details h2 {
+    margin: 0 0 12px;
+    color: var(--navy);
+    font-size: 20px;
+}
+
+.company-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 14px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+label {
+    font-weight: 700;
+    color: #475467;
+    font-size: 11px;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid #ccd5df;
+    border-radius: 4px;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    color: #202c3b;
+    background: #fff;
+}
+
+input, select {
+    min-height: 34px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 65px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 1px solid var(--blue);
+    border-color: var(--blue);
+}
+
+/* NORMAL RADIO BUTTON SIZE */
+input[type="radio"] {
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    display: inline-block !important;
+    vertical-align: middle;
+    cursor: pointer;
+    accent-color: var(--blue);
+}
+
+/* Radio button cell alignment */
+.check-table td.radio-cell {
+    text-align: center;
+    vertical-align: middle;
+    padding: 5px;
+}
+
+.form-title {
+    text-align: center;
+    margin: 20px 0 22px;
+}
+
+.form-title h1 {
+    color: var(--navy);
+    font-size: 24px;
+    margin: 0 0 7px;
+    letter-spacing: .4px;
+}
+
+.form-title p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 12px;
+}
+
+.section {
+    margin-bottom: 22px;
+}
+
+.section-heading {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.audit-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.summary-box {
+    border: 1px solid var(--border);
+    background: #f7f9fc;
+    padding: 12px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.summary-box strong {
+    display: block;
+    color: var(--navy);
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.summary-box span {
+    color: #667085;
+    font-size: 11px;
+}
+
+.check-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.check-table th,
+.check-table td {
+    border: 1px solid var(--border);
+    padding: 7px;
+    vertical-align: middle;
+}
+
+.check-table th {
+    background: #eef3f8;
+    color: var(--navy);
+    font-size: 11px;
+    text-align: left;
+}
+
+.check-table td {
+    font-size: 11px;
+}
+
+.check-table th:nth-child(1) { width: 45%; }
+.check-table th:nth-child(2) { width: 10%; }
+.check-table th:nth-child(3) { width: 10%; }
+.check-table th:nth-child(4) { width: 10%; }
+.check-table th:nth-child(5) { width: 25%; }
+
+.check-table select {
+    padding: 5px;
+    min-height: 30px;
+    font-size: 11px;
+}
+
+.check-table textarea {
+    min-height: 38px;
+    font-size: 11px;
+}
+
+.check-item {
+    line-height: 1.5;
+}
+
+.audit-status {
+    font-weight: 700;
+}
+
+.audit-status.pass {
+    color: #18834a;
+}
+
+.audit-status.fail {
+    color: #c33434;
+}
+
+.audit-status.na {
+    color: #667085;
+}
+
+.small-btn {
+    background: #e9eef5;
+    color: var(--navy);
+    border: 1px solid #cbd5e1;
+    padding: 7px 12px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.findings-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.findings-table th,
+.findings-table td {
+    border: 1px solid var(--border);
+    padding: 6px;
+}
+
+.findings-table th {
+    background: #eef3f8;
+    color: var(--navy);
+    font-size: 11px;
+    text-align: left;
+}
+
+.findings-table td input,
+.findings-table td select,
+.findings-table td textarea {
+    border: 0;
+    padding: 5px;
+    border-radius: 0;
+    font-size: 11px;
+    min-height: 32px;
+}
+
+.findings-table th:nth-child(1) { width: 18%; }
+.findings-table th:nth-child(2) { width: 24%; }
+.findings-table th:nth-child(3) { width: 14%; }
+.findings-table th:nth-child(4) { width: 24%; }
+.findings-table th:nth-child(5) { width: 14%; }
+.findings-table th:nth-child(6) { width: 6%; }
+
+.remove-row {
+    background: #fbeaea;
+    color: #b42318;
+    border: 0;
+    border-radius: 4px;
+    padding: 5px 7px;
+    font-weight: bold;
+}
+
+.status-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 15px;
+}
+
+.signature-box {
+    border: 1px solid var(--border);
+    padding: 12px;
+    min-height: 120px;
+}
+
+.signature-box h4 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 12px;
+}
+
+.signature-line {
+    border-bottom: 1px solid #777;
+    height: 35px;
+    margin: 12px 0;
+}
+
+.footer-note {
+    text-align: center;
+    font-size: 10px;
+    color: #6b7280;
+    border-top: 1px solid #e1e6ed;
+    padding-top: 12px;
+    margin-top: 25px;
+}
+
+.upload-controls {
+    margin-top: 8px;
+}
+
+.upload-controls input {
+    font-size: 11px;
+    border: none;
+    padding: 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* MOBILE */
+@media(max-width: 700px) {
+    .form-container {
+        padding: 16px;
+        margin: 0 8px 20px;
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .logo-area {
+        width: 100%;
+    }
+
+    .company-grid,
+    .grid-2,
+    .grid-3,
+    .grid-4,
+    .status-area,
+    .signature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .audit-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    .check-table {
+        min-width: 700px;
+    }
+
+    .findings-table {
+        min-width: 850px;
+    }
+
+    .toolbar {
+        justify-content: center;
+    }
+
+    .form-title h1 {
+        font-size: 21px;
+    }
+}
+
+/* PRINT */
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        font-size: 10px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    .header {
+        gap: 15px;
+        margin-bottom: 12px;
+    }
+
+    .logo-box {
+        width: 155px;
+        height: 85px;
+    }
+
+    .company-details h2 {
+        font-size: 15px;
+    }
+
+    input, textarea, select {
+        color: #000 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border-color: #b8b8b8 !important;
+        font-size: 9px !important;
+        padding: 4px !important;
+    }
+
+    /* PRINT RADIO BUTTONS - NORMAL SIZE */
+    input[type="radio"] {
+        appearance: auto !important;
+        -webkit-appearance: radio !important;
+        width: 12px !important;
+        height: 12px !important;
+        min-width: 12px !important;
+        min-height: 12px !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+        display: inline-block !important;
+        accent-color: #315d92;
+    }
+
+    .check-table td.radio-cell {
+        text-align: center !important;
+        vertical-align: middle !important;
+        padding: 4px !important;
+    }
+
+    textarea {
+        min-height: 35px;
+    }
+
+    .section-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+        background: #183153 !important;
+        color: #fff !important;
+    }
+
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    th {
+        background: #eef3f8 !important;
+        color: #183153 !important;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    button {
+        display: none !important;
+    }
+
+    .check-table {
+        min-width: 0 !important;
+    }
+
+    .findings-table {
+        min-width: 0 !important;
+    }
+
+    .table-wrap {
+        overflow: visible !important;
+    }
+
+    .form-title h1 {
+        font-size: 18px;
+    }
+
+    .summary-box {
+        padding: 6px;
+    }
+
+    .summary-box strong {
+        font-size: 15px;
+    }
+
+    .signature-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .footer-note {
+        margin-top: 12px;
+    }
+}
+
+body.letter-print @page {
+    size: Letter portrait;
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="toolbar no-print">
+    <button class="print-btn" onclick="printForm()">PRINT FORM / SAVE PDF</button>
+    <button class="reset-btn" onclick="resetForm()">RESET FORM</button>
+</div>
+
+<div class="form-container">
+
+<!-- HEADER -->
+<div class="header">
+
+    <div class="logo-area">
+        <div class="logo-box" id="logoPreview">
+            COMPANY LOGO
+        </div>
+
+        <div class="upload-controls no-print">
+            <label for="logoUpload">Upload Company Logo</label>
+            <input type="file" id="logoUpload"
+                   accept=".jpg,.jpeg,.png,.svg,.webp">
+        </div>
+    </div>
+
+    <div class="company-details">
+        <h2>Company Information</h2>
+
+        <div class="company-grid">
+            <div class="field">
+                <label>Company Name</label>
+                <input type="text" id="companyName"
+                       placeholder="Company Name">
+            </div>
+
+            <div class="field">
+                <label>Business Registration Number</label>
+                <input type="text" id="companyReg"
+                       placeholder="Registration Number">
+            </div>
+
+            <div class="field">
+                <label>Business Address</label>
+                <input type="text" id="companyAddress"
+                       placeholder="Business Address">
+            </div>
+
+            <div class="field">
+                <label>Phone Number</label>
+                <input type="tel" id="companyPhone"
+                       placeholder="Phone Number">
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" id="companyEmail"
+                       placeholder="Email Address">
+            </div>
+
+            <div class="field">
+                <label>Website</label>
+                <input type="url" id="companyWebsite"
+                       placeholder="Website">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FORM TITLE -->
+<div class="form-title">
+    <h1>FINANCIAL AUDIT CHECKLIST</h1>
+    <p>Financial Records Review, Internal Controls & Compliance Assessment</p>
+</div>
+
+<!-- AUDIT DETAILS -->
+<div class="section">
+    <div class="section-heading">1. AUDIT INFORMATION</div>
+
+    <div class="grid-3">
+        <div class="field">
+            <label>Audit Reference Number</label>
+            <input type="text" id="auditRef" placeholder="AUD-0001">
+        </div>
+
+        <div class="field">
+            <label>Audit Type</label>
+            <select id="auditType">
+                <option value="">Select Audit Type</option>
+                <option>Internal Audit</option>
+                <option>External Audit</option>
+                <option>Financial Statement Audit</option>
+                <option>Compliance Audit</option>
+                <option>Tax Audit</option>
+                <option>Operational Financial Audit</option>
+                <option>Special Audit</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Audit Status</label>
+            <select id="auditStatus">
+                <option>In Progress</option>
+                <option>Not Started</option>
+                <option>Completed</option>
+                <option>Pending Review</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Audit Period Start</label>
+            <input type="date" id="periodStart">
+        </div>
+
+        <div class="field">
+            <label>Audit Period End</label>
+            <input type="date" id="periodEnd">
+        </div>
+
+        <div class="field">
+            <label>Audit Date</label>
+            <input type="date" id="auditDate">
+        </div>
+
+        <div class="field">
+            <label>Auditor Name</label>
+            <input type="text" id="auditorName">
+        </div>
+
+        <div class="field">
+            <label>Department / Business Unit</label>
+            <input type="text" id="department">
+        </div>
+
+        <div class="field">
+            <label>Audit Manager / Supervisor</label>
+            <input type="text" id="auditManager">
+        </div>
+    </div>
+</div>
+
+<!-- AUDIT SUMMARY -->
+<div class="section">
+    <div class="section-heading">2. AUDIT SUMMARY</div>
+
+    <div class="audit-summary">
+        <div class="summary-box">
+            <strong id="totalItems">0</strong>
+            <span>Total Checklist Items</span>
+        </div>
+
+        <div class="summary-box">
+            <strong id="completedItems">0</strong>
+            <span>Reviewed Items</span>
+        </div>
+
+        <div class="summary-box">
+            <strong id="failedItems">0</strong>
+            <span>Failed / Issues</span>
+        </div>
+
+        <div class="summary-box">
+            <strong id="completionRate">0%</strong>
+            <span>Completion Rate</span>
+        </div>
+    </div>
+</div>
+
+<!-- CHECKLIST SECTIONS -->
+<div id="checklistSections"></div>
+
+<!-- AUDIT FINDINGS -->
+<div class="section">
+    <div class="section-heading">11. AUDIT FINDINGS & CORRECTIVE ACTIONS</div>
+
+    <div class="field" style="margin-bottom:12px;">
+        <label>Overall Audit Risk Assessment</label>
+        <select id="overallRisk">
+            <option value="">Select Overall Risk</option>
+            <option>Low Risk</option>
+            <option>Moderate Risk</option>
+            <option>High Risk</option>
+            <option>Critical Risk</option>
+        </select>
+    </div>
+
+    <div class="table-wrap">
+        <table class="findings-table">
+            <thead>
+                <tr>
+                    <th>Finding / Issue</th>
+                    <th>Recommended Corrective Action</th>
+                    <th>Risk Level</th>
+                    <th>Responsible Person</th>
+                    <th>Due Date</th>
+                    <th class="no-print">Action</th>
+                </tr>
+            </thead>
+            <tbody id="findingsBody"></tbody>
+        </table>
+    </div>
+
+    <button type="button" class="small-btn no-print"
+            onclick="addFinding()">+ Add Finding</button>
+</div>
+
+<!-- AUDIT CONCLUSION -->
+<div class="section">
+    <div class="section-heading">12. AUDIT CONCLUSION & RECOMMENDATIONS</div>
+
+    <div class="grid-2">
+        <div class="field">
+            <label>Overall Audit Conclusion</label>
+            <select id="auditConclusion">
+                <option value="">Select Conclusion</option>
+                <option>Satisfactory</option>
+                <option>Satisfactory With Minor Issues</option>
+                <option>Needs Improvement</option>
+                <option>Unsatisfactory</option>
+                <option>Further Investigation Required</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Follow-Up Audit Required?</label>
+            <select id="followUp">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="field" style="margin-top:12px;">
+        <label>Auditor Summary & Recommendations</label>
+        <textarea id="auditRecommendations"
+                  placeholder="Enter audit summary, significant observations, recommendations, and management response..."></textarea>
+    </div>
+
+    <div class="field" style="margin-top:12px;">
+        <label>Management Response / Comments</label>
+        <textarea id="managementComments"
+                  placeholder="Management response, corrective measures, or comments..."></textarea>
+    </div>
+</div>
+
+<!-- SIGN OFF -->
+<div class="section">
+    <div class="section-heading">13. AUDIT APPROVAL & SIGN-OFF</div>
+
+    <div class="signature-grid">
+
+        <div class="signature-box">
+            <h4>Auditor / Reviewer</h4>
+
+            <div class="field">
+                <label>Name</label>
+                <input type="text" id="signAuditorName">
+            </div>
+
+            <div class="signature-line"></div>
+            <label>Signature</label>
+
+            <div class="field" style="margin-top:10px;">
+                <label>Date</label>
+                <input type="date" id="signAuditorDate">
+            </div>
+        </div>
+
+        <div class="signature-box">
+            <h4>Management Approval</h4>
+
+            <div class="field">
+                <label>Name</label>
+                <input type="text" id="signManagerName">
+            </div>
+
+            <div class="signature-line"></div>
+            <label>Signature</label>
+
+            <div class="field" style="margin-top:10px;">
+                <label>Date</label>
+                <input type="date" id="signManagerDate">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer-note">
+    Financial Audit Checklist | Confidential Business & Financial Records
+</div>
+
+</div>
+
+<script>
+const auditSections = [
+{
+    title: "3. CASH & BANK ACCOUNTS",
+    items: [
+        "Cash balances have been physically verified.",
+        "Bank balances agree with bank statements.",
+        "Bank reconciliation statements are prepared regularly.",
+        "Outstanding cheques and deposits in transit are reviewed.",
+        "Bank reconciliation differences are investigated and resolved.",
+        "Cash transactions are supported by appropriate documentation.",
+        "Cash handling responsibilities are properly assigned."
+    ]
+},
+{
+    title: "4. ACCOUNTS RECEIVABLE",
+    items: [
+        "Accounts receivable balances agree with supporting records.",
+        "Customer balances are confirmed or reviewed where appropriate.",
+        "Aged receivables report has been reviewed.",
+        "Overdue accounts have been identified and followed up.",
+        "Bad debt allowances are reasonable and documented.",
+        "Credit notes and adjustments are properly authorized.",
+        "Receivable transactions are recorded in the correct period."
+    ]
+},
+{
+    title: "5. ACCOUNTS PAYABLE & LIABILITIES",
+    items: [
+        "Accounts payable balances agree with vendor statements.",
+        "Supplier invoices are properly documented.",
+        "Payments have appropriate authorization.",
+        "Duplicate payments have been checked.",
+        "Outstanding liabilities are recorded completely.",
+        "Accrued expenses are reviewed and recorded.",
+        "Vendor balances are reconciled regularly."
+    ]
+},
+{
+    title: "6. REVENUE & INCOME",
+    items: [
+        "Revenue records agree with sales documentation.",
+        "Sales invoices are sequentially controlled.",
+        "Revenue is recorded in the correct accounting period.",
+        "Sales discounts and credit notes are authorized.",
+        "Revenue recognition policies are consistently applied.",
+        "Unusual revenue transactions have been investigated.",
+        "Cash receipts are recorded accurately and promptly."
+    ]
+},
+{
+    title: "7. EXPENSES & PURCHASES",
+    items: [
+        "Expenses are supported by valid receipts or invoices.",
+        "Expenses are classified into correct accounts.",
+        "Purchase approvals follow company policy.",
+        "Expense reimbursements are properly authorized.",
+        "Personal expenses are not charged to the business.",
+        "Recurring expenses are reviewed for accuracy.",
+        "Expense transactions are recorded in the correct period."
+    ]
+},
+{
+    title: "8. PAYROLL & EMPLOYEE RECORDS",
+    items: [
+        "Payroll calculations have been reviewed for accuracy.",
+        "Employee records are complete and authorized.",
+        "Payroll deductions are correctly calculated.",
+        "Overtime and bonuses have appropriate approval.",
+        "Payroll payments agree with payroll records.",
+        "Employee changes are authorized and documented.",
+        "Payroll tax obligations are properly recorded."
+    ]
+},
+{
+    title: "9. INVENTORY & FIXED ASSETS",
+    items: [
+        "Inventory quantities have been physically verified.",
+        "Inventory records agree with physical counts.",
+        "Inventory valuation method is consistently applied.",
+        "Obsolete or damaged inventory is identified.",
+        "Fixed asset register is maintained and updated.",
+        "Assets exist and are in the business's possession.",
+        "Depreciation calculations are reviewed.",
+        "Asset disposals are authorized and recorded."
+    ]
+},
+{
+    title: "10. FINANCIAL REPORTING & INTERNAL CONTROLS",
+    items: [
+        "Trial balance agrees with the accounting records.",
+        "Financial statements are prepared accurately.",
+        "General ledger accounts are reconciled.",
+        "Accounting entries are supported and authorized.",
+        "Segregation of duties is appropriately maintained.",
+        "Accounting software access is properly controlled.",
+        "Financial reports are reviewed by management.",
+        "Accounting records are securely backed up.",
+        "Tax filings and statutory obligations are reviewed.",
+        "Previous audit findings have been addressed."
+    ]
+}
+];
+
+const checklistContainer = document.getElementById("checklistSections");
+
+function buildChecklist() {
+    auditSections.forEach((section, sectionIndex) => {
+        const sectionEl = document.createElement("div");
+        sectionEl.className = "section";
+
+        const heading = document.createElement("div");
+        heading.className = "section-heading";
+        heading.textContent = section.title;
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "table-wrap";
+
+        const table = document.createElement("table");
+        table.className = "check-table";
+
+        table.innerHTML = `
+            <thead>
+                <tr>
+                    <th>Audit Verification Item</th>
+                    <th style="text-align:center;">Pass</th>
+                    <th style="text-align:center;">Fail</th>
+                    <th style="text-align:center;">N/A</th>
+                    <th>Auditor Notes</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        `;
+
+        const tbody = table.querySelector("tbody");
+
+        section.items.forEach((item, itemIndex) => {
+            const tr = document.createElement("tr");
+            const safeId = `audit_${sectionIndex}_${itemIndex}`;
+
+            tr.innerHTML = `
+                <td class="check-item">${item}</td>
+
+                <td class="radio-cell">
+                    <input type="radio"
+                           name="${safeId}"
+                           value="Pass"
+                           aria-label="Pass">
+                </td>
+
+                <td class="radio-cell">
+                    <input type="radio"
+                           name="${safeId}"
+                           value="Fail"
+                           aria-label="Fail">
+                </td>
+
+                <td class="radio-cell">
+                    <input type="radio"
+                           name="${safeId}"
+                           value="N/A"
+                           aria-label="Not Applicable">
+                </td>
+
+                <td>
+                    <textarea name="${safeId}_notes"
+                              aria-label="Auditor notes"
+                              placeholder="Notes"></textarea>
+                </td>
+            `;
+
+            tr.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener("change", updateAuditSummary);
+            });
+
+            tbody.appendChild(tr);
+        });
+
+        wrapper.appendChild(table);
+        sectionEl.appendChild(heading);
+        sectionEl.appendChild(wrapper);
+        checklistContainer.appendChild(sectionEl);
+    });
+}
+
+function updateAuditSummary() {
+    const allRadios = document.querySelectorAll(
+        '#checklistSections input[type="radio"]'
+    );
+
+    const names = [...new Set(
+        Array.from(allRadios).map(radio => radio.name)
+    )];
+
+    let total = names.length;
+    let reviewed = 0;
+    let failed = 0;
+
+    names.forEach(name => {
+        const selected = document.querySelector(
+            `input[name="${name}"]:checked`
+        );
+
+        if (selected) {
+            reviewed++;
+
+            if (selected.value === "Fail") {
+                failed++;
+            }
+        }
+    });
+
+    const rate = total
+        ? Math.round((reviewed / total) * 100)
+        : 0;
+
+    document.getElementById("totalItems").textContent = total;
+    document.getElementById("completedItems").textContent = reviewed;
+    document.getElementById("failedItems").textContent = failed;
+    document.getElementById("completionRate").textContent = rate + "%";
+}
+
+function addFinding() {
+    const tbody = document.getElementById("findingsBody");
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+        <td>
+            <textarea placeholder="Describe audit finding"></textarea>
+        </td>
+
+        <td>
+            <textarea placeholder="Recommended corrective action"></textarea>
+        </td>
+
+        <td>
+            <select>
+                <option value="">Select</option>
+                <option>Low</option>
+                <option>Moderate</option>
+                <option>High</option>
+                <option>Critical</option>
+            </select>
+        </td>
+
+        <td>
+            <input type="text" placeholder="Responsible person">
+        </td>
+
+        <td>
+            <input type="date" aria-label="Due date">
+        </td>
+
+        <td class="no-print" style="text-align:center;">
+            <button type="button" class="remove-row"
+                    onclick="this.closest('tr').remove()">X</button>
+        </td>
+    `;
+
+    tbody.appendChild(tr);
+}
+
+function printForm() {
+    window.print();
+}
+
+function resetForm() {
+    if (!confirm("Reset the entire Financial Audit Checklist? All entered information will be cleared.")) {
+        return;
+    }
+
+    document.querySelectorAll(
+        "input:not([type=file]), textarea, select"
+    ).forEach(element => {
+        if (element.type === "radio" || element.type === "checkbox") {
+            element.checked = false;
+        } else {
+            element.value = "";
+        }
+    });
+
+    document.getElementById("findingsBody").innerHTML = "";
+
+    document.getElementById("logoPreview").innerHTML = "COMPANY LOGO";
+    document.getElementById("logoUpload").value = "";
+
+    updateAuditSummary();
+}
+
+document.getElementById("logoUpload").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const allowed = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/svg+xml"
+    ];
+
+    if (!allowed.includes(file.type)) {
+        alert("Please upload a JPG, PNG, SVG, or WebP image.");
+        this.value = "";
+        return;
+    }
+
+    const img = document.createElement("img");
+    img.alt = "Company Logo Preview";
+
+    img.onload = function() {
+        const preview = document.getElementById("logoPreview");
+        preview.innerHTML = "";
+        preview.appendChild(img);
+    };
+
+    img.onerror = function() {
+        alert("Unable to preview this logo file.");
+    };
+
+    img.src = URL.createObjectURL(file);
+});
+
+buildChecklist();
+updateAuditSummary();
+addFinding();
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1869 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Note Form</title>
+
+<style>
+:root {
+    --navy: #183653;
+    --blue: #28618c;
+    --light: #eaf1f7;
+    --border: #ccd6e0;
+    --text: #263746;
+    --muted: #657587;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #eef2f6;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.no-print {
+    display: block;
+}
+
+.toolbar {
+    max-width: 900px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+button, .upload-label {
+    border: none;
+    border-radius: 4px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.print-btn {
+    background: var(--navy);
+    color: white;
+}
+
+.reset-btn {
+    background: #e4e9ef;
+    color: #34495e;
+}
+
+.add-btn {
+    background: var(--blue);
+    color: white;
+    padding: 8px 12px;
+}
+
+.remove-btn {
+    background: #fce9e9;
+    color: #b42318;
+    padding: 6px 10px;
+}
+
+.upload-label {
+    display: inline-block;
+    background: var(--light);
+    color: var(--navy);
+    margin-top: 8px;
+    border: 1px solid var(--border);
+}
+
+.paper-setting {
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: white;
+    color: var(--text);
+    font-size: 12px;
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 900px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.form-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 38px;
+    background: white;
+    box-shadow: 0 3px 18px rgba(0,0,0,.08);
+    border: 1px solid #e0e5eb;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--navy);
+}
+
+.logo-area {
+    width: 150px;
+    min-width: 150px;
+    text-align: center;
+}
+
+.logo-preview {
+    width: 140px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--border);
+    background: #fafcfe;
+    overflow: hidden;
+}
+
+.logo-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.logo-placeholder {
+    color: #9aa8b5;
+    font-size: 12px;
+    text-align: center;
+}
+
+.company-details {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 12px;
+}
+
+.company-details .full {
+    grid-column: 1 / -1;
+}
+
+input, textarea, select {
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text);
+}
+
+.field {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px;
+    min-height: 33px;
+    background: #fff;
+}
+
+textarea.field {
+    min-height: 65px;
+    resize: vertical;
+}
+
+.field:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px rgba(40,97,140,.10);
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    color: #4c6073;
+    margin-bottom: 5px;
+}
+
+.form-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0 20px;
+}
+
+.form-title h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--navy);
+}
+
+.title-tag {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--blue);
+    border: 1px solid #cbd9e6;
+    padding: 7px 12px;
+    border-radius: 3px;
+}
+
+.section {
+    margin-top: 22px;
+}
+
+.section-heading {
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--navy);
+    background: var(--light);
+    border-left: 4px solid var(--blue);
+    padding: 10px 12px;
+    margin-bottom: 13px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 18px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px 15px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.customer-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.info-panel {
+    border: 1px solid var(--border);
+    padding: 13px;
+    border-radius: 3px;
+}
+
+.panel-title {
+    font-weight: bold;
+    color: var(--navy);
+    margin-bottom: 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.info-panel .field-wrap {
+    margin-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 5px;
+    font-size: 10px;
+    text-align: center;
+    border: 1px solid var(--navy);
+}
+
+td {
+    border: 1px solid var(--border);
+    padding: 5px;
+    vertical-align: middle;
+}
+
+td input {
+    width: 100%;
+    min-width: 0;
+    padding: 7px 4px;
+    border: 1px solid transparent;
+    background: transparent;
+    outline: none;
+    text-align: center;
+}
+
+td input:focus {
+    border: 1px solid var(--blue);
+    background: #f7fbff;
+}
+
+td .description-input {
+    text-align: left;
+}
+
+.items-table th:nth-child(1) { width: 6%; }
+.items-table th:nth-child(2) { width: 36%; }
+.items-table th:nth-child(3) { width: 12%; }
+.items-table th:nth-child(4) { width: 12%; }
+.items-table th:nth-child(5) { width: 15%; }
+.items-table th:nth-child(6) { width: 15%; }
+.items-table th:nth-child(7) { width: 65px; }
+
+.items-table td:nth-child(6) {
+    text-align: right;
+    padding-right: 9px;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.table-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 10px;
+}
+
+.summary-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.summary {
+    width: 340px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e7ed;
+    gap: 10px;
+}
+
+.summary-row input {
+    width: 115px;
+    text-align: right;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+}
+
+.summary-row strong {
+    color: var(--navy);
+}
+
+.summary-total {
+    background: var(--navy);
+    color: white;
+    padding: 13px 10px;
+    font-size: 15px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+}
+
+.summary-total span {
+    color: white;
+}
+
+.currency-select {
+    width: 95px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+}
+
+.notice {
+    padding: 12px;
+    background: #f4f8fc;
+    border: 1px solid #d7e2ec;
+    border-radius: 3px;
+    color: #455b70;
+    line-height: 1.6;
+    font-size: 11px;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    margin-top: 35px;
+}
+
+.signature-box {
+    padding-top: 35px;
+}
+
+.signature-line {
+    border-top: 1px solid #667788;
+    padding-top: 8px;
+    font-size: 11px;
+    color: #526477;
+}
+
+.footer {
+    margin-top: 30px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: #758596;
+    font-size: 10px;
+}
+
+.error-message {
+    display: none;
+    color: #b42318;
+    background: #fff1f0;
+    border: 1px solid #f3c5c1;
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+@media(max-width:650px) {
+    body {
+        padding: 10px;
+    }
+
+    .form-container {
+        padding: 18px;
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .company-details {
+        width: 100%;
+    }
+
+    .grid-3, .grid-4 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .customer-box {
+        grid-template-columns: 1fr;
+    }
+
+    .signature-grid {
+        gap: 20px;
+    }
+
+    .toolbar {
+        justify-content: center;
+    }
+
+    .form-title h1 {
+        font-size: 22px;
+    }
+
+    .table-scroll {
+        overflow-x: auto;
+    }
+
+    .items-table {
+        min-width: 700px;
+    }
+}
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        font-size: 10px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .header {
+        break-inside: avoid;
+    }
+
+    .section-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .section {
+        break-inside: auto;
+    }
+
+    .info-panel,
+    .signature-grid,
+    .summary-wrapper,
+    .notice {
+        break-inside: avoid;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    th {
+        color: white !important;
+        background: var(--navy) !important;
+    }
+
+    input, textarea, select {
+        color: black !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    input, select, textarea {
+        border: 1px solid transparent !important;
+        appearance: none;
+    }
+
+    .field {
+        border: 1px solid transparent !important;
+        padding-left: 2px;
+    }
+
+    .logo-preview {
+        border: none;
+        background: white;
+    }
+
+    .footer {
+        break-inside: avoid;
+    }
+
+    .summary-total {
+        color: white !important;
+        background: var(--navy) !important;
+    }
+
+    .summary-total span {
+        color: white !important;
+    }
+
+    .items-table td {
+        border: 1px solid #9daab7 !important;
+    }
+
+    .summary-row {
+        border-bottom: 1px solid #b7c1ca;
+    }
+
+    button {
+        display: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="toolbar no-print">
+
+    <label for="paperSize" style="margin:0;">Paper Size</label>
+
+    <select id="paperSize" class="paper-setting">
+        <option value="A4">A4 Portrait</option>
+        <option value="Letter">US Letter</option>
+    </select>
+
+    <button class="reset-btn" type="button" onclick="resetForm()">
+        RESET FORM
+    </button>
+
+    <button class="print-btn" type="button" onclick="printForm()">
+        PRINT FORM / SAVE PDF
+    </button>
+
+</div>
+
+<main class="form-container">
+
+    <div id="errorMessage" class="error-message"></div>
+
+    <!-- COMPANY HEADER -->
+
+    <header class="header">
+
+        <div class="logo-area">
+
+            <div class="logo-preview" id="logoPreview">
+                <span class="logo-placeholder">
+                    COMPANY<br>LOGO
+                </span>
+            </div>
+
+            <label class="upload-label no-print" for="logoUpload">
+                UPLOAD LOGO
+            </label>
+
+            <input
+                type="file"
+                id="logoUpload"
+                accept=".jpg,.jpeg,.png,.svg,.webp"
+                hidden
+            >
+
+        </div>
+
+        <div class="company-details">
+
+            <div class="full">
+                <label>Company Name *</label>
+                <input class="field" id="companyName"
+                       placeholder="Enter Company Name" required>
+            </div>
+
+            <div class="full">
+                <label>Business Address *</label>
+                <input class="field" id="companyAddress"
+                       placeholder="Enter Business Address" required>
+            </div>
+
+            <div>
+                <label>Phone Number</label>
+                <input class="field" id="companyPhone"
+                       placeholder="+1 000 000 0000">
+            </div>
+
+            <div>
+                <label>Email Address</label>
+                <input class="field" id="companyEmail"
+                       type="email" placeholder="company@example.com">
+            </div>
+
+            <div>
+                <label>Website</label>
+                <input class="field" id="companyWebsite"
+                       placeholder="www.example.com">
+            </div>
+
+            <div>
+                <label>Business Registration Number</label>
+                <input class="field" id="companyRegistration"
+                       placeholder="Registration Number">
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- FORM TITLE -->
+
+    <div class="form-title">
+
+        <h1>CREDIT NOTE</h1>
+
+        <span class="title-tag">ACCOUNTING DOCUMENT</span>
+
+    </div>
+
+    <!-- CREDIT NOTE INFORMATION -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            Credit Note Information
+        </div>
+
+        <div class="grid-3">
+
+            <div>
+                <label>Credit Note Number *</label>
+                <input class="field" id="creditNoteNo"
+                       placeholder="CN-0001" required>
+            </div>
+
+            <div>
+                <label>Credit Note Date *</label>
+                <input class="field" type="date" id="creditDate" required>
+            </div>
+
+            <div>
+                <label>Reference Number</label>
+                <input class="field" id="referenceNo"
+                       placeholder="Reference Number">
+            </div>
+
+            <div>
+                <label>Original Invoice Number *</label>
+                <input class="field" id="invoiceNo"
+                       placeholder="INV-0001" required>
+            </div>
+
+            <div>
+                <label>Original Invoice Date</label>
+                <input class="field" type="date" id="invoiceDate">
+            </div>
+
+            <div>
+                <label>Credit Note Type</label>
+                <select class="field" id="creditType">
+                    <option>Full Credit</option>
+                    <option>Partial Credit</option>
+                    <option>Price Adjustment</option>
+                    <option>Goods Return</option>
+                    <option>Service Adjustment</option>
+                </select>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CUSTOMER INFORMATION -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            Customer Information
+        </div>
+
+        <div class="customer-box">
+
+            <div class="info-panel">
+
+                <div class="panel-title">Customer Details</div>
+
+                <div class="field-wrap">
+                    <label>Customer / Business Name *</label>
+                    <input class="field" id="customerName"
+                           placeholder="Enter Customer Name" required>
+                </div>
+
+                <div class="field-wrap">
+                    <label>Contact Person</label>
+                    <input class="field" id="contactPerson"
+                           placeholder="Contact Person">
+                </div>
+
+                <div class="field-wrap">
+                    <label>Billing Address *</label>
+                    <textarea class="field" id="customerAddress"
+                              placeholder="Customer Billing Address"
+                              required></textarea>
+                </div>
+
+            </div>
+
+            <div class="info-panel">
+
+                <div class="panel-title">Contact Information</div>
+
+                <div class="field-wrap">
+                    <label>Phone Number</label>
+                    <input class="field" id="customerPhone"
+                           placeholder="Customer Phone">
+                </div>
+
+                <div class="field-wrap">
+                    <label>Email Address</label>
+                    <input class="field" type="email" id="customerEmail"
+                           placeholder="customer@example.com">
+                </div>
+
+                <div class="field-wrap">
+                    <label>Customer Account Number</label>
+                    <input class="field" id="accountNo"
+                           placeholder="Account Number">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CREDIT REASON -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            Credit Note Reason
+        </div>
+
+        <div class="grid-2">
+
+            <div>
+                <label>Reason for Credit *</label>
+                <select class="field" id="creditReason" required>
+                    <option value="">Select Credit Reason</option>
+                    <option>Returned Goods</option>
+                    <option>Damaged or Defective Products</option>
+                    <option>Incorrect Invoice Amount</option>
+                    <option>Overcharged Customer</option>
+                    <option>Discount Granted After Invoice</option>
+                    <option>Order Cancellation</option>
+                    <option>Service Not Provided</option>
+                    <option>Duplicate Billing</option>
+                    <option>Pricing Adjustment</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Return / Adjustment Reference</label>
+                <input class="field" id="returnReference"
+                       placeholder="Return ID / Adjustment Reference">
+            </div>
+
+            <div style="grid-column:1/-1;">
+                <label>Reason Description *</label>
+                <textarea class="field" id="reasonDescription"
+                          placeholder="Explain the reason for issuing this credit note..."
+                          required></textarea>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CREDIT DETAILS -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            Credit Note Details
+        </div>
+
+        <div class="table-scroll">
+
+            <table class="items-table">
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Description of Goods / Services</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Unit Price</th>
+                        <th>Credit Amount</th>
+                        <th class="no-print">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="itemBody">
+
+                    <tr class="item-row">
+                        <td class="row-number">1</td>
+
+                        <td>
+                            <input class="description-input"
+                                   placeholder="Item / Service Description"
+                                   aria-label="Description">
+                        </td>
+
+                        <td>
+                            <input type="number" class="quantity"
+                                   min="0" step="0.01" value="1"
+                                   aria-label="Quantity">
+                        </td>
+
+                        <td>
+                            <input class="unit"
+                                   placeholder="Unit"
+                                   aria-label="Unit">
+                        </td>
+
+                        <td>
+                            <input type="number" class="price"
+                                   min="0" step="0.01" value="0"
+                                   aria-label="Unit Price">
+                        </td>
+
+                        <td class="line-total">0.00</td>
+
+                        <td class="no-print">
+                            <button class="remove-btn" type="button"
+                                    onclick="removeRow(this)">
+                                Remove
+                            </button>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="table-actions no-print">
+            <button class="add-btn" type="button" onclick="addRow()">
+                + ADD ITEM
+            </button>
+        </div>
+
+    </section>
+
+    <!-- CALCULATION SUMMARY -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            Credit Amount Summary
+        </div>
+
+        <div class="grid-2">
+
+            <div>
+                <label>Currency</label>
+                <select class="field" id="currency" onchange="calculate()">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="PKR">PKR - Pakistani Rupee</option>
+                    <option value="AED">AED - UAE Dirham</option>
+                    <option value="SAR">SAR - Saudi Riyal</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Discount (%)</label>
+                <input class="field" type="number" id="discount"
+                       min="0" max="100" step="0.01" value="0"
+                       oninput="calculate()">
+            </div>
+
+            <div>
+                <label>Tax Rate (%)</label>
+                <input class="field" type="number" id="taxRate"
+                       min="0" max="100" step="0.01" value="0"
+                       oninput="calculate()">
+            </div>
+
+            <div>
+                <label>Additional Charges</label>
+                <input class="field" type="number" id="additionalCharges"
+                       min="0" step="0.01" value="0"
+                       oninput="calculate()">
+            </div>
+
+        </div>
+
+        <div class="summary-wrapper">
+
+            <div class="summary">
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotalDisplay">0.00</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Discount Amount</span>
+                    <strong id="discountDisplay">0.00</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Taxable Amount</span>
+                    <strong id="taxableDisplay">0.00</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Tax Amount</span>
+                    <strong id="taxDisplay">0.00</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Additional Charges</span>
+                    <strong id="chargesDisplay">0.00</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total Credit Amount</span>
+                    <span id="grandTotal">0.00</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CREDIT SETTLEMENT -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            Credit Settlement / Adjustment
+        </div>
+
+        <div class="grid-2">
+
+            <div>
+                <label>Credit Settlement Method</label>
+                <select class="field" id="settlementMethod">
+                    <option>Refund to Customer</option>
+                    <option>Adjust Against Outstanding Invoice</option>
+                    <option>Apply to Customer Account</option>
+                    <option>Replacement Goods / Services</option>
+                    <option>Customer Credit Balance</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Refund / Adjustment Reference</label>
+                <input class="field" id="settlementReference"
+                       placeholder="Transaction / Adjustment Reference">
+            </div>
+
+            <div>
+                <label>Amount Refunded / Adjusted</label>
+                <input class="field" type="number" id="adjustedAmount"
+                       min="0" step="0.01" value="0"
+                       oninput="calculate()">
+            </div>
+
+            <div>
+                <label>Remaining Credit Balance</label>
+                <input class="field" id="remainingCredit"
+                       readonly value="0.00">
+            </div>
+
+            <div>
+                <label>Settlement Date</label>
+                <input class="field" type="date" id="settlementDate">
+            </div>
+
+            <div>
+                <label>Settlement Status</label>
+                <select class="field" id="settlementStatus">
+                    <option>Pending</option>
+                    <option>Partially Settled</option>
+                    <option>Fully Settled</option>
+                    <option>Credit Applied to Account</option>
+                </select>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- NOTES -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            Notes & Additional Information
+        </div>
+
+        <div class="grid-2">
+
+            <div>
+                <label>Internal Notes</label>
+                <textarea class="field" id="internalNotes"
+                          placeholder="Internal accounting notes..."></textarea>
+            </div>
+
+            <div>
+                <label>Customer Notes</label>
+                <textarea class="field" id="customerNotes"
+                          placeholder="Additional information for the customer..."></textarea>
+            </div>
+
+            <div style="grid-column:1/-1;">
+                <label>Terms & Conditions</label>
+                <textarea class="field" id="terms"
+                          style="min-height:85px;">This credit note is issued against the original invoice referenced above. The credit amount will be refunded or adjusted according to the agreed settlement method. Please retain this document for your accounting records. Any discrepancies should be reported to the issuing company promptly.</textarea>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- APPROVAL -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            Authorization & Approval
+        </div>
+
+        <div class="grid-2">
+
+            <div>
+                <label>Prepared By *</label>
+                <input class="field" id="preparedBy"
+                       placeholder="Name of Prepared By" required>
+            </div>
+
+            <div>
+                <label>Approved By</label>
+                <input class="field" id="approvedBy"
+                       placeholder="Name of Approver">
+            </div>
+
+            <div>
+                <label>Preparation Date</label>
+                <input class="field" type="date" id="preparedDate">
+            </div>
+
+            <div>
+                <label>Approval Date</label>
+                <input class="field" type="date" id="approvalDate">
+            </div>
+
+        </div>
+
+        <div class="signature-grid">
+
+            <div class="signature-box">
+                <div class="signature-line">
+                    Authorized Signature
+                </div>
+            </div>
+
+            <div class="signature-box">
+                <div class="signature-line">
+                    Customer Acknowledgment Signature
+                </div>
+            </div>
+
+        </div>
+
+        <div class="grid-2" style="margin-top:18px;">
+
+            <div>
+                <label>Signature Date</label>
+                <input class="field" type="date" id="signatureDate">
+            </div>
+
+            <div>
+                <label>Customer Acknowledgment Date</label>
+                <input class="field" type="date" id="customerSignatureDate">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DECLARATION -->
+
+    <section class="section">
+
+        <div class="notice">
+            <strong>Credit Note Declaration:</strong>
+            This document confirms the credit adjustment issued against
+            the original invoice specified above. The credit amount and
+            settlement details should be verified by both parties.
+            This document should be retained for financial and accounting
+            record purposes.
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div>Thank you for your business.</div>
+        <div style="margin-top:5px;">
+            Credit Note | Accounting & Financial Records
+        </div>
+    </footer>
+
+</main>
+
+<script>
+
+// ----------------------------------
+// LOGO UPLOAD
+// ----------------------------------
+
+document.getElementById("logoUpload").addEventListener("change", function(e) {
+
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    const allowed = [
+        "image/jpeg",
+        "image/png",
+        "image/svg+xml",
+        "image/webp"
+    ];
+
+    if (!allowed.includes(file.type)) {
+        alert("Please upload a JPG, PNG, SVG or WebP image.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        const preview = document.getElementById("logoPreview");
+
+        preview.innerHTML = "";
+
+        const img = document.createElement("img");
+
+        img.src = event.target.result;
+        img.alt = "Company Logo";
+
+        preview.appendChild(img);
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+// ----------------------------------
+// ADD ITEM ROW
+// ----------------------------------
+
+function addRow() {
+
+    const tbody = document.getElementById("itemBody");
+
+    const row = document.createElement("tr");
+
+    row.className = "item-row";
+
+    row.innerHTML = `
+        <td class="row-number"></td>
+
+        <td>
+            <input class="description-input"
+                   placeholder="Item / Service Description"
+                   aria-label="Description">
+        </td>
+
+        <td>
+            <input type="number" class="quantity"
+                   min="0" step="0.01" value="1"
+                   aria-label="Quantity">
+        </td>
+
+        <td>
+            <input class="unit" placeholder="Unit"
+                   aria-label="Unit">
+        </td>
+
+        <td>
+            <input type="number" class="price"
+                   min="0" step="0.01" value="0"
+                   aria-label="Unit Price">
+        </td>
+
+        <td class="line-total">0.00</td>
+
+        <td class="no-print">
+            <button class="remove-btn" type="button"
+                    onclick="removeRow(this)">
+                Remove
+            </button>
+        </td>
+    `;
+
+    tbody.appendChild(row);
+
+    updateNumbers();
+    calculate();
+
+}
+
+
+// ----------------------------------
+// REMOVE ITEM ROW
+// ----------------------------------
+
+function removeRow(button) {
+
+    const rows = document.querySelectorAll(".item-row");
+
+    if (rows.length <= 1) {
+        alert("At least one item row is required.");
+        return;
+    }
+
+    button.closest("tr").remove();
+
+    updateNumbers();
+    calculate();
+
+}
+
+
+// ----------------------------------
+// AUTOMATIC ROW NUMBERING
+// ----------------------------------
+
+function updateNumbers() {
+
+    document.querySelectorAll(".item-row").forEach((row, index) => {
+
+        row.querySelector(".row-number").textContent = index + 1;
+
+    });
+
+}
+
+
+// ----------------------------------
+// NUMBER VALIDATION
+// ----------------------------------
+
+function getNumber(id) {
+
+    const input = document.getElementById(id);
+
+    const value = parseFloat(input.value);
+
+    if (!Number.isFinite(value) || value < 0) {
+        return 0;
+    }
+
+    return value;
+
+}
+
+
+function formatNumber(value) {
+
+    return value.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+}
+
+
+// ----------------------------------
+// CURRENCY DISPLAY
+// ----------------------------------
+
+function currencyFormat(value) {
+
+    const currency = document.getElementById("currency").value;
+
+    return currency + " " + formatNumber(value);
+
+}
+
+
+// ----------------------------------
+// AUTOMATIC FINANCIAL CALCULATIONS
+// ----------------------------------
+
+function calculate() {
+
+    let subtotal = 0;
+
+    document.querySelectorAll(".item-row").forEach(row => {
+
+        const qty = Math.max(
+            0,
+            parseFloat(row.querySelector(".quantity").value) || 0
+        );
+
+        const price = Math.max(
+            0,
+            parseFloat(row.querySelector(".price").value) || 0
+        );
+
+        const total = qty * price;
+
+        row.querySelector(".line-total").textContent =
+            formatNumber(total);
+
+        subtotal += total;
+
+    });
+
+
+    const discountRate = Math.min(100, getNumber("discount"));
+
+    const discountAmount = subtotal * discountRate / 100;
+
+    const taxableAmount = Math.max(0, subtotal - discountAmount);
+
+    const taxRate = Math.min(100, getNumber("taxRate"));
+
+    const taxAmount = taxableAmount * taxRate / 100;
+
+    const charges = getNumber("additionalCharges");
+
+    const grandTotal = taxableAmount + taxAmount + charges;
+
+    const adjusted = getNumber("adjustedAmount");
+
+    const remaining = Math.max(0, grandTotal - adjusted);
+
+
+    document.getElementById("subtotalDisplay").textContent =
+        currencyFormat(subtotal);
+
+    document.getElementById("discountDisplay").textContent =
+        currencyFormat(discountAmount);
+
+    document.getElementById("taxableDisplay").textContent =
+        currencyFormat(taxableAmount);
+
+    document.getElementById("taxDisplay").textContent =
+        currencyFormat(taxAmount);
+
+    document.getElementById("chargesDisplay").textContent =
+        currencyFormat(charges);
+
+    document.getElementById("grandTotal").textContent =
+        currencyFormat(grandTotal);
+
+    document.getElementById("remainingCredit").value =
+        currencyFormat(remaining);
+
+}
+
+
+// ----------------------------------
+// CALCULATE WHEN TABLE INPUT CHANGES
+// ----------------------------------
+
+document.getElementById("itemBody").addEventListener("input", function(e) {
+
+    if (
+        e.target.classList.contains("quantity") ||
+        e.target.classList.contains("price")
+    ) {
+
+        if (e.target.value !== "" && Number(e.target.value) < 0) {
+            e.target.value = 0;
+        }
+
+        calculate();
+
+    }
+
+});
+
+
+// ----------------------------------
+// VALIDATE FINANCIAL INPUTS
+// ----------------------------------
+
+["discount", "taxRate", "additionalCharges", "adjustedAmount"]
+.forEach(id => {
+
+    document.getElementById(id).addEventListener("input", function() {
+
+        if (this.value !== "" && Number(this.value) < 0) {
+            this.value = 0;
+        }
+
+        if (id === "discount" || id === "taxRate") {
+
+            if (Number(this.value) > 100) {
+                this.value = 100;
+            }
+
+        }
+
+        calculate();
+
+    });
+
+});
+
+
+// ----------------------------------
+// VALIDATE FORM BEFORE PRINTING
+// ----------------------------------
+
+function validateForm() {
+
+    const requiredFields = [
+        ["companyName", "Company Name"],
+        ["companyAddress", "Business Address"],
+        ["creditNoteNo", "Credit Note Number"],
+        ["creditDate", "Credit Note Date"],
+        ["invoiceNo", "Original Invoice Number"],
+        ["customerName", "Customer Name"],
+        ["customerAddress", "Customer Address"],
+        ["creditReason", "Credit Reason"],
+        ["reasonDescription", "Reason Description"],
+        ["preparedBy", "Prepared By"]
+    ];
+
+    const errors = [];
+
+    requiredFields.forEach(([id, name]) => {
+
+        const field = document.getElementById(id);
+
+        if (!field.value.trim()) {
+            errors.push(name);
+        }
+
+    });
+
+
+    const emailFields = [
+        ["companyEmail", "Company Email"],
+        ["customerEmail", "Customer Email"]
+    ];
+
+    emailFields.forEach(([id, name]) => {
+
+        const value = document.getElementById(id).value.trim();
+
+        if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+            errors.push(name + " is invalid");
+        }
+
+    });
+
+
+    const total = parseFloat(
+        document.getElementById("grandTotal").textContent.replace(/,/g, "")
+    ) || 0;
+
+    const adjusted = getNumber("adjustedAmount");
+
+    if (adjusted > total) {
+        errors.push("Refund / Adjustment cannot exceed Total Credit Amount");
+    }
+
+    const date = document.getElementById("creditDate").value;
+
+    const invoiceDate = document.getElementById("invoiceDate").value;
+
+    if (date && invoiceDate && invoiceDate > date) {
+        errors.push("Original Invoice Date cannot be after Credit Note Date");
+    }
+
+
+    const errorBox = document.getElementById("errorMessage");
+
+    if (errors.length > 0) {
+
+        errorBox.style.display = "block";
+
+        errorBox.innerHTML =
+            "<strong>Please correct the following:</strong><br>" +
+            errors.map(error => "• " + error).join("<br>");
+
+        errorBox.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        return false;
+
+    }
+
+    errorBox.style.display = "none";
+
+    return true;
+
+}
+
+
+// ----------------------------------
+// PRINT / SAVE AS PDF
+// ----------------------------------
+
+function printForm() {
+
+    if (!validateForm()) {
+        return;
+    }
+
+    const size = document.getElementById("paperSize").value;
+
+    let style = document.getElementById("dynamicPageStyle");
+
+    if (!style) {
+
+        style = document.createElement("style");
+
+        style.id = "dynamicPageStyle";
+
+        document.head.appendChild(style);
+
+    }
+
+    style.textContent = `
+        @page {
+            size: ${size} portrait;
+            margin: 12mm;
+        }
+    `;
+
+    calculate();
+
+    window.print();
+
+}
+
+
+// ----------------------------------
+// RESET FORM
+// ----------------------------------
+
+function resetForm() {
+
+    const confirmReset = confirm(
+        "Are you sure you want to reset the entire Credit Note Form? All entered information will be lost."
+    );
+
+    if (!confirmReset) return;
+
+    document.querySelectorAll(
+        ".form-container input, .form-container textarea, .form-container select"
+    ).forEach(field => {
+
+        if (field.type === "file") {
+            field.value = "";
+            return;
+        }
+
+        if (field.id === "discount" ||
+            field.id === "taxRate" ||
+            field.id === "additionalCharges" ||
+            field.id === "adjustedAmount") {
+
+            field.value = 0;
+
+        } else if (field.id === "currency") {
+
+            field.value = "USD";
+
+        } else if (field.id === "creditType") {
+
+            field.value = "Full Credit";
+
+        } else if (field.id === "settlementMethod") {
+
+            field.value = "Refund to Customer";
+
+        } else if (field.id === "settlementStatus") {
+
+            field.value = "Pending";
+
+        } else if (field.id === "terms") {
+
+            field.value =
+                "This credit note is issued against the original invoice referenced above. The credit amount will be refunded or adjusted according to the agreed settlement method. Please retain this document for your accounting records. Any discrepancies should be reported to the issuing company promptly.";
+
+        } else {
+
+            field.value = "";
+
+        }
+
+    });
+
+
+    const tbody = document.getElementById("itemBody");
+
+    tbody.innerHTML = "";
+
+    addRow();
+
+    const preview = document.getElementById("logoPreview");
+
+    preview.innerHTML =
+        '<span class="logo-placeholder">COMPANY<br>LOGO</span>';
+
+    document.getElementById("errorMessage").style.display = "none";
+
+    calculate();
+
+}
+
+
+// ----------------------------------
+// INITIALIZE FORM
+// ----------------------------------
+
+(function initialize() {
+
+    const today = new Date().toISOString().split("T")[0];
+
+    document.getElementById("creditDate").value = today;
+
+    document.getElementById("preparedDate").value = today;
+
+    calculate();
+
+})();
+
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

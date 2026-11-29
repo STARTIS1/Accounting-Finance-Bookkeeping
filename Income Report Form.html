@@ -1,0 +1,1988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Income Report Form</title>
+
+<style>
+:root {
+    --navy:#183653;
+    --blue:#28618c;
+    --light:#edf3f8;
+    --border:#cbd5df;
+    --text:#263442;
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    padding:25px 12px;
+    background:#edf1f5;
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:13px;
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 1050px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.form-container{
+    max-width:1050px;
+    width:100%;
+    margin:auto;
+    padding:30px;
+    background:white;
+    border:1px solid #d9e0e7;
+    box-shadow:0 3px 15px rgba(0,0,0,.07);
+}
+
+.toolbar{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-bottom:22px;
+}
+
+button{
+    border:none;
+    padding:10px 15px;
+    border-radius:4px;
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+button:hover{opacity:.85}
+
+.print-btn{background:var(--navy);color:white}
+.reset-btn{background:#e8edf2;color:#34495e}
+.add-btn{background:var(--blue);color:white}
+.delete-btn{background:#b42318;color:white}
+.remove-btn{background:#fce9e9;color:#b42318;padding:6px 9px}
+
+.page-size{
+    padding:9px;
+    border:1px solid var(--border);
+    border-radius:4px;
+    background:white;
+}
+
+.company-header{
+    display:grid;
+    grid-template-columns:155px 1fr;
+    gap:25px;
+    padding-bottom:20px;
+    border-bottom:3px solid var(--navy);
+}
+
+.logo-area{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-box{
+    width:135px;
+    height:110px;
+    border:1px dashed #aab8c5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px;
+    color:#8996a3;
+    text-align:center;
+    overflow:hidden;
+}
+
+.logo-box img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+}
+
+.company-details{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px 15px;
+    align-content:center;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    min-width:0;
+}
+
+.field.full{grid-column:1/-1}
+
+label{
+    font-size:11px;
+    font-weight:700;
+    color:#526273;
+    text-transform:uppercase;
+    letter-spacing:.35px;
+}
+
+input,select,textarea{
+    width:100%;
+    min-width:0;
+    min-height:34px;
+    padding:7px 9px;
+    border:1px solid var(--border);
+    border-radius:3px;
+    font-family:inherit;
+    font-size:12px;
+    color:var(--text);
+    background:white;
+}
+
+textarea{
+    min-height:65px;
+    resize:vertical;
+}
+
+input:focus,select:focus,textarea:focus{
+    outline:none;
+    border-color:var(--blue);
+    box-shadow:0 0 0 2px rgba(40,97,140,.10);
+}
+
+.document-title{
+    text-align:center;
+    padding:22px 0 17px;
+}
+
+.document-title h1{
+    margin:0;
+    color:var(--navy);
+    font-size:25px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+}
+
+.document-title p{
+    margin:6px 0 0;
+    color:#657586;
+    font-size:11px;
+}
+
+.section{margin-top:21px}
+
+.section-heading{
+    background:var(--navy);
+    color:white;
+    padding:10px 13px;
+    margin:0 0 14px;
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.65px;
+}
+
+.grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px 17px;
+}
+
+.grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px 15px;
+}
+
+.table-wrapper{
+    width:100%;
+    overflow-x:auto;
+}
+
+.income-table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+.income-table th{
+    background:#e9eff5;
+    color:var(--navy);
+    font-size:9px;
+    text-transform:uppercase;
+    padding:9px 4px;
+    border:1px solid var(--border);
+    text-align:left;
+    overflow-wrap:anywhere;
+}
+
+.income-table td{
+    padding:4px;
+    border:1px solid var(--border);
+    vertical-align:middle;
+}
+
+.income-table td input,
+.income-table td select{
+    border:1px solid #e0e5eb;
+    border-radius:2px;
+    padding:6px 3px;
+    font-size:10px;
+    min-height:32px;
+}
+
+.income-table .number{text-align:right}
+
+.row-number{
+    text-align:center;
+    font-weight:700;
+    color:#657586;
+}
+
+.income-table tfoot td{
+    background:#f3f6f9;
+    font-weight:700;
+    color:var(--navy);
+    padding:9px 5px;
+    font-size:10px;
+}
+
+.total-label{text-align:right}
+
+.table-actions{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:10px;
+}
+
+/* CATEGORY MANAGEMENT */
+
+.category-manager{
+    margin-top:15px;
+    padding:15px;
+    border:1px solid var(--border);
+    background:#f7f9fb;
+    border-radius:4px;
+}
+
+.category-manager h3{
+    color:var(--navy);
+    font-size:12px;
+    margin:0 0 12px;
+    text-transform:uppercase;
+}
+
+.category-controls{
+    display:grid;
+    grid-template-columns:1fr auto 1fr auto;
+    gap:9px;
+    align-items:end;
+}
+
+.category-controls .field{
+    min-width:0;
+}
+
+.category-help{
+    font-size:10px;
+    color:#657586;
+    margin:10px 0 0;
+    line-height:1.5;
+}
+
+.summary-box{
+    width:100%;
+    max-width:430px;
+    margin-left:auto;
+    border:1px solid var(--border);
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:10px 13px;
+    border-bottom:1px solid #e1e7ed;
+}
+
+.summary-row:last-child{border-bottom:none}
+
+.summary-row span:first-child{
+    font-size:12px;
+    font-weight:600;
+    color:#526273;
+}
+
+.summary-row strong{
+    font-size:13px;
+    color:var(--navy);
+    text-align:right;
+}
+
+.summary-row.grand{
+    background:var(--navy);
+    color:white;
+    padding:13px;
+}
+
+.summary-row.grand span,
+.summary-row.grand strong{
+    color:white;
+    font-size:15px;
+}
+
+.summary-row.highlight{background:#f0f5f9}
+
+.payment-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.payment-table th,
+.payment-table td{
+    border:1px solid var(--border);
+    padding:10px;
+    text-align:left;
+    font-size:11px;
+}
+
+.payment-table th{
+    background:#e9eff5;
+    color:var(--navy);
+    text-transform:uppercase;
+}
+
+.payment-table td:last-child{
+    text-align:right;
+    font-weight:700;
+}
+
+.note-box{
+    border:1px solid var(--border);
+    padding:12px;
+    margin-top:14px;
+}
+
+.note-box label{
+    display:block;
+    margin-bottom:8px;
+}
+
+.signature-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    margin-top:20px;
+}
+
+.signature-box{padding-top:35px}
+
+.signature-line{
+    border-top:1px solid #667788;
+    padding-top:8px;
+    margin-top:15px;
+    font-size:11px;
+    font-weight:700;
+    color:#34495e;
+}
+
+.signature-box .field{margin-top:12px}
+
+.document-footer{
+    margin-top:25px;
+    padding-top:12px;
+    border-top:1px solid var(--border);
+    text-align:center;
+    color:#788592;
+    font-size:10px;
+}
+
+.error-message{
+    color:#b42318;
+    font-size:11px;
+    margin:10px 0;
+    display:none;
+}
+
+@media(max-width:700px){
+
+    body{padding:8px}
+
+    .form-container{padding:16px 11px}
+
+    .company-header{
+        grid-template-columns:1fr;
+        gap:15px;
+    }
+
+    .logo-area{align-items:flex-start}
+
+    .company-details,
+    .grid-2,
+    .grid-3{
+        grid-template-columns:1fr;
+    }
+
+    .document-title h1{font-size:21px}
+
+    .toolbar{justify-content:flex-start}
+
+    .signature-grid{gap:15px}
+
+    .income-table{min-width:1050px}
+
+    .category-controls{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .category-controls button{
+        width:100%;
+    }
+}
+
+/* PRINT SETTINGS */
+
+@page{
+    size:A4 portrait;
+    margin:12mm;
+}
+
+@media print{
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+
+    body{
+        margin:0;
+        padding:0;
+        background:white;
+        font-size:10px;
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
+
+    .no-print{display:none!important}
+
+    .form-container{
+        width:100%;
+        max-width:100%;
+        margin:0;
+        padding:0;
+        box-shadow:none;
+        border:none;
+    }
+
+    .company-header{
+        grid-template-columns:125px 1fr;
+        gap:15px;
+    }
+
+    .logo-box{
+        width:110px;
+        height:90px;
+    }
+
+    .company-details{gap:7px 10px}
+
+    input,textarea,select{
+        color:#000!important;
+        background:transparent!important;
+        box-shadow:none!important;
+        border:1px solid #cbd5df;
+        border-radius:0;
+        font-size:9px;
+    }
+
+    input::placeholder,
+    textarea::placeholder{
+        color:transparent!important;
+    }
+
+    .document-title{padding:15px 0 10px}
+
+    .document-title h1{font-size:20px}
+
+    .section{margin-top:14px}
+
+    .section-heading{
+        padding:7px 9px;
+        font-size:10px;
+        break-after:avoid;
+        page-break-after:avoid;
+    }
+
+    .field{gap:3px}
+
+    label{font-size:9px}
+
+    .grid-2,.grid-3{gap:8px 10px}
+
+    .table-wrapper{overflow:visible}
+
+    .income-table{
+        width:100%;
+        min-width:0;
+        table-layout:fixed;
+    }
+
+    .income-table th{
+        font-size:7px;
+        padding:5px 2px;
+    }
+
+    .income-table td{
+        padding:3px 2px;
+    }
+
+    .income-table td input,
+    .income-table td select{
+        font-size:7px;
+        min-height:21px;
+        padding:2px;
+        border:none;
+    }
+
+    .income-table tr{
+        break-inside:avoid;
+        page-break-inside:avoid;
+    }
+
+    .income-table thead{display:table-header-group}
+
+    .summary-box{
+        max-width:350px;
+        break-inside:avoid;
+        page-break-inside:avoid;
+    }
+
+    .summary-row{padding:7px 10px}
+
+    .summary-row span:first-child,
+    .summary-row strong{font-size:10px}
+
+    .summary-row.grand span,
+    .summary-row.grand strong{font-size:12px}
+
+    .payment-table th,
+    .payment-table td{
+        padding:7px;
+        font-size:9px;
+    }
+
+    .signature-grid{
+        break-inside:avoid;
+        page-break-inside:avoid;
+    }
+
+    .signature-box{padding-top:30px}
+
+    .note-box{
+        break-inside:avoid;
+        page-break-inside:avoid;
+    }
+
+    textarea{
+        resize:none;
+        overflow:visible;
+    }
+
+    button{display:none!important}
+
+    .document-footer{font-size:8px}
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="form-container">
+
+    <!-- TOOLBAR -->
+
+    <div class="toolbar no-print">
+
+        <label for="paperSize">PAPER SIZE</label>
+
+        <select id="paperSize" class="page-size">
+            <option value="A4">A4 Portrait</option>
+            <option value="Letter">US Letter Portrait</option>
+        </select>
+
+        <button type="button" class="reset-btn" onclick="resetForm()">
+            RESET FORM
+        </button>
+
+        <button type="button" class="print-btn" onclick="printForm()">
+            PRINT FORM / SAVE PDF
+        </button>
+
+    </div>
+
+    <!-- COMPANY HEADER -->
+
+    <header class="company-header">
+
+        <div class="logo-area">
+
+            <div class="logo-box">
+
+                <span id="logoPlaceholder">COMPANY LOGO</span>
+
+                <img id="logoPreview"
+                     alt="Company Logo"
+                     style="display:none;">
+
+            </div>
+
+            <input type="file"
+                   id="logoUpload"
+                   accept=".jpg,.jpeg,.png,.svg,.webp,image/jpeg,image/png,image/svg+xml,image/webp"
+                   class="no-print"
+                   style="font-size:10px;">
+
+        </div>
+
+        <div class="company-details">
+
+            <div class="field full">
+                <label>Company Name *</label>
+                <input type="text" id="companyName"
+                       placeholder="Enter company name" required>
+            </div>
+
+            <div class="field full">
+                <label>Business Address</label>
+                <input type="text" id="companyAddress"
+                       placeholder="Enter business address">
+            </div>
+
+            <div class="field">
+                <label>Phone Number</label>
+                <input type="tel" id="companyPhone"
+                       placeholder="Enter phone number">
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" id="companyEmail"
+                       placeholder="Enter email address">
+            </div>
+
+            <div class="field">
+                <label>Website</label>
+                <input type="text" id="companyWebsite"
+                       placeholder="www.example.com">
+            </div>
+
+            <div class="field">
+                <label>Business Registration Number</label>
+                <input type="text" id="registrationNumber"
+                       placeholder="Registration number">
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- TITLE -->
+
+    <div class="document-title">
+
+        <h1>Income Report Form</h1>
+
+        <p>Business Income Summary & Financial Reporting Statement</p>
+
+    </div>
+
+    <!-- REPORT INFORMATION -->
+
+    <section class="section">
+
+        <h2 class="section-heading">01. Report Information</h2>
+
+        <div class="grid-3">
+
+            <div class="field">
+                <label>Report Number *</label>
+                <input type="text" id="reportNumber"
+                       placeholder="IR-001" required>
+            </div>
+
+            <div class="field">
+                <label>Report Date *</label>
+                <input type="date" id="reportDate" required>
+            </div>
+
+            <div class="field">
+                <label>Report Type *</label>
+                <select id="reportType" required>
+                    <option value="">Select Report Type</option>
+                    <option>Daily Income Report</option>
+                    <option>Weekly Income Report</option>
+                    <option>Monthly Income Report</option>
+                    <option>Quarterly Income Report</option>
+                    <option>Annual Income Report</option>
+                    <option>Custom Period Report</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Period Start Date *</label>
+                <input type="date" id="periodStart" required>
+            </div>
+
+            <div class="field">
+                <label>Period End Date *</label>
+                <input type="date" id="periodEnd" required>
+            </div>
+
+            <div class="field">
+                <label>Accounting Method</label>
+                <select id="accountingMethod">
+                    <option value="">Select Method</option>
+                    <option>Cash Basis</option>
+                    <option>Accrual Basis</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Department / Business Unit</label>
+                <input type="text" id="department"
+                       placeholder="Department or business unit">
+            </div>
+
+            <div class="field">
+                <label>Prepared By *</label>
+                <input type="text" id="preparedBy"
+                       placeholder="Full name" required>
+            </div>
+
+            <div class="field">
+                <label>Currency</label>
+                <select id="currency">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="PKR">PKR - Pakistani Rupee</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="AED">AED - UAE Dirham</option>
+                    <option value="SAR">SAR - Saudi Riyal</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                </select>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INCOME TRANSACTION DETAILS -->
+
+    <section class="section">
+
+        <h2 class="section-heading">02. Income Transaction Details</h2>
+
+        <div class="table-wrapper">
+
+            <table class="income-table" id="incomeTable">
+
+                <colgroup>
+                    <col style="width:3%">
+                    <col style="width:10%">
+                    <col style="width:12%">
+                    <col style="width:12%">
+                    <col style="width:15%">
+                    <col style="width:11%">
+                    <col style="width:10%">
+                    <col style="width:11%">
+                    <col style="width:11%">
+                    <col style="width:5%">
+                </colgroup>
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Date</th>
+                        <th>Income Source</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Payment Method</th>
+                        <th>Reference No.</th>
+                        <th>Gross Income</th>
+                        <th>Deductions</th>
+                        <th class="no-print">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="incomeBody"></tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="7" class="total-label">
+                            TOTAL AMOUNTS
+                        </td>
+                        <td id="tableGross" class="number">0.00</td>
+                        <td id="tableDeductions" class="number">0.00</td>
+                        <td class="no-print"></td>
+                    </tr>
+                </tfoot>
+
+            </table>
+
+        </div>
+
+        <div class="table-actions no-print">
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addIncomeRow()">
+                + ADD INCOME ROW
+            </button>
+
+        </div>
+
+        <!-- CATEGORY MANAGEMENT -->
+
+        <div class="category-manager no-print">
+
+            <h3>Manage Income Categories</h3>
+
+            <div class="category-controls">
+
+                <div class="field">
+                    <label>Add New Category</label>
+                    <input type="text"
+                           id="newCategory"
+                           placeholder="Enter category name"
+                           maxlength="50">
+                </div>
+
+                <button type="button"
+                        class="add-btn"
+                        onclick="addCategory()">
+                    + ADD CATEGORY
+                </button>
+
+                <div class="field">
+                    <label>Delete Existing Category</label>
+                    <select id="deleteCategory">
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+
+                <button type="button"
+                        class="delete-btn"
+                        onclick="deleteCategory()">
+                    DELETE CATEGORY
+                </button>
+
+            </div>
+
+            <p class="category-help">
+                Add your own income categories to make them available
+                in every transaction row. To remove a category, select
+                it from the delete dropdown. Existing entries using a
+                deleted category will be cleared.
+            </p>
+
+        </div>
+
+        <div class="error-message" id="dateError">
+            Please ensure all transaction dates are within the selected reporting period.
+        </div>
+
+    </section>
+
+    <!-- INCOME SUMMARY -->
+
+    <section class="section">
+
+        <h2 class="section-heading">03. Income Summary</h2>
+
+        <div class="summary-box">
+
+            <div class="summary-row">
+                <span>Total Gross Income</span>
+                <strong id="grossTotal">0.00</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Total Deductions</span>
+                <strong id="deductionTotal">0.00</strong>
+            </div>
+
+            <div class="summary-row highlight">
+                <span>Net Income</span>
+                <strong id="netIncome">0.00</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Number of Transactions</span>
+                <strong id="transactionCount">0</strong>
+            </div>
+
+            <div class="summary-row grand">
+                <span>FINAL NET INCOME</span>
+                <strong id="finalIncome">0.00</strong>
+            </div>
+
+        </div>
+
+        <p style="font-size:10px;color:#657586;margin-top:8px;">
+            Net Income = Total Gross Income − Total Deductions.
+            Deductions may include applicable refunds, withholding
+            taxes, commissions and other income-related adjustments.
+        </p>
+
+    </section>
+
+    <!-- PAYMENT BREAKDOWN -->
+
+    <section class="section">
+
+        <h2 class="section-heading">04. Income by Payment Method</h2>
+
+        <table class="payment-table">
+
+            <thead>
+                <tr>
+                    <th>Payment Method</th>
+                    <th>Total Gross Income</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr><td>Cash</td><td id="cashTotal">0.00</td></tr>
+                <tr><td>Bank Transfer</td><td id="bankTotal">0.00</td></tr>
+                <tr><td>Credit Card</td><td id="creditTotal">0.00</td></tr>
+                <tr><td>Debit Card</td><td id="debitTotal">0.00</td></tr>
+                <tr><td>Cheque</td><td id="chequeTotal">0.00</td></tr>
+                <tr><td>Online Payment</td><td id="onlineTotal">0.00</td></tr>
+                <tr><td>Other</td><td id="otherTotal">0.00</td></tr>
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <!-- ADDITIONAL INFORMATION -->
+
+    <section class="section">
+
+        <h2 class="section-heading">05. Additional Information</h2>
+
+        <div class="field">
+            <label>Notes / Income Observations</label>
+            <textarea id="incomeNotes"
+                placeholder="Enter additional income information, unusual transactions, explanations or financial observations..."></textarea>
+        </div>
+
+        <div class="field" style="margin-top:13px;">
+            <label>Comments / Recommendations</label>
+            <textarea id="recommendations"
+                placeholder="Enter recommendations or comments regarding the reported income..."></textarea>
+        </div>
+
+    </section>
+
+    <!-- DECLARATION AND APPROVAL -->
+
+    <section class="section">
+
+        <h2 class="section-heading">06. Declaration & Approval</h2>
+
+        <p style="font-size:11px;line-height:1.7;color:#526273;">
+            I confirm that the information provided in this income
+            report is accurate and complete to the best of my knowledge.
+            All income transactions have been recorded according to
+            the selected accounting method and reporting period.
+        </p>
+
+        <div class="signature-grid">
+
+            <div class="signature-box">
+
+                <div class="field">
+                    <label>Prepared By</label>
+                    <input type="text"
+                           id="signaturePrepared"
+                           placeholder="Name of preparer">
+                </div>
+
+                <div class="signature-line">
+                    Authorized Signature
+                </div>
+
+                <div class="field">
+                    <label>Date</label>
+                    <input type="date" id="preparedDate">
+                </div>
+
+            </div>
+
+            <div class="signature-box">
+
+                <div class="field">
+                    <label>Reviewed / Approved By</label>
+                    <input type="text"
+                           id="approvedBy"
+                           placeholder="Name of reviewer">
+                </div>
+
+                <div class="signature-line">
+                    Reviewer / Approver Signature
+                </div>
+
+                <div class="field">
+                    <label>Date</label>
+                    <input type="date" id="approvalDate">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="document-footer">
+        Income Report Form | Confidential Business Financial Record
+    </footer>
+
+</div>
+
+<script>
+
+/* =====================================
+   INCOME REPORT FORM JAVASCRIPT
+===================================== */
+
+const incomeBody = document.getElementById("incomeBody");
+
+const currency = document.getElementById("currency");
+
+/* DEFAULT CATEGORIES */
+
+let incomeCategories = [
+    "Sales Revenue",
+    "Service Income",
+    "Consulting Income",
+    "Rental Income",
+    "Interest Income",
+    "Commission Income",
+    "Investment Income",
+    "Other Income"
+];
+
+/* PAYMENT METHODS */
+
+const paymentMethods = [
+    "Cash",
+    "Bank Transfer",
+    "Credit Card",
+    "Debit Card",
+    "Cheque",
+    "Online Payment",
+    "Other"
+];
+
+/* FORMAT NUMBERS */
+
+function formatMoney(value) {
+
+    return new Intl.NumberFormat("en-US", {
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+    }).format(Number(value) || 0);
+
+}
+
+function getMoney(value) {
+
+    const number = Number(value);
+
+    return Number.isFinite(number) && number >= 0
+        ? number
+        : 0;
+
+}
+
+/* CATEGORY DROPDOWN OPTIONS */
+
+function getCategoryOptions(selected = "") {
+
+    return `
+        <option value="">Select Category</option>
+
+        ${incomeCategories.map(category => `
+            <option value="${escapeHTML(category)}"
+                ${selected === category ? "selected" : ""}>
+                ${escapeHTML(category)}
+            </option>
+        `).join("")}
+    `;
+
+}
+
+/* ESCAPE USER TEXT */
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+
+}
+
+/* REFRESH CATEGORY MANAGER */
+
+function refreshCategoryManager() {
+
+    const dropdown = document.getElementById("deleteCategory");
+
+    dropdown.innerHTML = `
+        <option value="">Select Category</option>
+        ${incomeCategories.map(category => `
+            <option value="${escapeHTML(category)}">
+                ${escapeHTML(category)}
+            </option>
+        `).join("")}
+    `;
+
+}
+
+/* ADD CATEGORY */
+
+function addCategory() {
+
+    const input = document.getElementById("newCategory");
+
+    const category = input.value.trim();
+
+    if (!category) {
+
+        alert("Please enter a category name.");
+
+        input.focus();
+
+        return;
+
+    }
+
+    const alreadyExists = incomeCategories.some(
+        item => item.toLowerCase() === category.toLowerCase()
+    );
+
+    if (alreadyExists) {
+
+        alert("This category already exists.");
+
+        input.focus();
+
+        return;
+
+    }
+
+    incomeCategories.push(category);
+
+    refreshCategoryManager();
+
+    /*
+       Update category dropdowns in all existing rows.
+       Preserve previously selected categories.
+    */
+
+    incomeBody.querySelectorAll(".income-category").forEach(select => {
+
+        const previousValue = select.value;
+
+        select.innerHTML = getCategoryOptions(previousValue);
+
+    });
+
+    input.value = "";
+
+    alert("New income category added successfully.");
+
+}
+
+/* DELETE CATEGORY */
+
+function deleteCategory() {
+
+    const dropdown = document.getElementById("deleteCategory");
+
+    const category = dropdown.value;
+
+    if (!category) {
+
+        alert("Please select a category to delete.");
+
+        return;
+
+    }
+
+    const confirmDelete = confirm(
+        'Are you sure you want to delete "' + category + '"?'
+    );
+
+    if (!confirmDelete) return;
+
+    /*
+       Remove category from global list.
+    */
+
+    incomeCategories = incomeCategories.filter(
+        item => item !== category
+    );
+
+    /*
+       Remove category from all existing transaction rows.
+       Affected rows become blank.
+    */
+
+    incomeBody.querySelectorAll(".income-category").forEach(select => {
+
+        const previousValue = select.value;
+
+        select.innerHTML = getCategoryOptions(
+            previousValue === category ? "" : previousValue
+        );
+
+    });
+
+    refreshCategoryManager();
+
+    alert("Category deleted successfully.");
+
+}
+
+/* ADD INCOME ROW */
+
+function addIncomeRow() {
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+
+        <td class="row-number"></td>
+
+        <td>
+            <input type="date"
+                   class="transaction-date"
+                   aria-label="Transaction date">
+        </td>
+
+        <td>
+            <input type="text"
+                   class="income-source"
+                   placeholder="Customer / Source"
+                   aria-label="Income source">
+        </td>
+
+        <td>
+            <select class="income-category"
+                    aria-label="Income category">
+                ${getCategoryOptions()}
+            </select>
+        </td>
+
+        <td>
+            <input type="text"
+                   class="income-description"
+                   placeholder="Income description"
+                   aria-label="Description">
+        </td>
+
+        <td>
+            <select class="payment-method"
+                    aria-label="Payment method">
+
+                <option value="">Select</option>
+
+                ${paymentMethods.map(item =>
+                    `<option value="${item}">${item}</option>`
+                ).join("")}
+
+            </select>
+        </td>
+
+        <td>
+            <input type="text"
+                   class="reference-number"
+                   placeholder="Reference"
+                   aria-label="Reference number">
+        </td>
+
+        <td>
+            <input type="number"
+                   class="gross-income number"
+                   min="0"
+                   step="0.01"
+                   value="0"
+                   aria-label="Gross income">
+        </td>
+
+        <td>
+            <input type="number"
+                   class="deduction-amount number"
+                   min="0"
+                   step="0.01"
+                   value="0"
+                   aria-label="Deductions">
+        </td>
+
+        <td class="no-print">
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeIncomeRow(this)"
+                    aria-label="Remove row">
+                X
+            </button>
+        </td>
+
+    `;
+
+    incomeBody.appendChild(row);
+
+    renumberRows();
+
+    updateCalculations();
+
+}
+
+/* REMOVE ROW */
+
+function removeIncomeRow(button) {
+
+    if (incomeBody.children.length <= 1) {
+
+        alert("At least one income entry row must remain.");
+
+        return;
+
+    }
+
+    button.closest("tr").remove();
+
+    renumberRows();
+
+    updateCalculations();
+
+}
+
+/* AUTOMATIC ROW NUMBERS */
+
+function renumberRows() {
+
+    incomeBody.querySelectorAll("tr").forEach((row,index) => {
+
+        row.querySelector(".row-number").textContent = index + 1;
+
+    });
+
+}
+
+/* AUTOMATIC CALCULATIONS */
+
+function updateCalculations() {
+
+    let gross = 0;
+
+    let deductions = 0;
+
+    const paymentTotals = {
+        "Cash":0,
+        "Bank Transfer":0,
+        "Credit Card":0,
+        "Debit Card":0,
+        "Cheque":0,
+        "Online Payment":0,
+        "Other":0
+    };
+
+    const rows = incomeBody.querySelectorAll("tr");
+
+    let transactionCount = 0;
+
+    rows.forEach(row => {
+
+        const grossInput = row.querySelector(".gross-income");
+
+        const deductionInput = row.querySelector(".deduction-amount");
+
+        const method = row.querySelector(".payment-method").value;
+
+        const grossValue = getMoney(grossInput.value);
+
+        const deductionValue = getMoney(deductionInput.value);
+
+        gross += grossValue;
+
+        deductions += deductionValue;
+
+        if (grossInput.value !== "" && grossValue > 0) {
+
+            transactionCount++;
+
+        }
+
+        if (paymentTotals[method] !== undefined) {
+
+            paymentTotals[method] += grossValue;
+
+        }
+
+    });
+
+    const net = gross - deductions;
+
+    document.getElementById("tableGross").textContent =
+        formatMoney(gross);
+
+    document.getElementById("tableDeductions").textContent =
+        formatMoney(deductions);
+
+    document.getElementById("grossTotal").textContent =
+        formatMoney(gross);
+
+    document.getElementById("deductionTotal").textContent =
+        formatMoney(deductions);
+
+    document.getElementById("netIncome").textContent =
+        formatMoney(net);
+
+    document.getElementById("finalIncome").textContent =
+        formatMoney(net);
+
+    document.getElementById("transactionCount").textContent =
+        transactionCount;
+
+    const paymentElements = {
+        "Cash":"cashTotal",
+        "Bank Transfer":"bankTotal",
+        "Credit Card":"creditTotal",
+        "Debit Card":"debitTotal",
+        "Cheque":"chequeTotal",
+        "Online Payment":"onlineTotal",
+        "Other":"otherTotal"
+    };
+
+    Object.keys(paymentElements).forEach(method => {
+
+        document.getElementById(
+            paymentElements[method]
+        ).textContent = formatMoney(paymentTotals[method]);
+
+    });
+
+    const currencyCode = currency.value;
+
+    document.querySelectorAll(
+        ".summary-row strong, .payment-table td:last-child"
+    ).forEach(element => {
+
+        element.title = currencyCode;
+
+    });
+
+    validateDates();
+
+}
+
+/* DATE VALIDATION */
+
+function validateDates() {
+
+    const start = document.getElementById("periodStart").value;
+
+    const end = document.getElementById("periodEnd").value;
+
+    const error = document.getElementById("dateError");
+
+    let invalid = false;
+
+    if (start && end && start > end) {
+
+        invalid = true;
+
+    }
+
+    incomeBody.querySelectorAll("tr").forEach(row => {
+
+        const date = row.querySelector(".transaction-date").value;
+
+        if (date && start && date < start) invalid = true;
+
+        if (date && end && date > end) invalid = true;
+
+    });
+
+    error.style.display = invalid ? "block" : "none";
+
+    return !invalid;
+
+}
+
+/* TABLE EVENTS */
+
+incomeBody.addEventListener("input", function(event) {
+
+    if (
+        event.target.matches(".gross-income") ||
+        event.target.matches(".deduction-amount")
+    ) {
+
+        if (Number(event.target.value) < 0) {
+
+            event.target.value = 0;
+
+        }
+
+        updateCalculations();
+
+    }
+
+    if (event.target.matches(".transaction-date")) {
+
+        validateDates();
+
+    }
+
+});
+
+incomeBody.addEventListener("change", function(event) {
+
+    if (
+        event.target.matches(".payment-method") ||
+        event.target.matches(".transaction-date")
+    ) {
+
+        updateCalculations();
+
+    }
+
+});
+
+/* PERIOD EVENTS */
+
+document.getElementById("periodStart").addEventListener(
+    "change",validateDates
+);
+
+document.getElementById("periodEnd").addEventListener(
+    "change",validateDates
+);
+
+currency.addEventListener("change",updateCalculations);
+
+/* LOGO UPLOAD */
+
+document.getElementById("logoUpload").addEventListener(
+    "change",
+    function(event) {
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/svg+xml",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+
+            alert("Please upload a JPG, PNG, SVG or WebP image.");
+
+            event.target.value = "";
+
+            return;
+
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+
+            alert("Logo file size must be 5 MB or less.");
+
+            event.target.value = "";
+
+            return;
+
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            const image = document.getElementById("logoPreview");
+
+            image.src = e.target.result;
+
+            image.style.display = "block";
+
+            document.getElementById(
+                "logoPlaceholder"
+            ).style.display = "none";
+
+        };
+
+        reader.readAsDataURL(file);
+
+    }
+);
+
+/* PRINT FORM */
+
+function printForm() {
+
+    const form = document.querySelector(".form-container");
+
+    const requiredFields = form.querySelectorAll("[required]");
+
+    for (const field of requiredFields) {
+
+        if (!field.value.trim()) {
+
+            alert("Please complete all required fields before printing.");
+
+            field.focus();
+
+            return;
+
+        }
+
+    }
+
+    if (!validateDates()) {
+
+        alert(
+            "Please correct the reporting period or transaction dates before printing."
+        );
+
+        return;
+
+    }
+
+    const rows = incomeBody.querySelectorAll("tr");
+
+    for (const row of rows) {
+
+        const gross = row.querySelector(".gross-income");
+
+        const deduction = row.querySelector(".deduction-amount");
+
+        if (
+            (gross.value !== "" && Number(gross.value) < 0) ||
+            (deduction.value !== "" && Number(deduction.value) < 0)
+        ) {
+
+            alert("Negative amounts are not allowed.");
+
+            return;
+
+        }
+
+        if (
+            gross.value !== "" &&
+            deduction.value !== "" &&
+            Number(deduction.value) > Number(gross.value)
+        ) {
+
+            alert(
+                "A transaction's deductions cannot exceed its gross income."
+            );
+
+            deduction.focus();
+
+            return;
+
+        }
+
+    }
+
+    window.print();
+
+}
+
+/* PAPER SIZE */
+
+document.getElementById("paperSize").addEventListener(
+    "change",
+    function() {
+
+        const styleId = "dynamicPaperStyle";
+
+        let style = document.getElementById(styleId);
+
+        if (!style) {
+
+            style = document.createElement("style");
+
+            style.id = styleId;
+
+            document.head.appendChild(style);
+
+        }
+
+        const size = this.value;
+
+        style.textContent = `
+            @page {
+                size:${size} portrait;
+                margin:12mm;
+            }
+        `;
+
+    }
+);
+
+/* RESET FORM */
+
+function resetForm() {
+
+    const confirmation = confirm(
+        "Are you sure you want to reset the entire Income Report Form? All entered information and custom categories will be cleared."
+    );
+
+    if (!confirmation) return;
+
+    document.querySelectorAll(
+        ".form-container input, .form-container textarea"
+    ).forEach(element => {
+
+        element.value = "";
+
+    });
+
+    document.querySelectorAll(
+        ".form-container select"
+    ).forEach(element => {
+
+        element.selectedIndex = 0;
+
+    });
+
+    /* RESET LOGO */
+
+    document.getElementById("logoPreview").src = "";
+
+    document.getElementById("logoPreview").style.display = "none";
+
+    document.getElementById("logoPlaceholder").style.display = "block";
+
+    /* RESET CUSTOM CATEGORIES */
+
+    incomeCategories = [
+        "Sales Revenue",
+        "Service Income",
+        "Consulting Income",
+        "Rental Income",
+        "Interest Income",
+        "Commission Income",
+        "Investment Income",
+        "Other Income"
+    ];
+
+    refreshCategoryManager();
+
+    /* RESET ROWS */
+
+    incomeBody.innerHTML = "";
+
+    addIncomeRow();
+
+    /* RESET PAPER SIZE */
+
+    document.getElementById("paperSize").value = "A4";
+
+    const style = document.getElementById("dynamicPaperStyle");
+
+    if (style) style.remove();
+
+    document.getElementById("dateError").style.display = "none";
+
+    updateCalculations();
+
+}
+
+/* INITIALIZATION */
+
+document.getElementById("reportDate").value =
+    new Date().toISOString().slice(0,10);
+
+document.getElementById("preparedDate").value =
+    new Date().toISOString().slice(0,10);
+
+document.getElementById("signaturePrepared").addEventListener(
+    "input",
+    function() {
+
+        document.getElementById("preparedBy").value = this.value;
+
+    }
+);
+
+document.getElementById("preparedBy").addEventListener(
+    "input",
+    function() {
+
+        document.getElementById("signaturePrepared").value = this.value;
+
+    }
+);
+
+/* START FORM */
+
+refreshCategoryManager();
+
+addIncomeRow();
+
+updateCalculations();
+
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

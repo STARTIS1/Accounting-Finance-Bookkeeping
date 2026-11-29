@@ -1,0 +1,1251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tax Information Collection Form</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #edf1f5;
+    color: #243247;
+    font-size: 13px;
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 950px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.form-container {
+    max-width: 950px;
+    margin: auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #d9e0e8;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.print-btn {
+    background: #17365d;
+    color: white;
+}
+
+.reset-btn {
+    background: #e8edf3;
+    color: #334155;
+}
+
+.add-btn {
+    background: #e7eef8;
+    color: #17365d;
+    border: 1px solid #ccd8e8;
+}
+
+.remove-btn {
+    background: #fce9e9;
+    color: #a52a2a;
+    padding: 5px 10px;
+}
+
+.header {
+    display: flex;
+    gap: 22px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #18385f;
+    margin-bottom: 22px;
+}
+
+.logo-area {
+    width: 150px;
+    min-width: 150px;
+    min-height: 120px;
+    border: 1px dashed #b8c4d1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    text-align: center;
+    color: #8290a1;
+}
+
+.logo-area img {
+    max-width: 100%;
+    max-height: 100px;
+    object-fit: contain;
+}
+
+.logo-placeholder {
+    font-size: 12px;
+}
+
+.company-section {
+    flex: 1;
+}
+
+.company-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.form-title {
+    margin: 0 0 7px;
+    font-size: 24px;
+    color: #17365d;
+    letter-spacing: 0.4px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.section {
+    margin-bottom: 22px;
+}
+
+.section-heading {
+    font-size: 14px;
+    font-weight: bold;
+    background: #edf3f9;
+    color: #17365d;
+    padding: 10px 12px;
+    border-left: 4px solid #284d77;
+    margin-bottom: 12px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.field label {
+    font-weight: 600;
+    color: #43536a;
+    font-size: 11px;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #cbd5df;
+    border-radius: 3px;
+    padding: 8px 9px;
+    font-size: 12px;
+    font-family: inherit;
+    background: white;
+    color: #263548;
+    min-height: 34px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 65px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #507da8;
+    box-shadow: 0 0 0 2px rgba(80,125,168,0.12);
+}
+
+input[type="checkbox"], input[type="radio"] {
+    width: auto;
+    min-height: auto;
+    accent-color: #17365d;
+}
+
+.inline-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+    padding: 5px 0;
+}
+
+.inline-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+}
+
+th, td {
+    border: 1px solid #d5dde6;
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #f1f5f9;
+    color: #334b67;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+td input, td select {
+    border: none;
+    border-radius: 0;
+    min-height: 30px;
+    padding: 5px;
+}
+
+td input:focus {
+    box-shadow: inset 0 0 0 1px #6686a8;
+}
+
+.table-controls {
+    margin-top: 8px;
+}
+
+.notice {
+    padding: 11px 13px;
+    border: 1px solid #d6e0ec;
+    background: #f7f9fc;
+    color: #52657c;
+    line-height: 1.6;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 18px;
+}
+
+.signature-box {
+    border-bottom: 1px solid #8998a9;
+    height: 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #52657c;
+    font-size: 11px;
+    padding-bottom: 7px;
+}
+
+.footer {
+    border-top: 1px solid #dbe2e9;
+    margin-top: 25px;
+    padding-top: 10px;
+    font-size: 10px;
+    color: #718096;
+    text-align: center;
+}
+
+.required {
+    color: #b42318;
+}
+
+@media(max-width: 700px) {
+    body {
+        padding: 8px;
+    }
+
+    .form-container {
+        padding: 15px;
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .logo-area {
+        width: 100%;
+        min-width: 0;
+        min-height: 100px;
+    }
+
+    .company-grid,
+    .grid-2,
+    .grid-3,
+    .signature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-title {
+        font-size: 21px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    .toolbar button {
+        flex: 1;
+    }
+}
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        font-size: 10px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    input, textarea, select {
+        color: #000;
+        background: transparent;
+        box-shadow: none !important;
+        border-color: #b7b7b7;
+        font-size: 10px;
+    }
+
+    input[type="checkbox"], input[type="radio"] {
+        print-color-adjust: exact;
+    }
+
+    .section-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    button {
+        display: none !important;
+    }
+
+    .header {
+        break-inside: avoid;
+    }
+
+    .logo-area {
+        border: 1px dashed #aaa;
+    }
+
+    .signature-box {
+        break-inside: avoid;
+    }
+
+    textarea {
+        overflow: visible;
+    }
+
+    input, select, textarea {
+        min-height: 24px;
+        padding: 4px;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="form-container">
+
+<!-- ACTION BUTTONS -->
+<div class="toolbar no-print">
+    <button class="print-btn" type="button" onclick="window.print()">PRINT FORM / SAVE PDF</button>
+    <button class="reset-btn" type="button" onclick="resetForm()">RESET FORM</button>
+</div>
+
+<form id="taxForm">
+
+<!-- HEADER -->
+<div class="header">
+
+    <div class="logo-area">
+        <div class="logo-placeholder" id="logoPlaceholder">
+            Company Logo
+        </div>
+        <img id="logoPreview" style="display:none;" alt="Company Logo Preview">
+
+        <label class="no-print" style="margin-top:8px;cursor:pointer;">
+            <input type="file" id="logoUpload" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+            <span style="color:#17365d;font-weight:bold;">Upload Company Logo</span>
+        </label>
+    </div>
+
+    <div class="company-section">
+
+        <h1 class="form-title">Tax Information Collection Form</h1>
+        <div class="subtitle">Taxpayer Information & Financial Documentation</div>
+
+        <div class="company-grid">
+
+            <div class="field">
+                <label>Company Name</label>
+                <input type="text" name="companyName">
+            </div>
+
+            <div class="field">
+                <label>Business Registration Number</label>
+                <input type="text" name="businessRegistration">
+            </div>
+
+            <div class="field">
+                <label>Business Address</label>
+                <input type="text" name="companyAddress">
+            </div>
+
+            <div class="field">
+                <label>Phone Number</label>
+                <input type="tel" name="companyPhone">
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" name="companyEmail">
+            </div>
+
+            <div class="field">
+                <label>Website</label>
+                <input type="url" name="companyWebsite">
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="notice">
+    Please complete all applicable sections and provide accurate information.
+    Attach supporting documents as requested. This form is intended to assist
+    with tax preparation and record collection. Please consult your tax
+    professional regarding applicable filing requirements.
+</div>
+
+<!-- SECTION 1 -->
+<div class="section">
+
+    <div class="section-heading">1. Taxpayer Information</div>
+
+    <div class="grid-2">
+
+        <div class="field">
+            <label>Taxpayer Full Legal Name <span class="required">*</span></label>
+            <input type="text" name="taxpayerName" required>
+        </div>
+
+        <div class="field">
+            <label>Preferred Name / Business Name</label>
+            <input type="text" name="preferredName">
+        </div>
+
+        <div class="field">
+            <label>Tax Year</label>
+            <input type="text" name="taxYear" placeholder="e.g., 2025">
+        </div>
+
+        <div class="field">
+            <label>Date of Birth / Date Established</label>
+            <input type="date" name="birthOrEstablished">
+        </div>
+
+        <div class="field">
+            <label>Taxpayer Type</label>
+            <select name="taxpayerType">
+                <option value="">Select taxpayer type</option>
+                <option>Individual</option>
+                <option>Sole Proprietor</option>
+                <option>Partnership</option>
+                <option>Corporation</option>
+                <option>Limited Liability Company</option>
+                <option>Nonprofit Organization</option>
+                <option>Trust / Estate</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Tax Filing Status</label>
+            <select name="filingStatus">
+                <option value="">Select status</option>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Married Filing Separately</option>
+                <option>Head of Household</option>
+                <option>Business Filing</option>
+                <option>Other</option>
+                <option>Not Applicable</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Primary Occupation / Business Activity</label>
+            <input type="text" name="occupation">
+        </div>
+
+        <div class="field">
+            <label>Country of Tax Residence</label>
+            <input type="text" name="taxResidence">
+        </div>
+
+    </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section">
+
+    <div class="section-heading">2. Tax Identification & Contact Details</div>
+
+    <div class="grid-2">
+
+        <div class="field">
+            <label>Tax Identification Number (TIN)</label>
+            <input type="text" name="tin">
+        </div>
+
+        <div class="field">
+            <label>National ID / Social Security Number (if applicable)</label>
+            <input type="text" name="nationalId">
+        </div>
+
+        <div class="field">
+            <label>Primary Phone Number</label>
+            <input type="tel" name="taxPhone">
+        </div>
+
+        <div class="field">
+            <label>Email Address</label>
+            <input type="email" name="taxEmail">
+        </div>
+
+        <div class="field">
+            <label>Street Address</label>
+            <input type="text" name="streetAddress">
+        </div>
+
+        <div class="field">
+            <label>City / State / Province</label>
+            <input type="text" name="cityState">
+        </div>
+
+        <div class="field">
+            <label>Postal / ZIP Code</label>
+            <input type="text" name="postalCode">
+        </div>
+
+        <div class="field">
+            <label>Country</label>
+            <input type="text" name="country">
+        </div>
+
+    </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section">
+
+    <div class="section-heading">3. Business Tax Information</div>
+
+    <div class="grid-2">
+
+        <div class="field">
+            <label>Business Legal Structure</label>
+            <select name="businessStructure">
+                <option value="">Select structure</option>
+                <option>Sole Proprietorship</option>
+                <option>Partnership</option>
+                <option>Private Limited Company</option>
+                <option>Public Limited Company</option>
+                <option>LLC</option>
+                <option>Corporation</option>
+                <option>Nonprofit</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Business Start Date</label>
+            <input type="date" name="businessStartDate">
+        </div>
+
+        <div class="field">
+            <label>Industry / Business Category</label>
+            <input type="text" name="industry">
+        </div>
+
+        <div class="field">
+            <label>Business Tax Registration Number</label>
+            <input type="text" name="businessTIN">
+        </div>
+
+        <div class="field">
+            <label>VAT / Sales Tax Registration Number</label>
+            <input type="text" name="vatNumber">
+        </div>
+
+        <div class="field">
+            <label>Tax Registration Status</label>
+            <select name="taxRegistrationStatus">
+                <option value="">Select status</option>
+                <option>Registered</option>
+                <option>Not Registered</option>
+                <option>Registration Pending</option>
+                <option>Exempt</option>
+                <option>Not Applicable</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Accounting Method</label>
+            <select name="accountingMethod">
+                <option value="">Select method</option>
+                <option>Cash Basis</option>
+                <option>Accrual Basis</option>
+                <option>Other</option>
+                <option>Not Sure</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Financial Year Ending</label>
+            <input type="date" name="financialYearEnd">
+        </div>
+
+    </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section">
+
+    <div class="section-heading">4. Income Information</div>
+
+    <div class="grid-2">
+
+        <div class="field">
+            <label>Employment / Salary Income</label>
+            <input type="number" name="salaryIncome" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Business / Self-Employment Income</label>
+            <input type="number" name="businessIncome" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Rental Income</label>
+            <input type="number" name="rentalIncome" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Investment / Interest Income</label>
+            <input type="number" name="investmentIncome" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Other Income</label>
+            <input type="number" name="otherIncome" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Other Income Description</label>
+            <input type="text" name="otherIncomeDescription">
+        </div>
+
+    </div>
+
+    <div class="field" style="margin-top:12px;">
+        <label>Additional Income Details</label>
+        <textarea name="incomeNotes"></textarea>
+    </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section">
+
+    <div class="section-heading">5. Expenses, Deductions & Credits</div>
+
+    <div class="grid-2">
+
+        <div class="field">
+            <label>Business Expenses</label>
+            <input type="number" name="businessExpenses" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Medical / Healthcare Expenses</label>
+            <input type="number" name="medicalExpenses" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Education Expenses</label>
+            <input type="number" name="educationExpenses" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Charitable Contributions</label>
+            <input type="number" name="charitableContributions" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Retirement / Pension Contributions</label>
+            <input type="number" name="retirementContributions" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Other Deductible Expenses</label>
+            <input type="number" name="otherDeductions" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Estimated Tax Credits</label>
+            <input type="number" name="taxCredits" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Tax Paid / Withheld During Year</label>
+            <input type="number" name="taxWithheld" min="0" step="0.01">
+        </div>
+
+    </div>
+
+    <div class="field" style="margin-top:12px;">
+        <label>Deduction / Credit Details</label>
+        <textarea name="deductionNotes"></textarea>
+    </div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section">
+
+    <div class="section-heading">6. Additional Tax & Financial Information</div>
+
+    <div class="grid-2">
+
+        <div class="field">
+            <label>Did You File a Tax Return Last Year?</label>
+            <select name="filedLastYear">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Not Applicable</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Previous Tax Year</label>
+            <input type="text" name="previousTaxYear">
+        </div>
+
+        <div class="field">
+            <label>Any Outstanding Tax Liability?</label>
+            <select name="outstandingTax">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Not Sure</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Any Tax Refund Expected?</label>
+            <select name="refundExpected">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Not Sure</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Foreign Income / Overseas Assets?</label>
+            <select name="foreignIncome">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Not Applicable</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Tax Audit / Notice Received?</label>
+            <select name="auditNotice">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Estimated Tax Payments Made</label>
+            <input type="number" name="estimatedPayments" min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Tax Refund Bank Account (Optional)</label>
+            <input type="text" name="refundBank">
+        </div>
+
+    </div>
+
+    <div class="field" style="margin-top:12px;">
+        <label>Additional Tax Information</label>
+        <textarea name="additionalTaxInformation"></textarea>
+    </div>
+</div>
+
+<!-- SECTION 7 -->
+<div class="section">
+
+    <div class="section-heading">7. Supporting Documents Checklist</div>
+
+    <div class="grid-2">
+
+        <div class="field full">
+            <label>Documents Provided</label>
+            <div class="inline-options">
+                <label><input type="checkbox" name="documents" value="Income Statements"> Income Statements</label>
+                <label><input type="checkbox" name="documents" value="Salary Slips"> Salary Slips</label>
+                <label><input type="checkbox" name="documents" value="Bank Statements"> Bank Statements</label>
+                <label><input type="checkbox" name="documents" value="Expense Receipts"> Expense Receipts</label>
+                <label><input type="checkbox" name="documents" value="Previous Tax Return"> Previous Tax Return</label>
+                <label><input type="checkbox" name="documents" value="Tax Certificates"> Tax Certificates</label>
+                <label><input type="checkbox" name="documents" value="Business Records"> Business Records</label>
+                <label><input type="checkbox" name="documents" value="Investment Statements"> Investment Statements</label>
+                <label><input type="checkbox" name="documents" value="Property Documents"> Property Documents</label>
+                <label><input type="checkbox" name="documents" value="Other"> Other</label>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Other Documents Provided</label>
+            <input type="text" name="otherDocuments">
+        </div>
+
+        <div class="field">
+            <label>Documents Pending</label>
+            <input type="text" name="pendingDocuments">
+        </div>
+
+        <div class="field">
+            <label>Document Collection Date</label>
+            <input type="date" name="documentCollectionDate">
+        </div>
+
+        <div class="field">
+            <label>Document Received By</label>
+            <input type="text" name="documentReceivedBy">
+        </div>
+
+    </div>
+</div>
+
+<!-- SECTION 8 -->
+<div class="section">
+
+    <div class="section-heading">8. Tax Preparer / Accountant Information</div>
+
+    <div class="grid-2">
+
+        <div class="field">
+            <label>Tax Preparer Name</label>
+            <input type="text" name="preparerName">
+        </div>
+
+        <div class="field">
+            <label>Firm / Accounting Office</label>
+            <input type="text" name="preparerFirm">
+        </div>
+
+        <div class="field">
+            <label>Preparer Phone</label>
+            <input type="tel" name="preparerPhone">
+        </div>
+
+        <div class="field">
+            <label>Preparer Email</label>
+            <input type="email" name="preparerEmail">
+        </div>
+
+        <div class="field">
+            <label>Form Preparation Date</label>
+            <input type="date" name="preparationDate">
+        </div>
+
+        <div class="field">
+            <label>Internal Reference Number</label>
+            <input type="text" name="internalReference">
+        </div>
+
+    </div>
+</div>
+
+<!-- SECTION 9 -->
+<div class="section">
+
+    <div class="section-heading">9. Taxpayer Declaration & Authorization</div>
+
+    <div class="notice">
+        I confirm that the information provided in this form and the supporting
+        documents submitted are accurate and complete to the best of my knowledge.
+        I understand that this information may be used for tax preparation,
+        review, accounting, and related professional purposes. I agree to notify
+        the tax preparer of any material changes or missing information.
+    </div>
+
+    <div class="inline-options">
+        <label>
+            <input type="checkbox" name="declaration" value="confirmed" required>
+            I have read and agree to the declaration above.
+        </label>
+    </div>
+
+    <div class="signature-grid">
+
+        <div class="field">
+            <label>Taxpayer / Authorized Representative Name</label>
+            <input type="text" name="declarantName">
+        </div>
+
+        <div class="field">
+            <label>Representative Title (if applicable)</label>
+            <input type="text" name="declarantTitle">
+        </div>
+
+        <div class="signature-box">
+            Taxpayer / Authorized Representative Signature
+        </div>
+
+        <div class="signature-box">
+            Date
+        </div>
+
+    </div>
+</div>
+
+<!-- SECTION 10 -->
+<div class="section">
+
+    <div class="section-heading">10. Internal Review & Approval</div>
+
+    <div class="grid-2">
+
+        <div class="field">
+            <label>Reviewed By</label>
+            <input type="text" name="reviewedBy">
+        </div>
+
+        <div class="field">
+            <label>Review Date</label>
+            <input type="date" name="reviewDate">
+        </div>
+
+        <div class="field">
+            <label>Information Status</label>
+            <select name="informationStatus">
+                <option value="">Select status</option>
+                <option>Complete</option>
+                <option>Incomplete</option>
+                <option>Pending Documents</option>
+                <option>Under Review</option>
+                <option>Approved</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Approval Date</label>
+            <input type="date" name="approvalDate">
+        </div>
+
+        <div class="field full">
+            <label>Internal Review Notes</label>
+            <textarea name="reviewNotes"></textarea>
+        </div>
+
+    </div>
+
+    <div class="signature-grid">
+        <div class="signature-box">
+            Reviewer Signature
+        </div>
+        <div class="signature-box">
+            Approver Signature
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    Tax Information Collection Form | Confidential Taxpayer Information
+</div>
+
+</form>
+</div>
+
+<script>
+// LOGO UPLOAD
+document.getElementById("logoUpload").addEventListener("change", function(event) {
+
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/svg+xml"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please upload a JPG, PNG, SVG or WebP image.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        const preview = document.getElementById("logoPreview");
+        preview.src = e.target.result;
+        preview.style.display = "block";
+
+        document.getElementById("logoPlaceholder").style.display = "none";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// RESET FORM
+function resetForm() {
+
+    const confirmReset = confirm(
+        "Are you sure you want to clear all entered information?"
+    );
+
+    if (!confirmReset) return;
+
+    document.getElementById("taxForm").reset();
+
+    const preview = document.getElementById("logoPreview");
+    preview.src = "";
+    preview.style.display = "none";
+
+    document.getElementById("logoPlaceholder").style.display = "block";
+}
+
+// PRINT FORM
+document.getElementById("taxForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+});
+
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

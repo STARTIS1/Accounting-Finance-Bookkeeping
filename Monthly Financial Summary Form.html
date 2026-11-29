@@ -1,0 +1,1337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Financial Summary Form</title>
+
+<style>
+:root {
+    --navy: #17365d;
+    --blue: #245b92;
+    --light-blue: #edf4fa;
+    --border: #cbd5e1;
+    --gray: #64748b;
+    --text: #1e293b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #eef2f6;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 1050px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.form-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+    background: #ffffff;
+    padding: 28px;
+    border: 1px solid #d8e0e8;
+    box-shadow: 0 4px 18px rgba(0,0,0,.06);
+}
+
+/* BUTTONS */
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    padding: 9px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-print {
+    background: var(--navy);
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background: #e8edf3;
+    color: #24364b;
+}
+
+.btn-add {
+    background: #e8f1fb;
+    color: var(--blue);
+    border: 1px solid #c4d9ef;
+    margin-top: 10px;
+}
+
+.btn-remove {
+    background: #fff1f1;
+    color: #b42323;
+    border: 1px solid #f0caca;
+    padding: 5px 9px;
+    font-size: 11px;
+}
+
+button:hover {
+    opacity: .88;
+}
+
+/* COMPANY HEADER */
+.company-header {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--navy);
+}
+
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #b8c6d5;
+    border-radius: 5px;
+    min-height: 120px;
+    padding: 10px;
+    text-align: center;
+}
+
+.logo-area img {
+    display: none;
+    max-width: 100%;
+    max-height: 110px;
+    object-fit: contain;
+}
+
+.logo-placeholder {
+    color: #718096;
+    font-size: 12px;
+}
+
+.logo-upload {
+    margin-top: 10px;
+    font-size: 11px;
+    width: 100%;
+}
+
+.company-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* FIELDS */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field label,
+.small-label {
+    color: #46566b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px;
+    font: inherit;
+    color: #1e293b;
+    background: #ffffff;
+    min-height: 32px;
+}
+
+textarea {
+    min-height: 70px;
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 1px solid #4b83b7;
+    border-color: #4b83b7;
+}
+
+input[type="number"] {
+    text-align: right;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    min-height: auto;
+}
+
+/* TITLE */
+.document-title {
+    text-align: center;
+    margin: 24px 0 20px;
+}
+
+.document-title h1 {
+    color: var(--navy);
+    font-size: 23px;
+    margin: 0 0 6px;
+    letter-spacing: .5px;
+}
+
+.document-title p {
+    color: var(--gray);
+    margin: 0;
+    font-size: 12px;
+}
+
+/* SECTIONS */
+.section {
+    margin-top: 22px;
+}
+
+.section-heading {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--light-blue);
+    border-left: 3px solid var(--blue);
+    padding: 9px 11px;
+    margin-bottom: 12px;
+}
+
+.meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* TABLES */
+.table-wrap {
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 7px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #f3f6fa;
+    color: #34465c;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+td input, td select {
+    border: none;
+    border-radius: 0;
+    padding: 5px;
+    min-height: 29px;
+}
+
+td input:focus {
+    outline: 1px solid #4b83b7;
+}
+
+.numeric {
+    text-align: right;
+}
+
+.total-box {
+    width: 100%;
+    max-width: 420px;
+    margin-left: auto;
+    margin-top: 12px;
+}
+
+.total-box td {
+    padding: 9px;
+}
+
+.total-box td:last-child {
+    text-align: right;
+    font-weight: 700;
+}
+
+.highlight-total {
+    background: #eaf2fa;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* PERFORMANCE INDICATORS */
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.metric {
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 4px;
+    background: #fbfdff;
+}
+
+.metric-title {
+    color: var(--gray);
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.metric-value {
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--navy);
+}
+
+/* REVIEW */
+.status-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 5px 0;
+}
+
+.status-options label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.status-options input {
+    width: auto;
+    min-height: auto;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.signature-box {
+    margin-top: 18px;
+}
+
+.signature-box input {
+    border: none;
+    border-bottom: 1px solid #8795a6;
+    border-radius: 0;
+    padding: 8px 2px;
+}
+
+.signature-box label {
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.footer-note {
+    margin-top: 22px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--gray);
+    text-align: center;
+}
+
+/* MOBILE */
+@media screen and (max-width: 700px) {
+    body {
+        padding: 8px;
+    }
+
+    .form-container {
+        padding: 15px;
+    }
+
+    .company-header {
+        grid-template-columns: 1fr;
+    }
+
+    .company-info {
+        grid-template-columns: 1fr;
+    }
+
+    .meta-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .performance-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .signature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-wrap table {
+        min-width: 650px;
+    }
+
+    .total-box {
+        max-width: 100%;
+    }
+
+    .toolbar button {
+        flex: 1 1 auto;
+    }
+}
+
+/* PRINT */
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        font-size: 10px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    .company-header {
+        grid-template-columns: 145px 1fr;
+        gap: 15px;
+    }
+
+    input, textarea, select {
+        color: #000000 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        font-size: 10px !important;
+    }
+
+    input, select {
+        min-height: 24px;
+        padding: 4px !important;
+    }
+
+    textarea {
+        min-height: 48px;
+    }
+
+    table {
+        width: 100%;
+        min-width: 0 !important;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 5px;
+        border: 1px solid #999999 !important;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .section-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .section {
+        margin-top: 14px;
+    }
+
+    button {
+        display: none !important;
+    }
+
+    .signature-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .metric {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .table-wrap {
+        overflow: visible !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="form-container">
+
+    <!-- ACTION BUTTONS -->
+    <div class="toolbar no-print">
+        <button type="button" class="btn-print" id="printButton">
+            PRINT FORM / SAVE PDF
+        </button>
+
+        <button type="button" class="btn-secondary" id="resetButton">
+            RESET FORM
+        </button>
+    </div>
+
+    <!-- COMPANY HEADER -->
+    <div class="company-header">
+
+        <div class="logo-area">
+            <img id="logoPreview" alt="Company Logo Preview">
+
+            <div id="logoPlaceholder" class="logo-placeholder">
+                Company Logo
+            </div>
+
+            <div class="no-print logo-upload">
+                <input type="file"
+                       id="logoUpload"
+                       accept=".jpg,.jpeg,.png,.svg,.webp,image/jpeg,image/png,image/svg+xml,image/webp">
+            </div>
+        </div>
+
+        <div class="company-info">
+
+            <div class="field">
+                <label for="companyName">Company Name</label>
+                <input type="text" id="companyName" placeholder="Company Name">
+            </div>
+
+            <div class="field">
+                <label for="registrationNumber">Business Registration Number</label>
+                <input type="text" id="registrationNumber" placeholder="Registration Number">
+            </div>
+
+            <div class="field">
+                <label for="companyAddress">Business Address</label>
+                <input type="text" id="companyAddress" placeholder="Business Address">
+            </div>
+
+            <div class="field">
+                <label for="companyPhone">Phone Number</label>
+                <input type="tel" id="companyPhone" placeholder="Phone Number">
+            </div>
+
+            <div class="field">
+                <label for="companyEmail">Email Address</label>
+                <input type="email" id="companyEmail" placeholder="Email Address">
+            </div>
+
+            <div class="field">
+                <label for="companyWebsite">Website</label>
+                <input type="url" id="companyWebsite" placeholder="Website">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DOCUMENT TITLE -->
+    <div class="document-title">
+        <h1>MONTHLY FINANCIAL SUMMARY</h1>
+        <p>Monthly Financial Performance &amp; Management Report</p>
+    </div>
+
+    <!-- REPORT INFORMATION -->
+    <div class="section">
+        <div class="section-heading">1. REPORT INFORMATION</div>
+
+        <div class="meta-grid">
+
+            <div class="field">
+                <label for="reportNumber">Report Number</label>
+                <input type="text" id="reportNumber" placeholder="Report No.">
+            </div>
+
+            <div class="field">
+                <label for="reportMonth">Reporting Month</label>
+                <input type="month" id="reportMonth">
+            </div>
+
+            <div class="field">
+                <label for="preparedDate">Prepared Date</label>
+                <input type="date" id="preparedDate">
+            </div>
+
+            <div class="field">
+                <label for="preparedBy">Prepared By</label>
+                <input type="text" id="preparedBy" placeholder="Name">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- INCOME -->
+    <div class="section">
+        <div class="section-heading">2. MONTHLY INCOME</div>
+
+        <div class="table-wrap">
+            <table id="incomeTable">
+                <thead>
+                    <tr>
+                        <th style="width:5%">#</th>
+                        <th style="width:40%">Income Source / Description</th>
+                        <th style="width:25%">Reference</th>
+                        <th style="width:25%">Amount</th>
+                        <th class="no-print" style="width:5%">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="incomeBody"></tbody>
+            </table>
+        </div>
+
+        <button type="button" class="btn-add no-print" id="addIncomeButton">
+            + Add Income Row
+        </button>
+
+        <table class="total-box">
+            <tbody>
+                <tr>
+                    <td>Total Income</td>
+                    <td><input type="text" id="totalIncome" readonly value="0.00"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- EXPENSES -->
+    <div class="section">
+        <div class="section-heading">3. MONTHLY EXPENSES</div>
+
+        <div class="table-wrap">
+            <table id="expenseTable">
+                <thead>
+                    <tr>
+                        <th style="width:5%">#</th>
+                        <th style="width:40%">Expense Category / Description</th>
+                        <th style="width:25%">Reference</th>
+                        <th style="width:25%">Amount</th>
+                        <th class="no-print" style="width:5%">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="expenseBody"></tbody>
+            </table>
+        </div>
+
+        <button type="button" class="btn-add no-print" id="addExpenseButton">
+            + Add Expense Row
+        </button>
+
+        <table class="total-box">
+            <tbody>
+                <tr>
+                    <td>Total Expenses</td>
+                    <td><input type="text" id="totalExpenses" readonly value="0.00"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PROFIT AND LOSS -->
+    <div class="section">
+        <div class="section-heading">4. PROFIT &amp; LOSS SUMMARY</div>
+
+        <table class="total-box">
+            <tbody>
+                <tr>
+                    <td>Total Income</td>
+                    <td><input type="text" id="plIncome" readonly value="0.00"></td>
+                </tr>
+
+                <tr>
+                    <td>Total Expenses</td>
+                    <td><input type="text" id="plExpenses" readonly value="0.00"></td>
+                </tr>
+
+                <tr class="highlight-total">
+                    <td>Net Profit / (Loss)</td>
+                    <td><input type="text" id="netProfit" readonly value="0.00"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="grid-2" style="margin-top:14px;">
+
+            <div class="field">
+                <label for="profitStatus">Profit / Loss Status</label>
+                <input type="text" id="profitStatus" readonly value="Break-even">
+            </div>
+
+            <div class="field">
+                <label for="profitMargin">Net Profit Margin (%)</label>
+                <input type="text" id="profitMargin" readonly value="0.00%">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CASH POSITION -->
+    <div class="section">
+        <div class="section-heading">5. CASH POSITION &amp; MOVEMENT</div>
+
+        <div class="meta-grid">
+
+            <div class="field">
+                <label for="openingCash">Opening Cash Balance</label>
+                <input type="number" id="openingCash" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="field">
+                <label for="closingCash">Closing Cash Balance</label>
+                <input type="number" id="closingCash" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="field">
+                <label for="cashReceived">Cash Received During Month</label>
+                <input type="number" id="cashReceived" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="field">
+                <label for="cashPaid">Cash Paid During Month</label>
+                <input type="number" id="cashPaid" min="0" step="0.01" value="0">
+            </div>
+
+        </div>
+
+        <table class="total-box">
+            <tbody>
+                <tr>
+                    <td>Net Cash Movement</td>
+                    <td><input type="text" id="netCashMovement" readonly value="0.00"></td>
+                </tr>
+
+                <tr>
+                    <td>Expected Closing Cash</td>
+                    <td><input type="text" id="expectedClosingCash" readonly value="0.00"></td>
+                </tr>
+
+                <tr>
+                    <td>Cash Difference (Actual − Expected)</td>
+                    <td><input type="text" id="cashDifference" readonly value="0.00"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- FINANCIAL INDICATORS -->
+    <div class="section">
+        <div class="section-heading">6. FINANCIAL PERFORMANCE INDICATORS</div>
+
+        <div class="performance-grid">
+
+            <div class="metric">
+                <div class="metric-title">Total Income</div>
+                <div class="metric-value" id="metricIncome">0.00</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-title">Total Expenses</div>
+                <div class="metric-value" id="metricExpenses">0.00</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-title">Net Profit / Loss</div>
+                <div class="metric-value" id="metricProfit">0.00</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-title">Profit Margin</div>
+                <div class="metric-value" id="metricMargin">0.00%</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-title">Cash Received</div>
+                <div class="metric-value" id="metricCashReceived">0.00</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-title">Cash Paid</div>
+                <div class="metric-value" id="metricCashPaid">0.00</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MANAGEMENT REVIEW -->
+    <div class="section">
+        <div class="section-heading">7. MANAGEMENT REVIEW &amp; NOTES</div>
+
+        <div class="grid-2">
+
+            <div class="field">
+                <label for="financialHighlights">Key Financial Highlights</label>
+                <textarea id="financialHighlights" placeholder="Summarize key financial achievements, trends or significant changes."></textarea>
+            </div>
+
+            <div class="field">
+                <label for="financialRisks">Financial Concerns / Risks</label>
+                <textarea id="financialRisks" placeholder="Identify financial challenges, unusual expenses, risks or concerns."></textarea>
+            </div>
+
+            <div class="field">
+                <label for="recommendedActions">Recommended Actions for Next Month</label>
+                <textarea id="recommendedActions" placeholder="Enter actions to improve financial performance."></textarea>
+            </div>
+
+            <div class="field">
+                <label for="additionalNotes">Additional Notes</label>
+                <textarea id="additionalNotes" placeholder="Enter additional notes or comments."></textarea>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- APPROVAL -->
+    <div class="section">
+        <div class="section-heading">8. REVIEW &amp; APPROVAL</div>
+
+        <div class="field">
+            <label>Report Review Status</label>
+
+            <div class="status-options">
+                <label><input type="radio" name="reviewStatus" value="Draft"> Draft</label>
+                <label><input type="radio" name="reviewStatus" value="Reviewed"> Reviewed</label>
+                <label><input type="radio" name="reviewStatus" value="Approved"> Approved</label>
+            </div>
+        </div>
+
+        <div class="signature-grid">
+
+            <div class="signature-box">
+                <input type="text" id="preparedSignature" placeholder="Prepared By">
+                <label>Prepared By / Signature</label>
+            </div>
+
+            <div class="signature-box">
+                <input type="text" id="reviewedSignature" placeholder="Reviewed By">
+                <label>Reviewed By / Signature</label>
+            </div>
+
+            <div class="signature-box">
+                <input type="text" id="approvedSignature" placeholder="Approved By">
+                <label>Approved By / Signature</label>
+            </div>
+
+        </div>
+
+        <div class="meta-grid" style="margin-top:15px;">
+            <div class="field">
+                <label for="approvalDate">Prepared / Approval Date</label>
+                <input type="date" id="approvalDate">
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-note">
+        Monthly Financial Summary | Confidential Business Financial Information
+    </div>
+
+</div>
+
+<script>
+(function () {
+    "use strict";
+
+    const incomeBody = document.getElementById("incomeBody");
+    const expenseBody = document.getElementById("expenseBody");
+
+    /* FORMAT NUMBERS */
+    function getNumber(value) {
+        const n = parseFloat(value);
+        return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+
+    function formatMoney(value) {
+        return Number(value || 0).toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function setValue(id, value) {
+        const element = document.getElementById(id);
+        if (element) element.value = value;
+    }
+
+    function setText(id, value) {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+    }
+
+    /* CREATE TABLE ROW */
+    function addRow(bodyId) {
+        const tbody = document.getElementById(bodyId);
+        if (!tbody) return;
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td class="row-number"></td>
+
+            <td>
+                <input type="text"
+                       class="row-description"
+                       aria-label="Description"
+                       placeholder="Enter description">
+            </td>
+
+            <td>
+                <input type="text"
+                       class="row-reference"
+                       aria-label="Reference"
+                       placeholder="Reference No.">
+            </td>
+
+            <td>
+                <input type="number"
+                       class="row-amount numeric"
+                       aria-label="Amount"
+                       min="0"
+                       step="0.01"
+                       value="0">
+            </td>
+
+            <td class="no-print">
+                <button type="button"
+                        class="btn-remove"
+                        aria-label="Remove row">
+                    Remove
+                </button>
+            </td>
+        `;
+
+        tbody.appendChild(row);
+
+        updateRowNumbers(tbody);
+        calculate();
+    }
+
+    /* UPDATE ROW NUMBERS */
+    function updateRowNumbers(tbody) {
+        tbody.querySelectorAll("tr").forEach(function (row, index) {
+            const numberCell = row.querySelector(".row-number");
+            if (numberCell) {
+                numberCell.textContent = index + 1;
+            }
+        });
+    }
+
+    /* REMOVE ROW */
+    function removeRow(button) {
+        const row = button.closest("tr");
+        const tbody = row.closest("tbody");
+
+        if (!row || !tbody) return;
+
+        if (tbody.rows.length > 1) {
+            row.remove();
+        } else {
+            row.querySelectorAll("input").forEach(function (input) {
+                if (input.type === "number") {
+                    input.value = "0";
+                } else {
+                    input.value = "";
+                }
+            });
+        }
+
+        updateRowNumbers(tbody);
+        calculate();
+    }
+
+    /* TOTAL ROW VALUES */
+    function sumRows(bodyId) {
+        let total = 0;
+
+        document.querySelectorAll("#" + bodyId + " .row-amount")
+            .forEach(function (input) {
+                total += getNumber(input.value);
+            });
+
+        return total;
+    }
+
+    /* CALCULATIONS */
+    function calculate() {
+        const income = sumRows("incomeBody");
+        const expenses = sumRows("expenseBody");
+
+        const profit = income - expenses;
+        const margin = income > 0 ? (profit / income) * 100 : 0;
+
+        /* Income and expenses */
+        setValue("totalIncome", formatMoney(income));
+        setValue("totalExpenses", formatMoney(expenses));
+
+        /* Profit and loss */
+        setValue("plIncome", formatMoney(income));
+        setValue("plExpenses", formatMoney(expenses));
+        setValue("netProfit", formatMoney(profit));
+
+        setValue(
+            "profitStatus",
+            profit > 0 ? "Profit" :
+            profit < 0 ? "Loss" : "Break-even"
+        );
+
+        setValue("profitMargin", margin.toFixed(2) + "%");
+
+        /* Performance indicators */
+        setText("metricIncome", formatMoney(income));
+        setText("metricExpenses", formatMoney(expenses));
+        setText("metricProfit", formatMoney(profit));
+        setText("metricMargin", margin.toFixed(2) + "%");
+
+        /* Cash position */
+        const opening = getNumber(document.getElementById("openingCash").value);
+        const closing = getNumber(document.getElementById("closingCash").value);
+        const received = getNumber(document.getElementById("cashReceived").value);
+        const paid = getNumber(document.getElementById("cashPaid").value);
+
+        const netMovement = received - paid;
+        const expectedClosing = opening + netMovement;
+        const cashDifference = closing - expectedClosing;
+
+        setValue("netCashMovement", formatMoney(netMovement));
+        setValue("expectedClosingCash", formatMoney(expectedClosing));
+        setValue("cashDifference", formatMoney(cashDifference));
+
+        setText("metricCashReceived", formatMoney(received));
+        setText("metricCashPaid", formatMoney(paid));
+    }
+
+    /* ADD BUTTONS - EXPLICIT EVENT LISTENERS */
+    document.getElementById("addIncomeButton").addEventListener("click", function () {
+        addRow("incomeBody");
+    });
+
+    document.getElementById("addExpenseButton").addEventListener("click", function () {
+        addRow("expenseBody");
+    });
+
+    /* TABLE INPUT EVENT DELEGATION */
+    incomeBody.addEventListener("input", function (event) {
+        if (event.target.matches(".row-amount")) {
+            calculate();
+        }
+    });
+
+    expenseBody.addEventListener("input", function (event) {
+        if (event.target.matches(".row-amount")) {
+            calculate();
+        }
+    });
+
+    /* REMOVE BUTTON EVENT DELEGATION */
+    incomeBody.addEventListener("click", function (event) {
+        const button = event.target.closest(".btn-remove");
+        if (button) {
+            removeRow(button);
+        }
+    });
+
+    expenseBody.addEventListener("click", function (event) {
+        const button = event.target.closest(".btn-remove");
+        if (button) {
+            removeRow(button);
+        }
+    });
+
+    /* CASH INPUTS */
+    ["openingCash", "closingCash", "cashReceived", "cashPaid"]
+        .forEach(function (id) {
+            document.getElementById(id).addEventListener("input", calculate);
+        });
+
+    /* LOGO UPLOAD */
+    document.getElementById("logoUpload").addEventListener("change", function (event) {
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/svg+xml",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert("Please upload a JPG, PNG, SVG or WebP image.");
+            event.target.value = "";
+            return;
+        }
+
+        const preview = document.getElementById("logoPreview");
+        const placeholder = document.getElementById("logoPlaceholder");
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+            preview.src = e.target.result;
+            preview.style.display = "block";
+            placeholder.style.display = "none";
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    /* PRINT BUTTON */
+    document.getElementById("printButton").addEventListener("click", function () {
+        calculate();
+        window.print();
+    });
+
+    /* RESET FORM */
+    document.getElementById("resetButton").addEventListener("click", function () {
+        const confirmed = confirm(
+            "Are you sure you want to reset all form information?"
+        );
+
+        if (!confirmed) return;
+
+        document.querySelectorAll(".form-container input, .form-container textarea, .form-container select")
+            .forEach(function (element) {
+                if (element.type === "file") {
+                    element.value = "";
+                } else if (element.type === "radio" || element.type === "checkbox") {
+                    element.checked = false;
+                } else if (element.hasAttribute("readonly")) {
+                    element.value = "0.00";
+                } else {
+                    element.value = "";
+                }
+            });
+
+        /* RESET LOGO */
+        const preview = document.getElementById("logoPreview");
+        preview.src = "";
+        preview.style.display = "none";
+
+        document.getElementById("logoPlaceholder").style.display = "block";
+
+        /* RESET TABLES */
+        incomeBody.innerHTML = "";
+        expenseBody.innerHTML = "";
+
+        /* RESTORE INITIAL ROWS */
+        addRow("incomeBody");
+        addRow("incomeBody");
+        addRow("incomeBody");
+
+        addRow("expenseBody");
+        addRow("expenseBody");
+        addRow("expenseBody");
+
+        calculate();
+    });
+
+    /* INITIAL ROWS */
+    addRow("incomeBody");
+    addRow("incomeBody");
+    addRow("incomeBody");
+
+    addRow("expenseBody");
+    addRow("expenseBody");
+    addRow("expenseBody");
+
+    calculate();
+
+})();
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

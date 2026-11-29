@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bank Reconciliation Form</title>
+<style>
+
+:root{--navy:#17365d;--blue:#2868a9;--line:#cbd5e1;--muted:#64748b;--bg:#f1f5f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Arial,Helvetica,sans-serif;color:#1e293b;padding:22px}
+.actions{max-width:1000px;margin:0 auto 12px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:5px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:white}button.secondary{background:#64748b}button.danger{background:#b42318}button.small{padding:6px 10px;font-size:12px}
+
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 1000px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.sheet{max-width:1000px;margin:auto;background:white;padding:32px 38px;box-shadow:0 4px 18px #0f172a12;border:1px solid #e2e8f0}
+.header{display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:start;border-bottom:3px solid var(--navy);padding-bottom:20px}
+.logo-area{border:1px dashed #9aa8b8;min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;color:var(--muted);gap:7px}
+.logo-area img{max-width:100%;max-height:100px;object-fit:contain;display:none}.company h2{margin:0 0 10px;color:var(--navy);font-size:20px}.company-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:8px 9px;font:inherit;background:#fff;color:#1e293b;min-height:34px}textarea{resize:vertical;min-height:60px}input:focus,select:focus,textarea:focus{outline:2px solid #93c5fd;outline-offset:0}
+.title{text-align:center;margin:22px 0 16px}.title h1{margin:0;color:var(--navy);font-size:25px;letter-spacing:.7px}.title p{margin:5px;color:var(--muted)}
+.section{margin-top:18px}.section-heading{background:#eaf1f8;border-left:4px solid var(--blue);color:var(--navy);font-weight:700;padding:8px 10px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field label{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px}.field.full{grid-column:1/-1}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}th{background:#f8fafc;color:var(--navy);font-size:12px}td input{border:0;border-radius:0;padding:5px;min-width:65px}td input:focus{outline:1px solid #93c5fd}td.amount{text-align:right;font-variant-numeric:tabular-nums}
+.summary{max-width:440px;margin:12px 0 0 auto}.summary-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding:8px}.summary-row.total{font-weight:700;color:var(--navy);background:#f1f6fb;border-top:2px solid var(--navy)}.summary-row span:last-child{font-weight:700}
+.status{padding:12px;border:1px solid var(--line);border-radius:4px;background:#f8fafc;margin-top:12px}.status strong{color:var(--navy)}.signatures{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}.sigline{border-bottom:1px solid #64748b;height:48px}.sig label{display:block;color:var(--muted);font-size:12px;margin-top:6px}.notes{margin-top:14px}
+@media(max-width:700px){body{padding:10px}.sheet{padding:18px 14px}.header{grid-template-columns:1fr}.company-grid,.grid{grid-template-columns:1fr}.title h1{font-size:21px}.actions{justify-content:center}.signatures{grid-template-columns:1fr;gap:18px}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+body{margin:0;padding:0;background:white;font-size:11px}.no-print{display:none!important}.sheet{width:100%;max-width:none;margin:0;padding:0;box-shadow:none;border:0}.header{grid-template-columns:160px 1fr;gap:16px}.logo-area{min-height:90px}.logo-area img{max-height:75px}.company h2{font-size:16px}.title{margin:12px 0}.title h1{font-size:20px}.section{margin-top:12px}.section-heading{padding:6px;margin-bottom:6px}input,select,textarea{border:0!important;padding:2px!important;min-height:0!important;color:#000!important;background:transparent!important;box-shadow:none!important}textarea{min-height:35px}table{min-width:0;width:100%;font-size:10px}th,td{padding:4px}tr{break-inside:avoid;page-break-inside:avoid}.summary{max-width:380px}.status{padding:8px}.sigline{height:38px}button{display:none!important}.section-heading{break-after:avoid;page-break-after:avoid}}
+</style>
+</head>
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="actions no-print">
+<label class="small" style="align-self:center">Paper size: <select id="paperSize" style="width:auto;display:inline-block"><option value="A4">A4</option><option value="Letter">US Letter</option></select></label>
+<button onclick="window.print()">Print Form / Save PDF</button><button class="secondary" onclick="addRow()">Add Transaction</button><button class="danger" onclick="resetForm()">Reset Form</button>
+</div>
+<div class="sheet" id="formSheet">
+<header class="header">
+<div class="logo-area" id="logoBox"><img id="logoPreview" alt="Company Logo"><div id="logoPlaceholder">Company Logo</div><label class="no-print"><button type="button" class="small secondary" onclick="document.getElementById('logoFile').click()">Upload Logo</button><input id="logoFile" type="file" accept="image/jpeg,image/png,image/svg+xml,image/webp" hidden></label></div>
+<div class="company"><h2>Company Information</h2><div class="company-grid">
+<input placeholder="Company Name" aria-label="Company Name"><input placeholder="Business Registration No. (if applicable)" aria-label="Business Registration Number">
+<input placeholder="Business Address" aria-label="Business Address"><input placeholder="Phone Number" aria-label="Phone Number">
+<input type="email" placeholder="Email Address" aria-label="Email Address"><input placeholder="Website" aria-label="Website">
+</div></div></header>
+<div class="title"><h1>BANK RECONCILIATION FORM</h1><p>Compare bank statement activity with the company cash book</p></div>
+<section class="section"><div class="section-heading">Reconciliation Details</div><div class="grid">
+<div class="field"><label>Reconciliation Number</label><input placeholder="e.g., BR-2026-001"></div><div class="field"><label>Reconciliation Date</label><input type="date"></div><div class="field"><label>Statement Period End Date</label><input type="date"></div>
+<div class="field"><label>Bank Name</label><input placeholder="Bank / Financial Institution"></div><div class="field"><label>Account Name</label><input placeholder="Account holder"></div><div class="field"><label>Account Number (last digits optional)</label><input placeholder="Account number"></div>
+<div class="field"><label>Currency</label><input placeholder="e.g., USD, PKR"></div><div class="field"><label>Prepared By</label><input placeholder="Name"></div><div class="field"><label>Reviewed By</label><input placeholder="Name"></div>
+</div></section>
+<section class="section"><div class="section-heading">Balance Summary</div><div class="grid">
+<div class="field"><label>Ending Balance per Bank Statement</label><input type="number" step="0.01" id="bankBalance" value="0"></div>
+<div class="field"><label>Ending Balance per Cash Book</label><input type="number" step="0.01" id="bookBalance" value="0"></div>
+<div class="field"><label>Currency Symbol (optional)</label><input id="currency" placeholder="$ / Rs. / €"></div>
+</div></section>
+<section class="section"><div class="section-heading">Reconciling Transactions</div><div class="table-wrap"><table id="transactions"><thead><tr><th style="width:38px">#</th><th style="width:110px">Date</th><th style="width:150px">Type</th><th>Description / Reference</th><th style="width:130px">Amount</th><th class="no-print" style="width:70px">Action</th></tr></thead><tbody></tbody></table></div>
+<p class="no-print" style="font-size:12px;color:var(--muted);margin:7px 0">Enter reconciling items such as deposits in transit, outstanding checks, bank charges, interest, corrections or other adjustments. Choose whether each item increases or decreases the bank or book balance.</p></section>
+<section class="section"><div class="section-heading">Book Increases / Credits</div><div class="table-wrap"><table id="bookIncreases"><thead><tr><th style="width:38px">#</th><th>Adjustment Description</th><th style="width:170px">Amount</th><th class="no-print" style="width:80px">Action</th></tr></thead><tbody></tbody></table></div><div class="no-print" style="margin-top:8px"><button type="button" class="small secondary" onclick="addBookAdjustment('increase')">Add Credit / Increase</button></div><div class="summary"><div class="summary-row total"><span>Total Book Increases / Credits</span><span id="bookIncreaseTotal">0.00</span></div></div></section>
+<section class="section"><div class="section-heading">Book Decreases / Charges</div><div class="table-wrap"><table id="bookDecreases"><thead><tr><th style="width:38px">#</th><th>Adjustment Description</th><th style="width:170px">Amount</th><th class="no-print" style="width:80px">Action</th></tr></thead><tbody></tbody></table></div><div class="no-print" style="margin-top:8px"><button type="button" class="small secondary" onclick="addBookAdjustment('decrease')">Add Charge / Decrease</button></div><div class="summary"><div class="summary-row total"><span>Total Book Decreases / Charges</span><span id="bookDecreaseTotal">0.00</span></div></div></section>
+<section class="section"><div class="section-heading">Reconciliation Calculation</div><div class="summary">
+<div class="summary-row"><span>Bank Statement Ending Balance</span><span id="sumBank">0.00</span></div><div class="summary-row"><span>Deposits in Transit / Bank Increases</span><span id="sumBankIn">0.00</span></div><div class="summary-row"><span>Outstanding Checks / Bank Decreases</span><span id="sumBankOut">0.00</span></div><div class="summary-row total"><span>Adjusted Bank Balance</span><span id="adjustedBank">0.00</span></div>
+<div class="summary-row"><span>Cash Book Ending Balance</span><span id="sumBook">0.00</span></div><div class="summary-row"><span>Book Increases / Credits</span><span id="sumBookIn">0.00</span></div><div class="summary-row"><span>Book Decreases / Charges</span><span id="sumBookOut">0.00</span></div><div class="summary-row total"><span>Adjusted Cash Book Balance</span><span id="adjustedBook">0.00</span></div><div class="summary-row total"><span>Reconciliation Difference</span><span id="difference">0.00</span></div></div>
+<div class="status" id="statusBox"><strong>Reconciliation Status:</strong> <span id="statusText">Enter balances and transactions.</span></div></section>
+<section class="section notes"><div class="section-heading">Notes / Explanation</div><textarea placeholder="Record explanations, unresolved differences, follow-up actions, or additional details..."></textarea></section>
+<div class="signatures"><div class="sig"><div class="sigline"></div><label>Prepared By / Signature & Date</label></div><div class="sig"><div class="sigline"></div><label>Reviewed / Approved By & Date</label></div></div>
+</div>
+<script>
+const tbody=document.querySelector('#transactions tbody');
+const bookIncreaseBody=document.querySelector('#bookIncreases tbody');
+const bookDecreaseBody=document.querySelector('#bookDecreases tbody');
+function addRow(type='Deposit in Transit / Bank Increase',description='',amount='0'){
+ const tr=document.createElement('tr');tr.innerHTML=`<td class="rownum"></td><td><input type="date" aria-label="Transaction date"></td><td><select class="type"><option>Deposit in Transit / Bank Increase</option><option>Outstanding Check / Bank Decrease</option><option>Bank Interest / Book Increase</option><option>Bank Charge / Book Decrease</option><option>Book Correction / Increase</option><option>Book Correction / Decrease</option><option>Other Bank Increase</option><option>Other Bank Decrease</option><option>Other Book Increase</option><option>Other Book Decrease</option></select></td><td><input placeholder="Description / reference" value="${escapeHtml(description)}"></td><td><input type="number" step="0.01" min="0" class="amt" value="${amount}" aria-label="Amount"></td><td class="no-print"><button type="button" class="small danger" onclick="this.closest('tr').remove();renumber();calculate()">Remove</button></td>`;
+ tr.querySelector('.type').value=type;tr.querySelector('.amt').addEventListener('input',calculate);tbody.appendChild(tr);renumber();calculate();
+}
+function addBookAdjustment(kind,description='',amount='0'){
+ const body=kind==='increase'?bookIncreaseBody:bookDecreaseBody;
+ const tr=document.createElement('tr');
+ tr.innerHTML=`<td class="rownum"></td><td><input class="adjustment-description" placeholder="Adjustment description (e.g., interest earned, bank fee)" value="${escapeHtml(description)}"></td><td><input type="number" min="0" step="0.01" class="adjustment-amount" aria-label="Adjustment amount" value="${amount}"></td><td class="no-print"><button type="button" class="small danger" onclick="this.closest('tr').remove();renumberAdjustments();calculate()">Remove</button></td>`;
+ tr.querySelector('.adjustment-amount').addEventListener('input',calculate);
+ body.appendChild(tr);renumberAdjustments();calculate();
+}
+function renumberAdjustments(){[bookIncreaseBody,bookDecreaseBody].forEach(body=>body.querySelectorAll('tr').forEach((tr,i)=>tr.querySelector('.rownum').textContent=i+1));}
+function adjustmentSum(body){return [...body.querySelectorAll('.adjustment-amount')].reduce((sum,input)=>sum+Math.max(0,Number(input.value)||0),0)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renumber(){tbody.querySelectorAll('tr').forEach((tr,i)=>tr.querySelector('.rownum').textContent=i+1)}
+function val(id){return Number(document.getElementById(id).value)||0}
+function calculate(){let bankIn=0,bankOut=0,bookIn=adjustmentSum(bookIncreaseBody),bookOut=adjustmentSum(bookDecreaseBody);tbody.querySelectorAll('tr').forEach(tr=>{const type=tr.querySelector('.type').value,amount=Math.max(0,Number(tr.querySelector('.amt').value)||0);if(type.includes('Bank Increase'))bankIn+=amount;else if(type.includes('Bank Decrease'))bankOut+=amount;});const adjustedBank=val('bankBalance')+bankIn-bankOut,adjustedBook=val('bookBalance')+bookIn-bookOut,diff=adjustedBank-adjustedBook;const sym=document.getElementById('currency').value.trim();const fmt=n=>(sym?sym+' ':'')+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});document.getElementById('sumBank').textContent=fmt(val('bankBalance'));document.getElementById('sumBankIn').textContent=fmt(bankIn);document.getElementById('sumBankOut').textContent=fmt(bankOut);document.getElementById('adjustedBank').textContent=fmt(adjustedBank);document.getElementById('sumBook').textContent=fmt(val('bookBalance'));document.getElementById('sumBookIn').textContent=fmt(bookIn);document.getElementById('sumBookOut').textContent=fmt(bookOut);document.getElementById('bookIncreaseTotal').textContent=fmt(bookIn);document.getElementById('bookDecreaseTotal').textContent=fmt(bookOut);document.getElementById('adjustedBook').textContent=fmt(adjustedBook);document.getElementById('difference').textContent=fmt(diff);const status=Math.abs(diff)<0.005?'Reconciled — adjusted balances match.':'Not reconciled — adjusted balances differ by '+fmt(Math.abs(diff))+'.';document.getElementById('statusText').textContent=status;}
+['bankBalance','bookBalance','currency'].forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+document.getElementById('logoFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const img=document.getElementById('logoPreview');img.src=reader.result;img.style.display='block';document.getElementById('logoPlaceholder').style.display='none'};reader.readAsDataURL(file)});
+function resetForm(){if(!confirm('Reset all form information and transactions?'))return;document.querySelectorAll('.sheet input:not([type=file]),.sheet textarea').forEach(el=>el.value='');document.getElementById('logoPreview').src='';document.getElementById('logoPreview').style.display='none';document.getElementById('logoPlaceholder').style.display='block';tbody.innerHTML='';bookIncreaseBody.innerHTML='';bookDecreaseBody.innerHTML='';addRow();addBookAdjustment('increase');addBookAdjustment('decrease');calculate()}
+document.getElementById('paperSize').addEventListener('change',e=>{document.getElementById('printPaperStyle')?.remove();const st=document.createElement('style');st.id='printPaperStyle';st.textContent='@page{size:'+e.target.value+' portrait;margin:12mm}';document.head.appendChild(st)});
+addRow();addBookAdjustment('increase');addBookAdjustment('decrease');calculate();
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Deposit Form</title>
+<style>
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 900px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+  :root{--navy:#183153;--blue:#245b9b;--line:#d7dee8;--light:#f4f7fb;--text:#263548}
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px;background:#edf1f6;font-family:Arial,Helvetica,sans-serif;color:var(--text)}
+  .toolbar{max-width:900px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+  button{border:0;border-radius:6px;padding:11px 16px;font-weight:700;cursor:pointer}
+  .print-btn{background:var(--navy);color:#fff}.reset-btn{background:#e3e8ef;color:#263548}
+  .paper{max-width:900px;margin:auto;background:#fff;padding:32px;border:1px solid #dce2ea;box-shadow:0 8px 28px #23364a12}
+  .top{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:start;border-bottom:3px solid var(--navy);padding-bottom:20px}
+  .logo-wrap{min-height:115px;border:1px dashed #b8c5d5;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#fafcff}
+  .logo-wrap img{max-width:100%;max-height:110px;object-fit:contain;display:none}
+  .logo-placeholder{color:#8190a3;text-align:center;font-size:13px;padding:10px}
+  .company h2{margin:0 0 10px;color:var(--navy);font-size:22px}
+  .company-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  label{font-size:11px;font-weight:700;color:#526278;text-transform:uppercase;letter-spacing:.4px}
+  input,select,textarea{font:14px Arial;color:#25364a;border:1px solid var(--line);border-radius:5px;padding:9px 10px;background:#fff;width:100%;min-width:0}
+  textarea{resize:vertical;min-height:70px}
+  .logo-controls{margin-top:8px;display:flex;justify-content:center}
+  .logo-controls button{background:#eaf0f7;color:var(--navy);padding:8px 10px;font-size:12px}
+  h1{margin:22px 0 6px;color:var(--navy);font-size:25px;text-align:center;letter-spacing:.5px}
+  .subtitle{text-align:center;color:#66778b;margin:0 0 22px;font-size:13px}
+  .section{margin-top:20px}
+  .section-title{background:var(--light);border-left:4px solid var(--blue);padding:10px 12px;margin:0 0 12px;color:var(--navy);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .grid.four{grid-template-columns:repeat(4,1fr)}
+  .wide{grid-column:1/-1}
+  .type-options{display:flex;flex-wrap:wrap;gap:14px;padding:5px 0}
+  .type-options label{display:flex;align-items:center;gap:6px;text-transform:none;font-size:13px;letter-spacing:0;font-weight:400}
+  .type-options input{width:auto}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{border:1px solid var(--line);padding:8px;text-align:left;font-size:12px}
+  th{background:#f3f6fa;color:var(--navy)}
+  td input{border:0;border-radius:0;padding:5px}
+  .money{text-align:right}
+  .denom td:first-child,.denom th:first-child{width:35%}
+  .totals{margin-left:auto;width:min(100%,340px);margin-top:12px}
+  .totals td{font-size:13px}
+  .totals td:last-child{text-align:right;font-weight:700}
+  .signature-row{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
+  .sign-line{border-bottom:1px solid #758396;height:42px}
+  .sign-label{font-size:11px;color:#526278;margin-top:6px}
+  .note{font-size:11px;color:#6d7b8d;margin-top:8px}
+  @media(max-width:650px){body{padding:10px}.paper{padding:16px}.top{grid-template-columns:1fr}.grid,.grid.two,.grid.four,.company-grid{grid-template-columns:1fr}.signature-row{grid-template-columns:1fr}.toolbar{justify-content:center}h1{font-size:22px}}
+  @page{size:A4 portrait;margin:12mm}
+  @media print{
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    body{margin:0;padding:0;background:#fff}
+    .toolbar,.no-print,.logo-controls{display:none!important}
+    .paper{width:100%;max-width:100%;margin:0;padding:0;border:0;box-shadow:none}
+    input,select,textarea{color:#000;background:transparent;box-shadow:none}
+    table{width:100%;border-collapse:collapse}
+    tr{break-inside:avoid;page-break-inside:avoid}
+    .section-title{break-after:avoid;page-break-after:avoid}
+    button{display:none!important}
+    .logo-wrap{border:0;background:#fff}
+    .logo-placeholder{display:none}
+    .logo-wrap img{display:block}
+  }
+</style>
+</head>
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="toolbar no-print">
+  <button class="print-btn" type="button" onclick="window.print()">PRINT FORM / SAVE PDF</button>
+  <button class="reset-btn" type="button" onclick="resetForm()">RESET FORM</button>
+</div>
+
+<main class="paper" id="bankDepositForm">
+  <header class="top">
+    <div>
+      <div class="logo-wrap">
+        <img id="logoPreview" alt="Company logo preview">
+        <div class="logo-placeholder" id="logoPlaceholder">Company Logo</div>
+      </div>
+      <div class="logo-controls no-print">
+        <button type="button" onclick="document.getElementById('logoFile').click()">Upload Company Logo</button>
+        <input id="logoFile" type="file" accept=".jpg,.jpeg,.png,.svg,.webp,image/jpeg,image/png,image/svg+xml,image/webp" hidden>
+      </div>
+    </div>
+    <div class="company">
+      <h2>Company Information</h2>
+      <div class="company-grid">
+        <div class="field"><label for="companyName">Company Name</label><input id="companyName" type="text" placeholder="Company / Business Name"></div>
+        <div class="field"><label for="companyPhone">Phone Number</label><input id="companyPhone" type="tel" placeholder="Phone"></div>
+        <div class="field"><label for="companyAddress">Business Address</label><input id="companyAddress" type="text" placeholder="Street, City, State"></div>
+        <div class="field"><label for="companyEmail">Email Address</label><input id="companyEmail" type="email" placeholder="Email"></div>
+        <div class="field"><label for="companyWebsite">Website</label><input id="companyWebsite" type="url" placeholder="Website URL"></div>
+        <div class="field"><label for="companyReg">Registration / Tax ID (optional)</label><input id="companyReg" type="text" placeholder="Registration number"></div>
+      </div>
+    </div>
+  </header>
+
+  <h1>Bank Deposit Form</h1>
+  <p class="subtitle">Record and confirm a bank deposit transaction</p>
+
+  <section class="section">
+    <h3 class="section-title">Deposit & Account Details</h3>
+    <div class="grid four">
+      <div class="field"><label for="depositDate">Deposit Date *</label><input id="depositDate" type="date" required></div>
+      <div class="field"><label for="depositSlip">Deposit Slip Number</label><input id="depositSlip" type="text" placeholder="Slip / Reference #"></div>
+      <div class="field"><label for="transactionRef">Transaction Reference</label><input id="transactionRef" type="text" placeholder="Reference ID"></div>
+      <div class="field"><label for="depositCurrency">Currency</label><select id="depositCurrency"><option>PKR</option><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option><option>Other</option></select></div>
+      <div class="field"><label for="bankName">Bank Name *</label><input id="bankName" type="text" required placeholder="Bank name"></div>
+      <div class="field"><label for="branchName">Branch Name / Code</label><input id="branchName" type="text" placeholder="Branch / code"></div>
+      <div class="field"><label for="accountTitle">Account Holder Name *</label><input id="accountTitle" type="text" required placeholder="Account title"></div>
+      <div class="field"><label for="accountNumber">Account Number / IBAN *</label><input id="accountNumber" type="text" required placeholder="Account number or IBAN"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3 class="section-title">Depositor Information</h3>
+    <div class="grid">
+      <div class="field"><label for="depositorName">Depositor Name</label><input id="depositorName" type="text" placeholder="Person depositing funds"></div>
+      <div class="field"><label for="depositorPhone">Depositor Phone</label><input id="depositorPhone" type="tel" placeholder="Contact number"></div>
+      <div class="field"><label for="depositorId">ID / Customer Reference</label><input id="depositorId" type="text" placeholder="Optional ID or reference"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3 class="section-title">Deposit Type</h3>
+    <div class="type-options">
+      <label><input type="radio" name="depositType" value="Cash" checked> Cash</label>
+      <label><input type="radio" name="depositType" value="Cheque"> Cheque</label>
+      <label><input type="radio" name="depositType" value="Cash and Cheque"> Cash & Cheque</label>
+      <label><input type="radio" name="depositType" value="Other"> Other</label>
+    </div>
+  </section>
+
+  <section class="section" id="cashSection">
+    <h3 class="section-title">Cash Denomination Breakdown</h3>
+    <table class="denom">
+      <thead><tr><th>Denomination</th><th>Number of Notes</th><th>Amount</th></tr></thead>
+      <tbody id="cashRows">
+        <tr><td>5,000</td><td><input type="number" min="0" step="1" class="noteCount" aria-label="5000 notes count"></td><td class="money cashAmount">0.00</td></tr>
+        <tr><td>1,000</td><td><input type="number" min="0" step="1" class="noteCount" aria-label="1000 notes count"></td><td class="money cashAmount">0.00</td></tr>
+        <tr><td>500</td><td><input type="number" min="0" step="1" class="noteCount" aria-label="500 notes count"></td><td class="money cashAmount">0.00</td></tr>
+        <tr><td>100</td><td><input type="number" min="0" step="1" class="noteCount" aria-label="100 notes count"></td><td class="money cashAmount">0.00</td></tr>
+        <tr><td>50</td><td><input type="number" min="0" step="1" class="noteCount" aria-label="50 notes count"></td><td class="money cashAmount">0.00</td></tr>
+        <tr><td>20</td><td><input type="number" min="0" step="1" class="noteCount" aria-label="20 notes count"></td><td class="money cashAmount">0.00</td></tr>
+        <tr><td>10</td><td><input type="number" min="0" step="1" class="noteCount" aria-label="10 notes count"></td><td class="money cashAmount">0.00</td></tr>
+        <tr><td>Coins / Other</td><td><input type="number" min="0" step="0.01" class="coinAmount" aria-label="Coins amount"></td><td class="money cashAmount">0.00</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h3 class="section-title">Cheque Details (if applicable)</h3>
+    <table id="chequeTable">
+      <thead><tr><th>Cheque Number</th><th>Cheque Date</th><th>Bank / Issuer</th><th>Amount</th></tr></thead>
+      <tbody id="chequeRows">
+        <tr>
+          <td><input type="text" aria-label="Cheque number"></td>
+          <td><input type="date" aria-label="Cheque date"></td>
+          <td><input type="text" aria-label="Cheque issuer bank"></td>
+          <td><input type="number" min="0" step="0.01" class="chequeAmount" aria-label="Cheque amount"></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="no-print" style="margin-top:8px"><button type="button" class="reset-btn" onclick="addChequeRow()">+ Add Cheque</button></div>
+  </section>
+
+  <section class="section">
+    <h3 class="section-title">Deposit Summary</h3>
+    <div class="grid two">
+      <div class="field"><label for="otherAmount">Other Deposit Amount (if applicable)</label><input id="otherAmount" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label for="declaredTotal">Declared Deposit Total (optional)</label><input id="declaredTotal" type="number" min="0" step="0.01" placeholder="Enter bank slip total for comparison"></div>
+    </div>
+    <table class="totals">
+      <tbody>
+        <tr><td>Cash Total</td><td id="cashTotal">0.00</td></tr>
+        <tr><td>Cheque Total</td><td id="chequeTotal">0.00</td></tr>
+        <tr><td>Other Amount</td><td id="otherTotal">0.00</td></tr>
+        <tr><td><strong>Calculated Deposit Total</strong></td><td id="depositTotal"><strong>0.00</strong></td></tr>
+        <tr><td>Difference vs. Declared Total</td><td id="difference">—</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h3 class="section-title">Notes & Confirmation</h3>
+    <div class="grid two">
+      <div class="field wide"><label for="depositNotes">Deposit Notes / Purpose</label><textarea id="depositNotes" placeholder="Purpose of deposit, related invoice, customer, or other details"></textarea></div>
+      <div class="field"><label for="preparedBy">Prepared / Deposited By</label><input id="preparedBy" type="text" placeholder="Full name"></div>
+      <div class="field"><label for="receivedBy">Bank Receiving Officer (if known)</label><input id="receivedBy" type="text" placeholder="Name / counter"></div>
+    </div>
+    <div class="signature-row">
+      <div><div class="sign-line"></div><div class="sign-label">Depositor Signature & Date</div></div>
+      <div><div class="sign-line"></div><div class="sign-label">Bank Officer Signature / Stamp</div></div>
+    </div>
+    <p class="note">Keep the bank-issued deposit receipt with this form for your records.</p>
+  </section>
+</main>
+
+<script>
+  const logoFile = document.getElementById('logoFile');
+  logoFile.addEventListener('change', function(){
+    const file = this.files && this.files[0];
+    if(!file) return;
+    const preview = document.getElementById('logoPreview');
+    const placeholder = document.getElementById('logoPlaceholder');
+    const reader = new FileReader();
+    reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; placeholder.style.display = 'none'; };
+    reader.readAsDataURL(file);
+  });
+
+  function formatMoney(n){
+    return Number(n || 0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  function calculate(){
+    let cash = 0;
+    document.querySelectorAll('#cashRows tr').forEach(row=>{
+      const denomCell = row.cells[0];
+      const amountCell = row.querySelector('.cashAmount');
+      const countInput = row.querySelector('.noteCount');
+      const coinInput = row.querySelector('.coinAmount');
+      let amount = 0;
+      if(countInput){
+        const denom = Number(denomCell.textContent.replace(/,/g,''));
+        amount = Math.max(0,Number(countInput.value||0))*denom;
+      } else if(coinInput){
+        amount = Math.max(0,Number(coinInput.value||0));
+      }
+      amountCell.textContent = formatMoney(amount);
+      cash += amount;
+    });
+    const cheques = [...document.querySelectorAll('.chequeAmount')].reduce((s,i)=>s+Math.max(0,Number(i.value||0)),0);
+    const other = Math.max(0,Number(document.getElementById('otherAmount').value||0));
+    const total = cash + cheques + other;
+    document.getElementById('cashTotal').textContent = formatMoney(cash);
+    document.getElementById('chequeTotal').textContent = formatMoney(cheques);
+    document.getElementById('otherTotal').textContent = formatMoney(other);
+    document.getElementById('depositTotal').textContent = formatMoney(total);
+    const declaredInput = document.getElementById('declaredTotal');
+    const diff = document.getElementById('difference');
+    if(declaredInput.value.trim()==='') diff.textContent='—';
+    else diff.textContent=formatMoney(total-Number(declaredInput.value||0));
+  }
+  document.addEventListener('input', e=>{
+    if(e.target.matches('.noteCount,.coinAmount,.chequeAmount,#otherAmount,#declaredTotal')) calculate();
+  });
+  function addChequeRow(){
+    const row=document.createElement('tr');
+    row.innerHTML='<td><input type="text" aria-label="Cheque number"></td><td><input type="date" aria-label="Cheque date"></td><td><input type="text" aria-label="Cheque issuer bank"></td><td><input type="number" min="0" step="0.01" class="chequeAmount" aria-label="Cheque amount"></td>';
+    document.getElementById('chequeRows').appendChild(row);
+  }
+  function resetForm(){
+    if(!confirm('Reset all entered information?')) return;
+    document.getElementById('bankDepositForm').querySelectorAll('input,select,textarea').forEach(el=>{
+      if(el.type==='file') el.value='';
+      else if(el.type==='radio') el.checked=el.value==='Cash';
+      else if(el.type==='number') el.value='';
+      else if(el.tagName==='SELECT') el.selectedIndex=0;
+      else el.value='';
+    });
+    document.getElementById('logoPreview').src='';
+    document.getElementById('logoPreview').style.display='none';
+    document.getElementById('logoPlaceholder').style.display='block';
+    const chequeBody=document.getElementById('chequeRows');
+    chequeBody.innerHTML='<tr><td><input type="text" aria-label="Cheque number"></td><td><input type="date" aria-label="Cheque date"></td><td><input type="text" aria-label="Cheque issuer bank"></td><td><input type="number" min="0" step="0.01" class="chequeAmount" aria-label="Cheque amount"></td></tr>';
+    calculate();
+  }
+  calculate();
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

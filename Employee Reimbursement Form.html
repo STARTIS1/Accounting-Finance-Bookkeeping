@@ -1,0 +1,1335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Reimbursement Form</title>
+
+<style>
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 950px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+:root {
+    --navy: #17365d;
+    --blue: #285b92;
+    --border: #cbd5e1;
+    --light: #f3f6fa;
+    --text: #243447;
+    --muted: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #eef2f6;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.form-container {
+    max-width: 950px;
+    margin: auto;
+    background: white;
+    padding: 32px;
+    border: 1px solid #d9e0e8;
+    box-shadow: 0 3px 15px rgba(0,0,0,.06);
+}
+
+.toolbar {
+    max-width: 950px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.print-btn {
+    background: var(--navy);
+    color: white;
+}
+
+.reset-btn {
+    background: #e8edf3;
+    color: #334155;
+}
+
+.add-btn {
+    background: var(--blue);
+    color: white;
+}
+
+.remove-btn {
+    background: #fff1f1;
+    color: #b42323;
+    padding: 6px 10px;
+}
+
+.category-btn {
+    background: #edf2f7;
+    color: #17365d;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+}
+
+button:hover {
+    opacity: .88;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    align-items: flex-start;
+    padding-bottom: 22px;
+    border-bottom: 2px solid var(--navy);
+}
+
+.logo-area {
+    width: 190px;
+    min-height: 105px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.logo-area img {
+    max-width: 180px;
+    max-height: 100px;
+    object-fit: contain;
+}
+
+.logo-placeholder {
+    width: 170px;
+    height: 85px;
+    border: 1px dashed #b9c5d3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8996a5;
+    font-size: 12px;
+}
+
+.company-info {
+    width: 55%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px;
+    font: inherit;
+    color: var(--text);
+    background: #fff;
+    min-height: 32px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px rgba(40,91,146,.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 65px;
+}
+
+.logo-upload {
+    margin-top: 10px;
+}
+
+.logo-upload input {
+    font-size: 11px;
+    padding: 4px;
+}
+
+.document-title {
+    text-align: center;
+    margin: 25px 0 22px;
+}
+
+.document-title h1 {
+    font-size: 24px;
+    color: var(--navy);
+    margin: 0 0 7px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+.document-title p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.section-heading {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--navy);
+    background: var(--light);
+    border-left: 4px solid var(--blue);
+    padding: 10px 12px;
+    margin: 22px 0 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 11px;
+    color: #475569;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+/* EXPENSE TABLE */
+.expense-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.expense-table th,
+.expense-table td {
+    border: 1px solid var(--border);
+    padding: 7px;
+    vertical-align: middle;
+}
+
+.expense-table th {
+    background: #edf2f7;
+    color: var(--navy);
+    font-size: 11px;
+    text-align: left;
+}
+
+.expense-table td input,
+.expense-table td select {
+    border: none;
+    padding: 5px;
+    min-height: 30px;
+    width: 100%;
+    background: transparent;
+}
+
+.expense-table .row-action {
+    width: 48px;
+    text-align: center;
+}
+
+.expense-table .amount-cell {
+    text-align: right;
+    font-weight: bold;
+    padding-right: 10px;
+}
+
+/* CATEGORY MANAGEMENT */
+.category-manager {
+    border: 1px solid #d7e1ec;
+    background: #f8fafc;
+    padding: 13px;
+    margin: 12px 0 15px;
+    border-radius: 4px;
+}
+
+.category-manager-title {
+    font-weight: bold;
+    color: var(--navy);
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.category-manager-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.category-manager-controls input {
+    flex: 1;
+    min-width: 160px;
+}
+
+.category-manager-controls select {
+    flex: 1;
+    min-width: 160px;
+}
+
+.category-list-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.totals {
+    margin: 15px 0 0 auto;
+    width: 330px;
+    max-width: 100%;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    gap: 10px;
+}
+
+.total-row strong {
+    color: var(--navy);
+}
+
+.total-row.grand-total {
+    background: var(--light);
+    font-size: 15px;
+    font-weight: bold;
+    border-top: 2px solid var(--navy);
+}
+
+.total-row input {
+    width: 125px;
+    text-align: right;
+}
+
+.amount-display {
+    min-width: 125px;
+    text-align: right;
+    font-weight: bold;
+}
+
+.notice {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 8px 0 0;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 18px;
+}
+
+.signature-box {
+    border: 1px solid var(--border);
+    padding: 12px;
+    min-height: 100px;
+}
+
+.signature-box label {
+    font-weight: bold;
+    font-size: 11px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.signature-box textarea {
+    border: none;
+    border-bottom: 1px solid #999;
+    border-radius: 0;
+    min-height: 40px;
+}
+
+.footer-note {
+    text-align: center;
+    color: #64748b;
+    font-size: 10px;
+    margin-top: 25px;
+    border-top: 1px solid #d9e0e8;
+    padding-top: 10px;
+}
+
+@media(max-width:700px) {
+    body {
+        padding: 10px;
+    }
+
+    .form-container {
+        padding: 18px;
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .logo-area,
+    .company-info {
+        width: 100%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .signature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .expense-table {
+        min-width: 720px;
+    }
+
+    .toolbar {
+        justify-content: stretch;
+    }
+
+    .toolbar button {
+        flex: 1;
+    }
+
+    .document-title h1 {
+        font-size: 21px;
+    }
+
+    .category-manager-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .category-manager-controls input,
+    .category-manager-controls select {
+        width: 100%;
+    }
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        font-size: 10pt;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .header {
+        gap: 15px;
+    }
+
+    input, textarea, select {
+        color: #000 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border-color: #999 !important;
+    }
+
+    .company-info input {
+        border: none !important;
+        border-bottom: 1px dotted #aaa !important;
+        padding: 3px 2px;
+    }
+
+    .expense-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    .expense-table th,
+    .expense-table td {
+        border: 1px solid #777 !important;
+        padding: 5px;
+    }
+
+    .expense-table th {
+        background: #edf2f7 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .section-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    .signature-grid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    textarea {
+        overflow: visible;
+    }
+
+    button {
+        display: none !important;
+    }
+
+    input[type="file"] {
+        display: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="toolbar no-print">
+    <button class="print-btn" onclick="window.print()">PRINT FORM / SAVE PDF</button>
+    <button class="reset-btn" onclick="resetForm()">RESET FORM</button>
+</div>
+
+<div class="form-container" id="reimbursementForm">
+
+    <!-- BUSINESS HEADER -->
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-placeholder" id="logoPlaceholder">COMPANY LOGO</div>
+            <img id="logoPreview" style="display:none" alt="Company Logo">
+            <div class="logo-upload no-print">
+                <input type="file" id="logoInput" accept=".jpg,.jpeg,.png,.svg,.webp">
+            </div>
+        </div>
+
+        <div class="company-info">
+            <input type="text" placeholder="Company Name" aria-label="Company Name">
+            <input type="text" placeholder="Business Address" aria-label="Business Address">
+            <input type="tel" placeholder="Phone Number" aria-label="Phone Number">
+            <input type="email" placeholder="Email Address" aria-label="Email Address">
+            <input type="url" placeholder="Website" aria-label="Website">
+            <input type="text" placeholder="Business Registration Number (Optional)" aria-label="Business Registration Number">
+        </div>
+    </div>
+
+    <!-- TITLE -->
+    <div class="document-title">
+        <h1>Employee Reimbursement Form</h1>
+        <p>Employee Expense Claim & Reimbursement Request</p>
+    </div>
+
+    <!-- REQUEST DETAILS -->
+    <div class="section-heading">Reimbursement Request Details</div>
+
+    <div class="grid">
+        <div class="field">
+            <label>Request / Claim Number</label>
+            <input type="text" placeholder="e.g., ER-2026-001">
+        </div>
+
+        <div class="field">
+            <label>Submission Date</label>
+            <input type="date">
+        </div>
+
+        <div class="field">
+            <label>Reimbursement Period From</label>
+            <input type="date">
+        </div>
+
+        <div class="field">
+            <label>Reimbursement Period To</label>
+            <input type="date">
+        </div>
+
+        <div class="field">
+            <label>Department</label>
+            <input type="text" placeholder="Department Name">
+        </div>
+
+        <div class="field">
+            <label>Employee ID</label>
+            <input type="text" placeholder="Employee ID">
+        </div>
+    </div>
+
+    <!-- EMPLOYEE INFORMATION -->
+    <div class="section-heading">Employee Information</div>
+
+    <div class="grid">
+        <div class="field">
+            <label>Employee Full Name *</label>
+            <input type="text" required placeholder="Full Name">
+        </div>
+
+        <div class="field">
+            <label>Job Title / Position</label>
+            <input type="text" placeholder="Job Title">
+        </div>
+
+        <div class="field">
+            <label>Work Email</label>
+            <input type="email" placeholder="employee@company.com">
+        </div>
+
+        <div class="field">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Phone Number">
+        </div>
+
+        <div class="field">
+            <label>Cost Center / Project</label>
+            <input type="text" placeholder="Cost Center or Project Name">
+        </div>
+
+        <div class="field">
+            <label>Manager / Supervisor</label>
+            <input type="text" placeholder="Manager Name">
+        </div>
+    </div>
+
+    <!-- EXPENSE DETAILS -->
+    <div class="section-heading">Expense Details</div>
+
+    <!-- CATEGORY ADD / DELETE PANEL -->
+    <div class="category-manager no-print">
+        <div class="category-manager-title">Manage Expense Categories</div>
+
+        <div class="category-manager-controls">
+            <input type="text" id="newCategoryInput" placeholder="Enter new category name">
+
+            <button type="button" class="add-btn" onclick="addCategory()">
+                + ADD CATEGORY
+            </button>
+
+            <select id="deleteCategorySelect">
+                <option value="">Select category to delete</option>
+            </select>
+
+            <button type="button" class="remove-btn" onclick="deleteCategory()">
+                DELETE CATEGORY
+            </button>
+        </div>
+
+        <div class="category-list-note">
+            Add new expense categories or remove categories you no longer need.
+            Updated categories will appear in all expense dropdowns.
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="expense-table" id="expenseTable">
+            <thead>
+                <tr>
+                    <th style="width:40px">#</th>
+                    <th style="width:115px">Expense Date</th>
+                    <th style="width:150px">Category</th>
+                    <th>Description / Business Purpose</th>
+                    <th style="width:95px">Receipt No.</th>
+                    <th style="width:100px">Amount</th>
+                    <th class="row-action no-print">Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="expenseBody"></tbody>
+        </table>
+    </div>
+
+    <button type="button" class="add-btn no-print" onclick="addExpenseRow()" style="margin-top:10px">
+        + ADD EXPENSE
+    </button>
+
+    <!-- TOTALS -->
+    <div class="totals">
+        <div class="total-row">
+            <span>Total Expenses</span>
+            <span class="amount-display" id="totalExpenses">0.00</span>
+        </div>
+
+        <div class="total-row">
+            <span>Non-Reimbursable Amount</span>
+            <input type="number" id="nonReimbursable" min="0" step="0.01" value="0">
+        </div>
+
+        <div class="total-row grand-total">
+            <strong>Amount Requested</strong>
+            <span class="amount-display" id="amountRequested">0.00</span>
+        </div>
+    </div>
+
+    <p class="notice">
+        Amount Requested = Total Expenses − Non-Reimbursable Amount.
+        Please ensure all expenses are supported by receipts.
+    </p>
+
+    <!-- PAYMENT DETAILS -->
+    <div class="section-heading">Reimbursement Payment Information</div>
+
+    <div class="grid">
+        <div class="field">
+            <label>Preferred Reimbursement Method</label>
+            <select>
+                <option value="">Select Method</option>
+                <option>Bank Transfer</option>
+                <option>Payroll</option>
+                <option>Cash</option>
+                <option>Cheque</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Bank Name</label>
+            <input type="text" placeholder="Bank Name">
+        </div>
+
+        <div class="field">
+            <label>Account Holder Name</label>
+            <input type="text" placeholder="Account Holder Name">
+        </div>
+
+        <div class="field">
+            <label>Bank Account / IBAN</label>
+            <input type="text" placeholder="Account Number / IBAN">
+        </div>
+    </div>
+
+    <!-- RECEIPTS -->
+    <div class="section-heading">Receipt & Supporting Documents</div>
+
+    <div class="grid">
+        <div class="field">
+            <label>Receipt / Invoice Attached?</label>
+            <select>
+                <option value="">Select</option>
+                <option>Yes – All receipts attached</option>
+                <option>Yes – Some receipts attached</option>
+                <option>No – Receipt missing</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Supporting Documents</label>
+            <input type="file" multiple class="no-print" accept=".pdf,.jpg,.jpeg,.png,.webp">
+        </div>
+
+        <div class="field full">
+            <label>Missing Receipt Explanation (if applicable)</label>
+            <textarea placeholder="Explain any missing receipts and the reason they are unavailable."></textarea>
+        </div>
+    </div>
+
+    <!-- DECLARATION -->
+    <div class="section-heading">Employee Declaration</div>
+
+    <div class="grid">
+        <div class="field full">
+            <label>Declaration</label>
+            <textarea>I certify that the expenses listed above were incurred for legitimate business purposes, are accurate to the best of my knowledge, and have not previously been reimbursed. I understand that supporting documentation may be required.</textarea>
+        </div>
+
+        <div class="field">
+            <label>Employee Signature / Name</label>
+            <input type="text" placeholder="Employee Signature or Printed Name">
+        </div>
+
+        <div class="field">
+            <label>Declaration Date</label>
+            <input type="date">
+        </div>
+    </div>
+
+    <!-- APPROVAL -->
+    <div class="section-heading">Manager Approval</div>
+
+    <div class="grid">
+        <div class="field">
+            <label>Manager Name</label>
+            <input type="text" placeholder="Approving Manager">
+        </div>
+
+        <div class="field">
+            <label>Approval Status</label>
+            <select>
+                <option value="">Select Status</option>
+                <option>Pending</option>
+                <option>Approved</option>
+                <option>Rejected</option>
+                <option>Returned for Revision</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Approved Amount</label>
+            <input type="number" min="0" step="0.01" placeholder="0.00">
+        </div>
+
+        <div class="field">
+            <label>Approval Date</label>
+            <input type="date">
+        </div>
+
+        <div class="field full">
+            <label>Manager Comments</label>
+            <textarea placeholder="Approval notes, adjustments or reasons for rejection"></textarea>
+        </div>
+    </div>
+
+    <!-- FINANCE -->
+    <div class="section-heading">Finance Department Processing</div>
+
+    <div class="grid">
+        <div class="field">
+            <label>Finance Review Status</label>
+            <select>
+                <option value="">Select Status</option>
+                <option>Pending Review</option>
+                <option>Verified</option>
+                <option>Returned for Correction</option>
+                <option>Processed</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Payment Date</label>
+            <input type="date">
+        </div>
+
+        <div class="field">
+            <label>Payment Reference Number</label>
+            <input type="text" placeholder="Transaction / Voucher Reference">
+        </div>
+
+        <div class="field">
+            <label>Processed By</label>
+            <input type="text" placeholder="Finance Officer Name">
+        </div>
+    </div>
+
+    <div class="section-heading">Additional Notes</div>
+
+    <textarea style="width:100%" placeholder="Additional information or special instructions"></textarea>
+
+    <div class="footer-note">
+        Employee Reimbursement Form · Maintain a copy for company records
+    </div>
+
+</div>
+
+<script>
+/* ==========================================
+   LOGO UPLOAD
+========================================== */
+const logoInput = document.getElementById("logoInput");
+const logoPreview = document.getElementById("logoPreview");
+const logoPlaceholder = document.getElementById("logoPlaceholder");
+
+logoInput.addEventListener("change", function() {
+    const file = this.files[0];
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/svg+xml",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please upload a JPG, PNG, SVG, or WebP image.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        logoPreview.src = e.target.result;
+        logoPreview.style.display = "block";
+        logoPlaceholder.style.display = "none";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+/* ==========================================
+   CATEGORY SYSTEM
+========================================== */
+
+let expenseCategories = [
+    "Travel",
+    "Transportation",
+    "Fuel",
+    "Meals",
+    "Accommodation",
+    "Office Supplies",
+    "Communication",
+    "Client Entertainment",
+    "Training",
+    "Software / Subscriptions",
+    "Equipment",
+    "Medical",
+    "Other"
+];
+
+/* ADD CATEGORY */
+function addCategory() {
+    const input = document.getElementById("newCategoryInput");
+    const categoryName = input.value.trim();
+
+    if (!categoryName) {
+        alert("Please enter a category name.");
+        input.focus();
+        return;
+    }
+
+    const exists = expenseCategories.some(
+        category => category.toLowerCase() === categoryName.toLowerCase()
+    );
+
+    if (exists) {
+        alert("This category already exists.");
+        input.focus();
+        return;
+    }
+
+    expenseCategories.push(categoryName);
+
+    refreshCategoryDropdowns();
+
+    input.value = "";
+
+    alert("New expense category added successfully.");
+}
+
+/* DELETE CATEGORY */
+function deleteCategory() {
+    const select = document.getElementById("deleteCategorySelect");
+    const categoryName = select.value;
+
+    if (!categoryName) {
+        alert("Please select a category to delete.");
+        return;
+    }
+
+    const confirmDelete = confirm(
+        'Are you sure you want to delete the category "' +
+        categoryName + '"?'
+    );
+
+    if (!confirmDelete) return;
+
+    expenseCategories = expenseCategories.filter(
+        category => category !== categoryName
+    );
+
+    refreshCategoryDropdowns();
+
+    alert("Category deleted successfully.");
+}
+
+/* UPDATE ALL CATEGORY SELECTS */
+function refreshCategoryDropdowns() {
+    // Update all expense category dropdowns
+    document.querySelectorAll(".expense-category").forEach(select => {
+        const previousValue = select.value;
+
+        select.innerHTML = "";
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = "Select Category";
+        select.appendChild(defaultOption);
+
+        expenseCategories.forEach(category => {
+            const option = document.createElement("option");
+            option.value = category;
+            option.textContent = category;
+            select.appendChild(option);
+        });
+
+        // Keep previous selection if the category still exists
+        if (expenseCategories.includes(previousValue)) {
+            select.value = previousValue;
+        }
+    });
+
+    // Update delete-category dropdown
+    const deleteSelect = document.getElementById("deleteCategorySelect");
+    const previousDeleteValue = deleteSelect.value;
+
+    deleteSelect.innerHTML = "";
+
+    const deleteDefault = document.createElement("option");
+    deleteDefault.value = "";
+    deleteDefault.textContent = "Select category to delete";
+    deleteSelect.appendChild(deleteDefault);
+
+    expenseCategories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        deleteSelect.appendChild(option);
+    });
+
+    if (expenseCategories.includes(previousDeleteValue)) {
+        deleteSelect.value = previousDeleteValue;
+    }
+}
+
+/* ==========================================
+   EXPENSE ROW MANAGEMENT
+========================================== */
+
+function addExpenseRow() {
+    const tbody = document.getElementById("expenseBody");
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td class="row-number"></td>
+        <td><input type="date" class="expense-date"></td>
+        <td>
+            <select class="expense-category">
+                <option value="">Select Category</option>
+            </select>
+        </td>
+        <td><input type="text" placeholder="Expense description / purpose"></td>
+        <td><input type="text" placeholder="Receipt #"></td>
+        <td><input type="number" class="expense-amount" min="0" step="0.01" placeholder="0.00"></td>
+        <td class="row-action no-print">
+            <button type="button" class="remove-btn" onclick="removeRow(this)">×</button>
+        </td>
+    `;
+
+    tbody.appendChild(row);
+
+    // Fill categories in the newly created row
+    refreshCategoryDropdowns();
+
+    updateRowNumbers();
+    calculateTotals();
+}
+
+/* REMOVE EXPENSE ROW */
+function removeRow(button) {
+    const tbody = document.getElementById("expenseBody");
+
+    if (tbody.rows.length <= 1) {
+        alert("At least one expense row is required.");
+        return;
+    }
+
+    button.closest("tr").remove();
+
+    updateRowNumbers();
+    calculateTotals();
+}
+
+/* UPDATE ROW NUMBERS */
+function updateRowNumbers() {
+    document.querySelectorAll("#expenseBody tr").forEach((row, index) => {
+        row.querySelector(".row-number").textContent = index + 1;
+    });
+}
+
+/* ==========================================
+   AUTOMATIC TOTAL CALCULATIONS
+========================================== */
+
+function calculateTotals() {
+    let total = 0;
+
+    document.querySelectorAll(".expense-amount").forEach(input => {
+        const value = parseFloat(input.value);
+
+        if (!isNaN(value) && value >= 0) {
+            total += value;
+        }
+    });
+
+    const nonReimbursableInput = document.getElementById("nonReimbursable");
+    let nonReimbursable = parseFloat(nonReimbursableInput.value) || 0;
+
+    if (nonReimbursable < 0) {
+        nonReimbursable = 0;
+        nonReimbursableInput.value = 0;
+    }
+
+    const requested = Math.max(0, total - nonReimbursable);
+
+    document.getElementById("totalExpenses").textContent = total.toFixed(2);
+    document.getElementById("amountRequested").textContent = requested.toFixed(2);
+}
+
+/* CALCULATE WHEN AMOUNTS CHANGE */
+document.addEventListener("input", function(event) {
+    if (
+        event.target.classList.contains("expense-amount") ||
+        event.target.id === "nonReimbursable"
+    ) {
+        calculateTotals();
+    }
+});
+
+/* ==========================================
+   RESET FORM
+========================================== */
+
+function resetForm() {
+    const confirmReset = confirm(
+        "Are you sure you want to reset all entered reimbursement information?"
+    );
+
+    if (!confirmReset) return;
+
+    const form = document.getElementById("reimbursementForm");
+
+    form.querySelectorAll("input, textarea, select").forEach(element => {
+        if (element.type === "file") {
+            element.value = "";
+        } else if (element.type === "checkbox" || element.type === "radio") {
+            element.checked = false;
+        } else {
+            element.value = "";
+        }
+    });
+
+    // Restore employee declaration
+    const declaration = form.querySelector(".field textarea");
+
+    if (declaration) {
+        declaration.value =
+        "I certify that the expenses listed above were incurred for legitimate business purposes, are accurate to the best of my knowledge, and have not previously been reimbursed. I understand that supporting documentation may be required.";
+    }
+
+    // Keep only one expense row
+    const tbody = document.getElementById("expenseBody");
+
+    while (tbody.rows.length > 1) {
+        tbody.deleteRow(tbody.rows.length - 1);
+    }
+
+    // Reset logo
+    logoPreview.src = "";
+    logoPreview.style.display = "none";
+    logoPlaceholder.style.display = "flex";
+
+    // Reset categories to original defaults
+    expenseCategories = [
+        "Travel",
+        "Transportation",
+        "Fuel",
+        "Meals",
+        "Accommodation",
+        "Office Supplies",
+        "Communication",
+        "Client Entertainment",
+        "Training",
+        "Software / Subscriptions",
+        "Equipment",
+        "Medical",
+        "Other"
+    ];
+
+    refreshCategoryDropdowns();
+    updateRowNumbers();
+    calculateTotals();
+}
+
+/* ==========================================
+   INITIALIZE FORM
+========================================== */
+
+function initializeForm() {
+    // Create initial expense row
+    addExpenseRow();
+
+    // Initialize category management dropdown
+    refreshCategoryDropdowns();
+
+    updateRowNumbers();
+    calculateTotals();
+}
+
+initializeForm();
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

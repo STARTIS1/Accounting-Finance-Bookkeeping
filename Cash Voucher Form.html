@@ -1,0 +1,1511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cash Voucher Form</title>
+
+<style>
+:root {
+    --navy: #183653;
+    --blue: #28618c;
+    --light: #edf3f8;
+    --border: #cbd5df;
+    --text: #263746;
+    --muted: #68798a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    background: #eef2f6;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.no-print {
+    max-width: 900px;
+    margin: 0 auto 15px;
+}
+
+.action-bar {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+}
+
+button {
+    border: none;
+    padding: 10px 17px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.print-btn {
+    background: var(--navy);
+    color: white;
+}
+
+.reset-btn {
+    background: #e7ebef;
+    color: #263746;
+}
+
+.add-btn {
+    background: var(--blue);
+    color: white;
+}
+
+.remove-btn {
+    background: #fce8e8;
+    color: #b42318;
+    padding: 6px 10px;
+}
+
+.upload-btn {
+    background: var(--light);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    margin-top: 8px;
+}
+
+.paper-select {
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: white;
+    color: var(--text);
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 900px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.form-container {
+    width: 100%;
+    max-width: 900px;
+    min-height: 950px;
+    margin: auto;
+    background: white;
+    padding: 35px 40px;
+    border: 1px solid #dce3e9;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+}
+
+.document-top {
+    text-align: right;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.company-header {
+    display: grid;
+    grid-template-columns: 155px 1fr;
+    gap: 25px;
+    padding-bottom: 22px;
+    border-bottom: 3px solid var(--navy);
+    align-items: center;
+}
+
+.logo-section {
+    text-align: center;
+}
+
+.logo-box {
+    width: 135px;
+    height: 105px;
+    border: 1px dashed #aab8c6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    overflow: hidden;
+    color: #8292a2;
+    font-size: 12px;
+    text-align: center;
+    padding: 8px;
+}
+
+.logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.company-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 15px;
+}
+
+.company-info .full {
+    grid-column: 1 / -1;
+}
+
+.company-name {
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--navy);
+    letter-spacing: .3px;
+}
+
+input, textarea, select {
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px;
+    width: 100%;
+    background: #fff;
+    min-width: 0;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: 1px solid var(--blue);
+    border-color: var(--blue);
+}
+
+.company-info input {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 5px 2px;
+}
+
+.company-info input.company-name {
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.form-title {
+    text-align: center;
+    margin: 25px 0 20px;
+}
+
+.form-title h1 {
+    font-size: 25px;
+    color: var(--navy);
+    margin: 0 0 8px;
+    letter-spacing: 1.2px;
+}
+
+.form-title p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.section-heading {
+    background: var(--navy);
+    color: white;
+    font-weight: bold;
+    padding: 9px 12px;
+    font-size: 12px;
+    letter-spacing: .6px;
+    margin: 20px 0 12px;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
+}
+
+.field {
+    min-width: 0;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    color: #405367;
+    margin-bottom: 6px;
+}
+
+.required {
+    color: #c0392b;
+}
+
+.voucher-type {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+}
+
+.voucher-type label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.voucher-type input {
+    width: auto;
+    accent-color: var(--navy);
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th {
+    background: var(--light);
+    color: var(--navy);
+    font-size: 11px;
+    padding: 10px 7px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+td {
+    border: 1px solid var(--border);
+    padding: 6px;
+    vertical-align: middle;
+}
+
+td input {
+    border: none;
+    padding: 7px 4px;
+    background: transparent;
+}
+
+td input:focus {
+    background: #f5f9fc;
+    outline: 1px solid var(--blue);
+}
+
+.number-cell {
+    text-align: center;
+    font-weight: bold;
+    color: var(--muted);
+}
+
+.particulars-table th:nth-child(1) { width: 7%; }
+.particulars-table th:nth-child(2) { width: 55%; }
+.particulars-table th:nth-child(3) { width: 25%; }
+.particulars-table th:nth-child(4) { width: 13%; }
+
+.particulars-table td:nth-child(3) input {
+    text-align: right;
+}
+
+.total-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+.total-box {
+    width: 280px;
+    border: 1px solid var(--border);
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    font-size: 12px;
+}
+
+.total-row.grand {
+    background: var(--navy);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.total-row input {
+    width: 125px;
+    border: none;
+    text-align: right;
+    font-weight: bold;
+    padding: 0;
+}
+
+.amount-words {
+    margin-top: 18px;
+}
+
+.amount-words textarea {
+    min-height: 55px;
+    resize: vertical;
+}
+
+.notes textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px 35px;
+    margin-top: 35px;
+}
+
+.signature-box {
+    padding-top: 35px;
+}
+
+.signature-line {
+    border-top: 1px solid #536474;
+    padding-top: 8px;
+    text-align: center;
+}
+
+.signature-line input {
+    text-align: center;
+    border: none;
+    font-weight: bold;
+    padding: 5px;
+}
+
+.signature-line small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.footer-note {
+    margin-top: 30px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.error-message {
+    color: #b42318;
+    font-size: 12px;
+    margin: 8px 0;
+    display: none;
+}
+
+@media(max-width: 650px) {
+    body {
+        padding: 10px 5px;
+    }
+
+    .form-container {
+        padding: 20px 14px;
+    }
+
+    .company-header {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .company-info {
+        grid-template-columns: 1fr;
+    }
+
+    .company-info .full {
+        grid-column: auto;
+    }
+
+    .field-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .signature-grid {
+        gap: 30px 15px;
+    }
+
+    .action-bar {
+        justify-content: center;
+    }
+
+    .form-title h1 {
+        font-size: 21px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    .particulars-table {
+        min-width: 550px;
+    }
+}
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        font-size: 11px;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .no-print,
+    button,
+    .error-message,
+    .row-action {
+        display: none !important;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    input,
+    textarea,
+    select {
+        color: #000 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border-color: #b9c3cc;
+        font-size: 10px;
+    }
+
+    .company-info input {
+        border-bottom: 1px solid #cbd5df;
+    }
+
+    .company-info input.company-name {
+        font-size: 19px;
+    }
+
+    .section-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    th, td {
+        border: 1px solid #9eabb7 !important;
+    }
+
+    .signature-grid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .total-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .logo-box {
+        border: none;
+    }
+
+    .logo-box img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .form-title,
+    .company-header {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .footer-note {
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<!-- ACTION BAR -->
+<div class="no-print action-bar">
+
+    <select id="paperSize" class="paper-select" aria-label="Paper size">
+        <option value="A4">A4 Paper</option>
+        <option value="Letter">US Letter</option>
+    </select>
+
+    <button type="button" class="reset-btn" onclick="resetForm()">
+        RESET FORM
+    </button>
+
+    <button type="button" class="print-btn" onclick="printForm()">
+        PRINT FORM / SAVE PDF
+    </button>
+
+</div>
+
+<div class="form-container">
+
+    <div class="document-top">
+        ACCOUNTING • FINANCE • BOOKKEEPING
+    </div>
+
+    <!-- COMPANY HEADER -->
+    <div class="company-header">
+
+        <div class="logo-section">
+
+            <div class="logo-box" id="logoBox">
+                <span>COMPANY<br>LOGO</span>
+            </div>
+
+            <div class="no-print">
+                <label for="logoUpload" class="upload-btn" style="display:inline-block;cursor:pointer;">
+                    UPLOAD LOGO
+                </label>
+
+                <input
+                    type="file"
+                    id="logoUpload"
+                    accept="image/png,image/jpeg,image/svg+xml,image/webp"
+                    hidden
+                    onchange="uploadLogo(event)"
+                >
+            </div>
+
+        </div>
+
+        <div class="company-info">
+
+            <div class="full">
+                <input
+                    type="text"
+                    class="company-name"
+                    placeholder="Company Name"
+                    aria-label="Company Name"
+                    required
+                >
+            </div>
+
+            <div class="full">
+                <input type="text" placeholder="Business Address">
+            </div>
+
+            <div>
+                <input type="tel" placeholder="Phone Number">
+            </div>
+
+            <div>
+                <input type="email" placeholder="Email Address">
+            </div>
+
+            <div>
+                <input type="url" placeholder="Website">
+            </div>
+
+            <div>
+                <input type="text" placeholder="Business Registration Number">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FORM TITLE -->
+    <div class="form-title">
+        <h1>CASH VOUCHER FORM</h1>
+        <p>Official Record of Cash Payment and Cash Receipt Transactions</p>
+    </div>
+
+    <!-- VOUCHER TYPE -->
+    <div class="section-heading">
+        VOUCHER TYPE
+    </div>
+
+    <div class="voucher-type">
+
+        <label>
+            <input type="radio" name="voucherType" value="Cash Payment" checked>
+            Cash Payment Voucher
+        </label>
+
+        <label>
+            <input type="radio" name="voucherType" value="Cash Receipt">
+            Cash Receipt Voucher
+        </label>
+
+    </div>
+
+    <!-- VOUCHER INFORMATION -->
+    <div class="section-heading">
+        VOUCHER INFORMATION
+    </div>
+
+    <div class="field-grid">
+
+        <div class="field">
+            <label>Voucher Number <span class="required">*</span></label>
+            <input type="text" id="voucherNumber" placeholder="e.g. CV-001" required>
+        </div>
+
+        <div class="field">
+            <label>Voucher Date <span class="required">*</span></label>
+            <input type="date" id="voucherDate" required>
+        </div>
+
+        <div class="field">
+            <label>Reference Number</label>
+            <input type="text" placeholder="Reference / Transaction Number">
+        </div>
+
+        <div class="field">
+            <label>Financial Year</label>
+            <input type="text" placeholder="e.g. 2026-2027">
+        </div>
+
+    </div>
+
+    <!-- PARTY DETAILS -->
+    <div class="section-heading">
+        TRANSACTION PARTY DETAILS
+    </div>
+
+    <div class="field-grid">
+
+        <div class="field">
+            <label id="partyLabel">Paid To <span class="required">*</span></label>
+            <input type="text" id="partyName" placeholder="Enter person / company name" required>
+        </div>
+
+        <div class="field">
+            <label>Contact Number</label>
+            <input type="tel" placeholder="Phone Number">
+        </div>
+
+        <div class="field">
+            <label>Address</label>
+            <input type="text" placeholder="Address">
+        </div>
+
+        <div class="field">
+            <label>Department / Account</label>
+            <input type="text" placeholder="Department or Ledger Account">
+        </div>
+
+    </div>
+
+    <!-- TRANSACTION DETAILS -->
+    <div class="section-heading">
+        CASH TRANSACTION DETAILS
+    </div>
+
+    <div class="field-grid">
+
+        <div class="field">
+            <label>Payment Purpose <span class="required">*</span></label>
+            <select id="paymentPurpose" required>
+                <option value="">Select Purpose</option>
+                <option>Office Expenses</option>
+                <option>Salary / Wages</option>
+                <option>Petty Cash</option>
+                <option>Travel Expenses</option>
+                <option>Utilities</option>
+                <option>Rent Payment</option>
+                <option>Supplier Payment</option>
+                <option>Customer Collection</option>
+                <option>Advance Payment</option>
+                <option>Refund</option>
+                <option>Cash Deposit</option>
+                <option>Cash Withdrawal</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Payment Method</label>
+            <select id="paymentMethod">
+                <option>Cash</option>
+                <option>Petty Cash</option>
+                <option>Cash Counter</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Cash Account</label>
+            <input type="text" placeholder="e.g. Main Cash Account">
+        </div>
+
+        <div class="field">
+            <label>Transaction Time</label>
+            <input type="time">
+        </div>
+
+    </div>
+
+    <!-- PARTICULARS TABLE -->
+    <div class="section-heading">
+        TRANSACTION PARTICULARS
+    </div>
+
+    <div class="table-wrap">
+
+        <table class="particulars-table" id="particularsTable">
+
+            <thead>
+                <tr>
+                    <th>Sr.</th>
+                    <th>Description / Particulars</th>
+                    <th>Amount</th>
+                    <th class="row-action">Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="particularsBody">
+
+                <tr>
+                    <td class="number-cell">1</td>
+
+                    <td>
+                        <input type="text" class="description" placeholder="Enter transaction description">
+                    </td>
+
+                    <td>
+                        <input
+                            type="number"
+                            class="amount"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                            oninput="calculateTotal()"
+                        >
+                    </td>
+
+                    <td class="row-action" style="text-align:center;">
+                        <button type="button" class="remove-btn" onclick="removeRow(this)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="no-print" style="margin-top:12px;">
+        <button type="button" class="add-btn" onclick="addRow()">
+            + ADD PARTICULARS ROW
+        </button>
+    </div>
+
+    <!-- TOTAL -->
+    <div class="total-section">
+
+        <div class="total-box">
+
+            <div class="total-row">
+                <span>Total Amount</span>
+                <strong id="totalAmount">0.00</strong>
+            </div>
+
+            <div class="total-row grand">
+                <span>GRAND TOTAL</span>
+                <strong id="grandTotal">0.00</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- AMOUNT IN WORDS -->
+    <div class="amount-words">
+
+        <label>Amount in Words</label>
+
+        <textarea
+            id="amountWords"
+            placeholder="Enter the total amount in words..."
+        ></textarea>
+
+    </div>
+
+    <!-- ADDITIONAL INFORMATION -->
+    <div class="section-heading">
+        ADDITIONAL INFORMATION
+    </div>
+
+    <div class="field-grid">
+
+        <div class="field full notes">
+            <label>Notes / Remarks</label>
+            <textarea placeholder="Enter additional notes or transaction remarks..."></textarea>
+        </div>
+
+        <div class="field full notes">
+            <label>Terms & Conditions</label>
+            <textarea placeholder="Enter applicable terms and conditions..."></textarea>
+        </div>
+
+    </div>
+
+    <!-- DECLARATION -->
+    <div class="section-heading">
+        ACKNOWLEDGEMENT & APPROVAL
+    </div>
+
+    <p style="line-height:1.7;font-size:11px;color:#46596b;">
+        I hereby acknowledge that the above cash transaction has been
+        accurately recorded and the stated amount has been received or
+        paid as indicated in this voucher.
+    </p>
+
+    <div class="signature-grid">
+
+        <div class="signature-box">
+            <div class="signature-line">
+                <input type="text" placeholder="Enter Name">
+                <small>PREPARED BY</small>
+            </div>
+        </div>
+
+        <div class="signature-box">
+            <div class="signature-line">
+                <input type="text" placeholder="Enter Name">
+                <small>CHECKED BY</small>
+            </div>
+        </div>
+
+        <div class="signature-box">
+            <div class="signature-line">
+                <input type="text" placeholder="Enter Name">
+                <small>APPROVED BY</small>
+            </div>
+        </div>
+
+        <div class="signature-box">
+            <div class="signature-line">
+                <input type="text" placeholder="Enter Name">
+                <small>RECEIVED BY / PAID TO</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="field-grid" style="margin-top:25px;">
+
+        <div class="field">
+            <label>Signature Date</label>
+            <input type="date">
+        </div>
+
+        <div class="field">
+            <label>Voucher Status</label>
+            <select>
+                <option>Approved</option>
+                <option>Pending Approval</option>
+                <option>Rejected</option>
+                <option>Completed</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="footer-note">
+        This voucher is an official accounting record. Please retain it for
+        financial documentation and audit purposes.
+    </div>
+
+    <div class="error-message" id="errorMessage" role="alert"></div>
+
+</div>
+
+<script>
+
+// ======================================
+// LOGO UPLOAD
+// ======================================
+
+function uploadLogo(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/png",
+        "image/jpeg",
+        "image/svg+xml",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please upload a JPG, PNG, SVG or WebP image.");
+        event.target.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        const logoBox = document.getElementById("logoBox");
+
+        logoBox.innerHTML = "";
+
+        const img = document.createElement("img");
+
+        img.src = e.target.result;
+        img.alt = "Company Logo";
+
+        logoBox.appendChild(img);
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+// ======================================
+// ADD PARTICULARS ROW
+// ======================================
+
+function addRow() {
+
+    const tbody = document.getElementById("particularsBody");
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td class="number-cell"></td>
+
+        <td>
+            <input type="text"
+                class="description"
+                placeholder="Enter transaction description">
+        </td>
+
+        <td>
+            <input type="number"
+                class="amount"
+                min="0"
+                step="0.01"
+                value="0"
+                oninput="calculateTotal()">
+        </td>
+
+        <td class="row-action" style="text-align:center;">
+            <button type="button"
+                class="remove-btn"
+                onclick="removeRow(this)">
+                Delete
+            </button>
+        </td>
+    `;
+
+    tbody.appendChild(row);
+
+    updateRowNumbers();
+    calculateTotal();
+
+}
+
+// ======================================
+// REMOVE ROW
+// ======================================
+
+function removeRow(button) {
+
+    const tbody = document.getElementById("particularsBody");
+
+    if (tbody.rows.length <= 1) {
+        alert("At least one transaction row is required.");
+        return;
+    }
+
+    button.closest("tr").remove();
+
+    updateRowNumbers();
+    calculateTotal();
+
+}
+
+// ======================================
+// AUTOMATIC ROW NUMBERING
+// ======================================
+
+function updateRowNumbers() {
+
+    const rows = document.querySelectorAll("#particularsBody tr");
+
+    rows.forEach((row, index) => {
+
+        row.querySelector(".number-cell").textContent = index + 1;
+
+    });
+
+}
+
+// ======================================
+// AUTOMATIC TOTAL CALCULATION
+// ======================================
+
+function calculateTotal() {
+
+    let total = 0;
+
+    document.querySelectorAll(".amount").forEach(input => {
+
+        let amount = parseFloat(input.value);
+
+        if (!Number.isFinite(amount) || amount < 0) {
+            amount = 0;
+        }
+
+        total += amount;
+
+    });
+
+    const formatted = total.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    document.getElementById("totalAmount").textContent = formatted;
+    document.getElementById("grandTotal").textContent = formatted;
+
+}
+
+// ======================================
+// PAYMENT / RECEIPT TYPE
+// ======================================
+
+document.querySelectorAll('input[name="voucherType"]').forEach(radio => {
+
+    radio.addEventListener("change", function() {
+
+        const label = document.getElementById("partyLabel");
+        const partyInput = document.getElementById("partyName");
+
+        if (this.value === "Cash Receipt") {
+
+            label.innerHTML = 'Received From <span class="required">*</span>';
+            partyInput.placeholder = "Enter person / company name";
+
+        } else {
+
+            label.innerHTML = 'Paid To <span class="required">*</span>';
+            partyInput.placeholder = "Enter person / company name";
+
+        }
+
+    });
+
+});
+
+// ======================================
+// FORM VALIDATION
+// ======================================
+
+function validateForm() {
+
+    const requiredFields = [
+        document.getElementById("voucherNumber"),
+        document.getElementById("voucherDate"),
+        document.getElementById("partyName"),
+        document.getElementById("paymentPurpose")
+    ];
+
+    for (const field of requiredFields) {
+
+        if (!field.value.trim()) {
+
+            alert("Please complete all required fields before printing.");
+
+            field.focus();
+
+            return false;
+
+        }
+
+    }
+
+    const amounts = document.querySelectorAll(".amount");
+
+    for (const input of amounts) {
+
+        if (
+            input.value === "" ||
+            !Number.isFinite(Number(input.value)) ||
+            Number(input.value) < 0
+        ) {
+
+            alert("Please enter valid non-negative transaction amounts.");
+
+            input.focus();
+
+            return false;
+
+        }
+
+    }
+
+    const total = [...amounts].reduce((sum, input) => {
+        return sum + Number(input.value);
+    }, 0);
+
+    if (total <= 0) {
+
+        alert("Please enter a transaction amount greater than zero.");
+
+        amounts[0].focus();
+
+        return false;
+
+    }
+
+    const descriptions = document.querySelectorAll(".description");
+
+    if (![...descriptions].some(input => input.value.trim() !== "")) {
+
+        alert("Please enter at least one transaction description.");
+
+        descriptions[0].focus();
+
+        return false;
+
+    }
+
+    const email = document.querySelector('input[type="email"]');
+
+    if (email.value.trim() && !email.checkValidity()) {
+
+        alert("Please enter a valid company email address.");
+
+        email.focus();
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+// ======================================
+// PRINT FORM / SAVE PDF
+// ======================================
+
+function printForm() {
+
+    if (!validateForm()) return;
+
+    calculateTotal();
+
+    window.print();
+
+}
+
+// ======================================
+// PAPER SIZE SETTINGS
+// ======================================
+
+document.getElementById("paperSize").addEventListener("change", function() {
+
+    const size = this.value;
+
+    let style = document.getElementById("dynamicPrintStyle");
+
+    if (!style) {
+
+        style = document.createElement("style");
+
+        style.id = "dynamicPrintStyle";
+
+        document.head.appendChild(style);
+
+    }
+
+    style.textContent = `
+        @page {
+            size: ${size} portrait;
+            margin: 12mm;
+        }
+    `;
+
+});
+
+// ======================================
+// RESET FORM
+// ======================================
+
+function resetForm() {
+
+    const confirmed = confirm(
+        "Are you sure you want to reset the entire Cash Voucher Form? All entered information will be lost."
+    );
+
+    if (!confirmed) return;
+
+    document.querySelectorAll(
+        '.form-container input, .form-container textarea, .form-container select'
+    ).forEach(element => {
+
+        if (element.type === "radio") {
+
+            element.checked = element.value === "Cash Payment";
+
+        } else if (element.type === "file") {
+
+            element.value = "";
+
+        } else {
+
+            element.value = "";
+
+        }
+
+    });
+
+    document.getElementById("paymentPurpose").selectedIndex = 0;
+    document.getElementById("paymentMethod").selectedIndex = 0;
+
+    document.getElementById("partyLabel").innerHTML =
+        'Paid To <span class="required">*</span>';
+
+    document.getElementById("logoBox").innerHTML =
+        '<span>COMPANY<br>LOGO</span>';
+
+    const tbody = document.getElementById("particularsBody");
+
+    tbody.innerHTML = `
+        <tr>
+            <td class="number-cell">1</td>
+            <td>
+                <input type="text"
+                    class="description"
+                    placeholder="Enter transaction description">
+            </td>
+            <td>
+                <input type="number"
+                    class="amount"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    oninput="calculateTotal()">
+            </td>
+            <td class="row-action" style="text-align:center;">
+                <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+                    Delete
+                </button>
+            </td>
+        </tr>
+    `;
+
+    document.getElementById("totalAmount").textContent = "0.00";
+    document.getElementById("grandTotal").textContent = "0.00";
+
+    updateRowNumbers();
+
+    document.getElementById("paperSize").value = "A4";
+
+    const printStyle = document.getElementById("dynamicPrintStyle");
+
+    if (printStyle) {
+        printStyle.remove();
+    }
+
+}
+
+// ======================================
+// INITIALIZE
+// ======================================
+
+calculateTotal();
+
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

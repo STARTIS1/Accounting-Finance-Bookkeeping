@@ -1,0 +1,1869 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purchase Requisition Form</title>
+
+<style>
+:root {
+    --navy: #183153;
+    --blue: #275b94;
+    --light-blue: #edf4fb;
+    --border: #d6dde6;
+    --text: #283444;
+    --muted: #687789;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #edf1f5;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 1050px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.form-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #dce3ea;
+    box-shadow: 0 4px 18px rgba(20, 40, 70, 0.08);
+}
+
+.toolbar {
+    max-width: 1050px;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    border: none;
+    border-radius: 4px;
+    padding: 10px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.print-btn {
+    background: var(--navy);
+    color: #fff;
+}
+
+.reset-btn {
+    background: #eef1f5;
+    color: #35465b;
+    border: 1px solid #d5dce4;
+}
+
+.add-btn {
+    background: #e9f2fc;
+    color: #204f83;
+    border: 1px solid #c7d9ed;
+}
+
+.remove-btn {
+    background: #fff0f0;
+    color: #a02b2b;
+    border: 1px solid #f0d0d0;
+    padding: 5px 8px;
+}
+
+.paper-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.paper-control select {
+    width: auto;
+    padding: 7px;
+}
+
+.company-header {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid var(--navy);
+    align-items: start;
+}
+
+.logo-area {
+    min-height: 145px;
+    border: 1px dashed #bdc9d7;
+    border-radius: 5px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.logo-area img {
+    max-width: 100%;
+    max-height: 100px;
+    object-fit: contain;
+    display: none;
+}
+
+.logo-placeholder {
+    color: #8492a3;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.logo-upload {
+    margin-top: 12px;
+    font-size: 11px;
+}
+
+.company-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px 14px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #425168;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid #cfd8e2;
+    border-radius: 3px;
+    padding: 8px 9px;
+    background: #fff;
+    color: #263445;
+    font-family: inherit;
+    font-size: 12px;
+    min-width: 0;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #5889bd;
+    box-shadow: 0 0 0 2px rgba(75, 135, 195, 0.12);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 65px;
+}
+
+.document-title {
+    text-align: center;
+    padding: 23px 0 18px;
+}
+
+.document-title h1 {
+    color: var(--navy);
+    font-size: 24px;
+    letter-spacing: 1.3px;
+    margin: 0 0 7px;
+}
+
+.document-title p {
+    color: #687789;
+    font-size: 11px;
+    margin: 0;
+}
+
+.section {
+    margin-top: 22px;
+}
+
+.section-heading {
+    background: var(--light-blue);
+    border-left: 4px solid var(--blue);
+    padding: 9px 12px;
+    margin: 0 0 13px;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 18px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px 15px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.priority-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 6px 0;
+}
+
+.priority-options label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 400;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.items-table th {
+    background: #f0f4f8;
+    color: #334b67;
+    border: 1px solid #cfd8e2;
+    padding: 9px 6px;
+    font-size: 10px;
+    text-align: center;
+}
+
+.items-table td {
+    border: 1px solid #d5dde6;
+    padding: 5px;
+    vertical-align: middle;
+}
+
+.items-table input,
+.items-table select {
+    border: 1px solid #e0e5eb;
+    padding: 6px;
+    font-size: 11px;
+    min-width: 55px;
+}
+
+.items-table .description-input {
+    min-width: 170px;
+}
+
+.items-table .line-total {
+    font-weight: 700;
+    background: #f8fafc;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.items-table .row-number {
+    text-align: center;
+    color: #607084;
+    width: 35px;
+}
+
+.totals-area {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+.totals-table {
+    width: 340px;
+    border-collapse: collapse;
+}
+
+.totals-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e1e6ec;
+}
+
+.totals-table td:last-child {
+    text-align: right;
+    font-weight: 700;
+}
+
+.totals-table .grand-total {
+    background: var(--navy);
+    color: #fff;
+    font-size: 14px;
+}
+
+.totals-table input {
+    max-width: 100px;
+    text-align: right;
+}
+
+.currency-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.currency-field input {
+    text-align: right;
+}
+
+.inline-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.inline-checks label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 400;
+}
+
+.notice {
+    background: #f8fafc;
+    border: 1px solid #dce3eb;
+    padding: 11px;
+    color: #59697c;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.signature-box {
+    border: 1px solid #d5dde6;
+    padding: 12px;
+    min-height: 110px;
+}
+
+.signature-box h4 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 12px;
+}
+
+.signature-box .field {
+    margin-bottom: 8px;
+}
+
+.footer-note {
+    text-align: center;
+    border-top: 1px solid #e0e5eb;
+    padding-top: 12px;
+    margin-top: 25px;
+    color: #7b8796;
+    font-size: 10px;
+}
+
+.error-field {
+    border-color: #c73636 !important;
+    background: #fff8f8 !important;
+}
+
+.validation-message {
+    display: none;
+    color: #b52a2a;
+    font-size: 12px;
+    margin: 10px 0;
+    padding: 10px;
+    background: #fff2f2;
+    border: 1px solid #f1caca;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 10px;
+    }
+
+    .form-container {
+        padding: 16px;
+    }
+
+    .company-header {
+        grid-template-columns: 1fr;
+    }
+
+    .logo-area {
+        min-height: 120px;
+    }
+
+    .company-fields,
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .signature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .document-title h1 {
+        font-size: 20px;
+    }
+
+    .toolbar {
+        justify-content: center;
+    }
+
+    .totals-table {
+        width: 100%;
+    }
+}
+
+/* PRINT SETTINGS */
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+body.paper-letter @page {
+    size: Letter portrait;
+    margin: 0.5in;
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 10pt;
+        color: #000;
+    }
+
+    .no-print,
+    .toolbar,
+    .logo-upload,
+    .row-actions,
+    .add-row-area {
+        display: none !important;
+    }
+
+    .form-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .company-header {
+        grid-template-columns: 150px 1fr;
+        gap: 15px;
+    }
+
+    .logo-area {
+        min-height: 100px;
+        border: none;
+        padding: 0;
+    }
+
+    .logo-area img {
+        display: block !important;
+        max-width: 140px;
+        max-height: 90px;
+        object-fit: contain;
+    }
+
+    .logo-placeholder {
+        display: none !important;
+    }
+
+    input,
+    select,
+    textarea {
+        color: #000 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-bottom: 1px solid #bbb !important;
+        border-radius: 0 !important;
+        padding: 4px 2px !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        font-size: 9pt !important;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        appearance: auto !important;
+        -webkit-appearance: auto !important;
+        border: initial !important;
+    }
+
+    textarea {
+        border: 1px solid #bbb !important;
+        min-height: 45px;
+    }
+
+    .section-heading {
+        background: #edf2f7 !important;
+        color: #000 !important;
+        border-left: 3px solid #334b67 !important;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .table-wrap {
+        overflow: visible !important;
+    }
+
+    .items-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed;
+        font-size: 8pt;
+    }
+
+    .items-table th,
+    .items-table td {
+        border: 1px solid #777 !important;
+        padding: 4px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .items-table th {
+        background: #edf2f7 !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .items-table input,
+    .items-table select {
+        min-width: 0 !important;
+        width: 100% !important;
+        font-size: 8pt !important;
+        padding: 2px !important;
+    }
+
+    .items-table .description-input {
+        min-width: 0 !important;
+    }
+
+    tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    .signature-grid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .signature-box {
+        border: 1px solid #888 !important;
+        min-height: 100px;
+    }
+
+    .totals-table {
+        width: 290px;
+    }
+
+    .totals-table td {
+        border-bottom: 1px solid #aaa !important;
+    }
+
+    .totals-table .grand-total {
+        background: #e8edf3 !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .footer-note {
+        color: #555 !important;
+    }
+
+    button {
+        display: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="toolbar no-print">
+    <div class="paper-control">
+        <label for="paperSize">Paper Size:</label>
+        <select id="paperSize">
+            <option value="A4">A4</option>
+            <option value="Letter">US Letter</option>
+        </select>
+    </div>
+
+    <button class="print-btn" type="button" onclick="printForm()">
+        PRINT FORM / SAVE PDF
+    </button>
+
+    <button class="reset-btn" type="button" onclick="resetForm()">
+        RESET FORM
+    </button>
+</div>
+
+<div class="form-container" id="purchaseForm">
+
+<!-- COMPANY HEADER -->
+
+<div class="company-header">
+
+    <div class="logo-area">
+        <div class="logo-placeholder" id="logoPlaceholder">
+            COMPANY LOGO
+        </div>
+
+        <img id="logoPreview" alt="Company Logo">
+
+        <div class="logo-upload no-print">
+            <label for="logoInput">Upload Company Logo</label>
+            <input type="file"
+                   id="logoInput"
+                   accept="image/png,image/jpeg,image/svg+xml,image/webp">
+        </div>
+    </div>
+
+    <div class="company-fields">
+
+        <div class="field full">
+            <label>Company Name</label>
+            <input type="text" name="companyName"
+                   placeholder="Enter company name">
+        </div>
+
+        <div class="field full">
+            <label>Business Address</label>
+            <input type="text" name="companyAddress"
+                   placeholder="Street, City, State, ZIP">
+        </div>
+
+        <div class="field">
+            <label>Phone Number</label>
+            <input type="tel" name="companyPhone"
+                   placeholder="Phone number">
+        </div>
+
+        <div class="field">
+            <label>Email Address</label>
+            <input type="email" name="companyEmail"
+                   placeholder="Email address">
+        </div>
+
+        <div class="field">
+            <label>Website</label>
+            <input type="text" name="companyWebsite"
+                   placeholder="www.company.com">
+        </div>
+
+        <div class="field">
+            <label>Business Registration Number</label>
+            <input type="text" name="companyRegistration"
+                   placeholder="Registration number">
+        </div>
+
+    </div>
+</div>
+
+<!-- DOCUMENT TITLE -->
+
+<div class="document-title">
+    <h1>PURCHASE REQUISITION</h1>
+    <p>Internal Request for Goods, Materials, Equipment or Services</p>
+</div>
+
+<div class="validation-message" id="validationMessage">
+    Please complete all required fields and correct any invalid entries.
+</div>
+
+<!-- SECTION 1 -->
+
+<div class="section">
+
+    <h2 class="section-heading">1. Requisition Information</h2>
+
+    <div class="grid-3">
+
+        <div class="field">
+            <label>Requisition Number *</label>
+            <input type="text" name="requisitionNumber"
+                   placeholder="PR-0001" required>
+        </div>
+
+        <div class="field">
+            <label>Request Date *</label>
+            <input type="date" name="requestDate" required>
+        </div>
+
+        <div class="field">
+            <label>Required Delivery Date *</label>
+            <input type="date" name="requiredDate" required>
+        </div>
+
+        <div class="field">
+            <label>Priority *</label>
+            <select name="priority" required>
+                <option value="">Select priority</option>
+                <option>Low</option>
+                <option>Normal</option>
+                <option>High</option>
+                <option>Urgent</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Purchase Type *</label>
+            <select name="purchaseType" required>
+                <option value="">Select purchase type</option>
+                <option>Goods / Materials</option>
+                <option>Office Supplies</option>
+                <option>Equipment / Machinery</option>
+                <option>IT / Technology</option>
+                <option>Services</option>
+                <option>Maintenance / Repairs</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Request Status</label>
+            <select name="requestStatus">
+                <option>Draft</option>
+                <option>Pending Approval</option>
+                <option>Approved</option>
+                <option>Rejected</option>
+                <option>On Hold</option>
+                <option>Purchased</option>
+                <option>Completed</option>
+            </select>
+        </div>
+
+    </div>
+</div>
+
+<!-- SECTION 2 -->
+
+<div class="section">
+
+    <h2 class="section-heading">2. Requester Information</h2>
+
+    <div class="grid-3">
+
+        <div class="field">
+            <label>Requester Name *</label>
+            <input type="text" name="requesterName"
+                   placeholder="Full name" required>
+        </div>
+
+        <div class="field">
+            <label>Department *</label>
+            <input type="text" name="department"
+                   placeholder="Department name" required>
+        </div>
+
+        <div class="field">
+            <label>Job Title</label>
+            <input type="text" name="jobTitle"
+                   placeholder="Job title">
+        </div>
+
+        <div class="field">
+            <label>Employee ID</label>
+            <input type="text" name="employeeId"
+                   placeholder="Employee ID">
+        </div>
+
+        <div class="field">
+            <label>Contact Number</label>
+            <input type="tel" name="requesterPhone"
+                   placeholder="Phone number">
+        </div>
+
+        <div class="field">
+            <label>Email Address</label>
+            <input type="email" name="requesterEmail"
+                   placeholder="Email address">
+        </div>
+
+    </div>
+</div>
+
+<!-- SECTION 3 -->
+
+<div class="section">
+
+    <h2 class="section-heading">3. Supplier / Vendor Information</h2>
+
+    <div class="grid-3">
+
+        <div class="field">
+            <label>Preferred Supplier / Vendor</label>
+            <input type="text" name="supplierName"
+                   placeholder="Supplier or vendor name">
+        </div>
+
+        <div class="field">
+            <label>Supplier Contact Person</label>
+            <input type="text" name="supplierContact"
+                   placeholder="Contact person">
+        </div>
+
+        <div class="field">
+            <label>Supplier Phone</label>
+            <input type="tel" name="supplierPhone"
+                   placeholder="Phone number">
+        </div>
+
+        <div class="field">
+            <label>Supplier Email</label>
+            <input type="email" name="supplierEmail"
+                   placeholder="Email address">
+        </div>
+
+        <div class="field">
+            <label>Supplier Quotation Number</label>
+            <input type="text" name="quotationNumber"
+                   placeholder="Quote / reference number">
+        </div>
+
+        <div class="field">
+            <label>Quotation Date</label>
+            <input type="date" name="quotationDate">
+        </div>
+
+    </div>
+</div>
+
+<!-- SECTION 4 -->
+
+<div class="section">
+
+    <h2 class="section-heading">4. Purchase Items / Services</h2>
+
+    <div class="table-wrap">
+
+        <table class="items-table" id="itemsTable">
+
+            <thead>
+                <tr>
+                    <th style="width:35px">#</th>
+                    <th style="width:30%">Item / Service Description *</th>
+                    <th style="width:12%">Quantity *</th>
+                    <th style="width:12%">Unit</th>
+                    <th style="width:17%">Unit Price *</th>
+                    <th style="width:17%">Line Total</th>
+                    <th class="row-actions no-print" style="width:45px">Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="itemsBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="add-row-area no-print" style="margin-top:10px">
+        <button type="button" class="add-btn" onclick="addRow()">
+            + ADD ITEM
+        </button>
+    </div>
+
+    <!-- TOTALS -->
+
+    <div class="totals-area">
+
+        <table class="totals-table">
+
+            <tr>
+                <td>Subtotal</td>
+                <td id="subtotalDisplay">0.00</td>
+            </tr>
+
+            <tr>
+                <td>
+                    Discount (%)
+                    <input type="number"
+                           id="discountPercent"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           value="0">
+                </td>
+                <td id="discountDisplay">0.00</td>
+            </tr>
+
+            <tr>
+                <td>
+                    Tax / VAT (%)
+                    <input type="number"
+                           id="taxPercent"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           value="0">
+                </td>
+                <td id="taxDisplay">0.00</td>
+            </tr>
+
+            <tr>
+                <td>
+                    Shipping / Additional Charges
+                </td>
+                <td>
+                    <input type="number"
+                           id="shippingAmount"
+                           min="0"
+                           step="0.01"
+                           value="0">
+                </td>
+            </tr>
+
+            <tr class="grand-total">
+                <td>GRAND TOTAL</td>
+                <td id="grandTotalDisplay">0.00</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- SECTION 5 -->
+
+<div class="section">
+
+    <h2 class="section-heading">5. Budget & Financial Information</h2>
+
+    <div class="grid-3">
+
+        <div class="field">
+            <label>Budget Allocation</label>
+            <input type="number" name="budgetAllocation"
+                   min="0" step="0.01"
+                   placeholder="0.00">
+        </div>
+
+        <div class="field">
+            <label>Budget Code / Cost Center</label>
+            <input type="text" name="budgetCode"
+                   placeholder="Budget code">
+        </div>
+
+        <div class="field">
+            <label>Currency</label>
+            <select name="currency">
+                <option>USD - US Dollar</option>
+                <option>EUR - Euro</option>
+                <option>GBP - British Pound</option>
+                <option>PKR - Pakistani Rupee</option>
+                <option>AED - UAE Dirham</option>
+                <option>SAR - Saudi Riyal</option>
+                <option>CAD - Canadian Dollar</option>
+                <option>AUD - Australian Dollar</option>
+                <option>INR - Indian Rupee</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Estimated Total Cost</label>
+            <input type="text" id="estimatedTotal" readonly>
+        </div>
+
+        <div class="field">
+            <label>Available Budget</label>
+            <input type="number" name="availableBudget"
+                   min="0" step="0.01"
+                   placeholder="0.00">
+        </div>
+
+        <div class="field">
+            <label>Budget Availability</label>
+            <select name="budgetAvailability">
+                <option value="">Select status</option>
+                <option>Available</option>
+                <option>Insufficient</option>
+                <option>Pending Budget Review</option>
+                <option>Not Applicable</option>
+            </select>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SECTION 6 -->
+
+<div class="section">
+
+    <h2 class="section-heading">6. Business Justification & Specifications</h2>
+
+    <div class="field">
+        <label>Purpose / Business Justification *</label>
+        <textarea name="businessJustification"
+                  required
+                  placeholder="Explain why this purchase is required and how it supports business operations."></textarea>
+    </div>
+
+    <div class="field" style="margin-top:13px">
+        <label>Specifications / Requirements</label>
+        <textarea name="specifications"
+                  placeholder="Describe required specifications, quality, brand, model, size or other requirements."></textarea>
+    </div>
+
+    <div class="field" style="margin-top:13px">
+        <label>Additional Notes / Instructions</label>
+        <textarea name="additionalNotes"
+                  placeholder="Additional purchasing instructions, delivery arrangements or comments."></textarea>
+    </div>
+
+</div>
+
+<!-- SECTION 7 -->
+
+<div class="section">
+
+    <h2 class="section-heading">7. Delivery Information</h2>
+
+    <div class="grid-2">
+
+        <div class="field">
+            <label>Delivery Location</label>
+            <input type="text" name="deliveryLocation"
+                   placeholder="Office, warehouse or site location">
+        </div>
+
+        <div class="field">
+            <label>Requested Delivery Contact</label>
+            <input type="text" name="deliveryContact"
+                   placeholder="Contact person">
+        </div>
+
+        <div class="field">
+            <label>Delivery Instructions</label>
+            <input type="text" name="deliveryInstructions"
+                   placeholder="Delivery details">
+        </div>
+
+        <div class="field">
+            <label>Required Delivery Time</label>
+            <input type="text" name="deliveryTime"
+                   placeholder="e.g. During business hours">
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SECTION 8 -->
+
+<div class="section">
+
+    <h2 class="section-heading">8. Purchasing & Approval</h2>
+
+    <div class="grid-3">
+
+        <div class="field">
+            <label>Purchasing Officer</label>
+            <input type="text" name="purchasingOfficer"
+                   placeholder="Purchasing officer">
+        </div>
+
+        <div class="field">
+            <label>Purchase Order Number</label>
+            <input type="text" name="purchaseOrderNumber"
+                   placeholder="PO number">
+        </div>
+
+        <div class="field">
+            <label>Approval Status</label>
+            <select name="approvalStatus">
+                <option>Pending</option>
+                <option>Approved</option>
+                <option>Rejected</option>
+                <option>Returned for Revision</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="signature-grid">
+
+        <div class="signature-box">
+            <h4>Requested By</h4>
+
+            <div class="field">
+                <label>Name</label>
+                <input type="text" name="requestedByName">
+            </div>
+
+            <div class="field">
+                <label>Signature</label>
+                <input type="text" name="requestedBySignature"
+                       placeholder="Signature">
+            </div>
+
+            <div class="field">
+                <label>Date</label>
+                <input type="date" name="requestedByDate">
+            </div>
+        </div>
+
+        <div class="signature-box">
+            <h4>Department Manager</h4>
+
+            <div class="field">
+                <label>Name</label>
+                <input type="text" name="managerName">
+            </div>
+
+            <div class="field">
+                <label>Signature / Approval</label>
+                <input type="text" name="managerSignature"
+                       placeholder="Signature">
+            </div>
+
+            <div class="field">
+                <label>Date</label>
+                <input type="date" name="managerDate">
+            </div>
+        </div>
+
+        <div class="signature-box">
+            <h4>Finance / Authorized Approver</h4>
+
+            <div class="field">
+                <label>Name</label>
+                <input type="text" name="financeApproverName">
+            </div>
+
+            <div class="field">
+                <label>Signature / Approval</label>
+                <input type="text" name="financeSignature"
+                       placeholder="Signature">
+            </div>
+
+            <div class="field">
+                <label>Date</label>
+                <input type="date" name="financeApprovalDate">
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SECTION 9 -->
+
+<div class="section">
+
+    <h2 class="section-heading">9. Purchasing Department Use Only</h2>
+
+    <div class="grid-3">
+
+        <div class="field">
+            <label>Purchase Order Issued</label>
+            <select name="poIssued">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Order Date</label>
+            <input type="date" name="orderDate">
+        </div>
+
+        <div class="field">
+            <label>Expected Delivery Date</label>
+            <input type="date" name="expectedDeliveryDate">
+        </div>
+
+        <div class="field">
+            <label>Goods / Services Received</label>
+            <select name="goodsReceived">
+                <option value="">Select</option>
+                <option>Yes - Complete</option>
+                <option>Partially Received</option>
+                <option>No</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Receiving Reference</label>
+            <input type="text" name="receivingReference"
+                   placeholder="GRN / receiving number">
+        </div>
+
+        <div class="field">
+            <label>Purchasing Department Date</label>
+            <input type="date" name="purchasingDate">
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SECTION 10 -->
+
+<div class="section">
+
+    <h2 class="section-heading">10. Terms & Declaration</h2>
+
+    <div class="notice">
+        <p>
+            This purchase requisition is an internal request for authorization
+            to purchase goods or services. Submission of this requisition
+            does not constitute a purchase order or guarantee that the purchase
+            will be approved.
+        </p>
+
+        <p>
+            The requester confirms that the items or services listed are
+            necessary for business purposes, that the information provided is
+            accurate, and that the purchase is subject to the organization's
+            purchasing policies, budget availability and approval procedures.
+        </p>
+
+        <div class="inline-checks">
+            <label>
+                <input type="checkbox" name="declarationAccepted" required>
+                I confirm that the information provided is accurate.
+            </label>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer-note">
+    Purchase Requisition Form | Internal Purchasing & Approval Document
+</div>
+
+</div>
+
+<script>
+
+/* ===============================
+   LOGO UPLOAD & PREVIEW
+================================ */
+
+const logoInput = document.getElementById("logoInput");
+const logoPreview = document.getElementById("logoPreview");
+const logoPlaceholder = document.getElementById("logoPlaceholder");
+
+logoInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/svg+xml",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please upload a JPG, PNG, SVG or WebP image.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+        logoPreview.src = event.target.result;
+        logoPreview.style.display = "block";
+        logoPlaceholder.style.display = "none";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+/* ===============================
+   PURCHASE ITEM TABLE
+================================ */
+
+const itemsBody = document.getElementById("itemsBody");
+
+function addRow() {
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td class="row-number"></td>
+
+        <td>
+            <input type="text"
+                   class="description-input item-description"
+                   placeholder="Item / service description"
+                   required>
+        </td>
+
+        <td>
+            <input type="number"
+                   class="item-quantity"
+                   min="0.01"
+                   step="0.01"
+                   value="1"
+                   required>
+        </td>
+
+        <td>
+            <select class="item-unit">
+                <option>Piece</option>
+                <option>Unit</option>
+                <option>Box</option>
+                <option>Pack</option>
+                <option>Set</option>
+                <option>Kg</option>
+                <option>Gram</option>
+                <option>Liter</option>
+                <option>Meter</option>
+                <option>Foot</option>
+                <option>Hour</option>
+                <option>Day</option>
+                <option>Month</option>
+                <option>Service</option>
+                <option>Other</option>
+            </select>
+        </td>
+
+        <td>
+            <input type="number"
+                   class="item-price"
+                   min="0"
+                   step="0.01"
+                   value="0"
+                   required>
+        </td>
+
+        <td class="line-total">
+            0.00
+        </td>
+
+        <td class="row-actions no-print">
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+                X
+            </button>
+        </td>
+    `;
+
+    itemsBody.appendChild(row);
+
+    row.querySelectorAll("input, select").forEach(function (element) {
+        element.addEventListener("input", calculateTotals);
+        element.addEventListener("change", calculateTotals);
+    });
+
+    updateRowNumbers();
+    calculateTotals();
+}
+
+function removeRow(button) {
+
+    const rows = itemsBody.querySelectorAll("tr");
+
+    if (rows.length <= 1) {
+        alert("At least one purchase item row is required.");
+        return;
+    }
+
+    button.closest("tr").remove();
+
+    updateRowNumbers();
+    calculateTotals();
+}
+
+function updateRowNumbers() {
+
+    const rows = itemsBody.querySelectorAll("tr");
+
+    rows.forEach(function (row, index) {
+        row.querySelector(".row-number").textContent = index + 1;
+    });
+}
+
+/* ===============================
+   AUTOMATIC CALCULATIONS
+================================ */
+
+const discountPercent = document.getElementById("discountPercent");
+const taxPercent = document.getElementById("taxPercent");
+const shippingAmount = document.getElementById("shippingAmount");
+
+discountPercent.addEventListener("input", calculateTotals);
+taxPercent.addEventListener("input", calculateTotals);
+shippingAmount.addEventListener("input", calculateTotals);
+
+function safeNumber(value) {
+
+    const number = parseFloat(value);
+
+    if (!Number.isFinite(number) || number < 0) {
+        return 0;
+    }
+
+    return number;
+}
+
+function formatMoney(value) {
+
+    return Number(value).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function calculateTotals() {
+
+    let subtotal = 0;
+
+    const rows = itemsBody.querySelectorAll("tr");
+
+    rows.forEach(function (row) {
+
+        const quantity = safeNumber(
+            row.querySelector(".item-quantity").value
+        );
+
+        const price = safeNumber(
+            row.querySelector(".item-price").value
+        );
+
+        const lineTotal = quantity * price;
+
+        row.querySelector(".line-total").textContent =
+            formatMoney(lineTotal);
+
+        subtotal += lineTotal;
+    });
+
+    let discountRate = safeNumber(discountPercent.value);
+    let taxRate = safeNumber(taxPercent.value);
+    let shipping = safeNumber(shippingAmount.value);
+
+    // Prevent percentages from exceeding 100%
+    discountRate = Math.min(discountRate, 100);
+    taxRate = Math.min(taxRate, 100);
+
+    discountPercent.value = discountRate;
+    taxPercent.value = taxRate;
+
+    const discountAmount = subtotal * (discountRate / 100);
+
+    const taxableAmount = Math.max(0, subtotal - discountAmount);
+
+    const taxAmount = taxableAmount * (taxRate / 100);
+
+    const grandTotal = taxableAmount + taxAmount + shipping;
+
+    document.getElementById("subtotalDisplay").textContent =
+        formatMoney(subtotal);
+
+    document.getElementById("discountDisplay").textContent =
+        formatMoney(discountAmount);
+
+    document.getElementById("taxDisplay").textContent =
+        formatMoney(taxAmount);
+
+    document.getElementById("grandTotalDisplay").textContent =
+        formatMoney(grandTotal);
+
+    document.getElementById("estimatedTotal").value =
+        formatMoney(grandTotal);
+}
+
+/* ===============================
+   FORM VALIDATION
+================================ */
+
+function validateForm() {
+
+    const form = document.getElementById("purchaseForm");
+
+    const requiredFields = form.querySelectorAll("[required]");
+
+    let isValid = true;
+    let firstInvalid = null;
+
+    requiredFields.forEach(function (field) {
+
+        field.classList.remove("error-field");
+
+        let fieldValid = true;
+
+        if (field.type === "checkbox") {
+            fieldValid = field.checked;
+        } else {
+            fieldValid = field.value.trim() !== "";
+        }
+
+        if (!fieldValid) {
+
+            field.classList.add("error-field");
+            isValid = false;
+
+            if (!firstInvalid) {
+                firstInvalid = field;
+            }
+        }
+    });
+
+    // Validate item descriptions and numeric values
+    const rows = itemsBody.querySelectorAll("tr");
+
+    rows.forEach(function (row) {
+
+        const description = row.querySelector(".item-description");
+        const quantity = row.querySelector(".item-quantity");
+        const price = row.querySelector(".item-price");
+
+        if (!description.value.trim()) {
+            description.classList.add("error-field");
+            isValid = false;
+            if (!firstInvalid) firstInvalid = description;
+        }
+
+        if (safeNumber(quantity.value) <= 0) {
+            quantity.classList.add("error-field");
+            isValid = false;
+            if (!firstInvalid) firstInvalid = quantity;
+        }
+
+        if (price.value === "" || safeNumber(price.value) < 0) {
+            price.classList.add("error-field");
+            isValid = false;
+            if (!firstInvalid) firstInvalid = price;
+        }
+    });
+
+    // Validate required dates
+    const requestDate = document.querySelector('[name="requestDate"]');
+    const requiredDate = document.querySelector('[name="requiredDate"]');
+
+    if (requestDate.value && requiredDate.value &&
+        requiredDate.value < requestDate.value) {
+
+        requiredDate.classList.add("error-field");
+        isValid = false;
+        firstInvalid = requiredDate;
+
+        alert("Required delivery date cannot be earlier than request date.");
+    }
+
+    const message = document.getElementById("validationMessage");
+
+    if (!isValid) {
+        message.style.display = "block";
+
+        if (firstInvalid) {
+            firstInvalid.focus();
+            firstInvalid.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
+    } else {
+        message.style.display = "none";
+    }
+
+    return isValid;
+}
+
+/* ===============================
+   PRINT FORM / SAVE PDF
+================================ */
+
+function printForm() {
+
+    if (!validateForm()) {
+        return;
+    }
+
+    window.print();
+}
+
+/* ===============================
+   A4 / LETTER PAPER SIZE
+================================ */
+
+document.getElementById("paperSize").addEventListener("change", function () {
+
+    document.body.classList.remove("paper-letter");
+
+    if (this.value === "Letter") {
+        document.body.classList.add("paper-letter");
+    }
+});
+
+/* ===============================
+   RESET FORM
+================================ */
+
+function resetForm() {
+
+    const confirmReset = confirm(
+        "Are you sure you want to reset the entire Purchase Requisition Form? All entered information will be cleared."
+    );
+
+    if (!confirmReset) return;
+
+    const form = document.getElementById("purchaseForm");
+
+    form.querySelectorAll("input, textarea, select").forEach(function (field) {
+
+        if (field.type === "file" ||
+            field.type === "checkbox" ||
+            field.type === "radio") {
+
+            field.checked = false;
+            field.value = "";
+
+        } else if (field.type === "number") {
+
+            field.value = field.defaultValue || "0";
+
+        } else {
+
+            field.value = field.defaultValue || "";
+        }
+
+        field.classList.remove("error-field");
+    });
+
+    logoPreview.src = "";
+    logoPreview.style.display = "none";
+    logoPlaceholder.style.display = "block";
+    logoInput.value = "";
+
+    itemsBody.innerHTML = "";
+
+    addRow();
+
+    document.getElementById("validationMessage").style.display = "none";
+
+    calculateTotals();
+}
+
+/* ===============================
+   INITIALIZE FORM
+================================ */
+
+// Automatically set today's date
+const today = new Date();
+const todayString =
+    today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+document.querySelector('[name="requestDate"]').value = todayString;
+
+// Initialize first purchase item row
+addRow();
+
+calculateTotals();
+
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

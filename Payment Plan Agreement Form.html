@@ -1,0 +1,1673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Plan Agreement Form</title>
+
+<style>
+:root {
+    --navy: #183153;
+    --blue: #245b91;
+    --border: #d6dce5;
+    --light: #f3f6fa;
+    --text: #253246;
+    --muted: #667085;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #eef2f6;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    font-size: 13px;
+}
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 1000px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+.form-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    background: #fff;
+    padding: 35px;
+    border: 1px solid #e1e6ec;
+    box-shadow: 0 3px 14px rgba(0,0,0,.06);
+}
+
+.toolbar {
+    max-width: 1000px;
+    margin: 0 auto 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.print-btn {
+    background: var(--navy);
+    color: #fff;
+}
+
+.reset-btn {
+    background: #e8edf3;
+    color: #26384d;
+}
+
+.add-btn {
+    background: #e8f1fb;
+    color: #1c4e80;
+    border: 1px solid #c7d8eb;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.remove-btn {
+    background: #fbeaea;
+    color: #a32d2d;
+    padding: 5px 9px;
+    font-size: 11px;
+}
+
+button:hover {
+    opacity: .88;
+}
+
+.document-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 25px;
+    padding-bottom: 22px;
+    border-bottom: 2px solid var(--navy);
+}
+
+.logo-area {
+    width: 170px;
+    min-width: 140px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.logo-area img {
+    display: block;
+    max-width: 160px;
+    max-height: 100px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.logo-placeholder {
+    width: 145px;
+    height: 85px;
+    border: 1px dashed #aab5c3;
+    background: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #7b8797;
+    text-align: center;
+    font-size: 12px;
+}
+
+.company-info {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.field label {
+    color: #536174;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    color: #202b3b;
+    background: #fff;
+    border: 1px solid #cfd7e2;
+    border-radius: 4px;
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    font-size: 12px;
+}
+
+input,
+select {
+    height: 34px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #5282b5;
+    box-shadow: 0 0 0 2px rgba(36,91,145,.10);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    height: auto;
+    accent-color: var(--blue);
+}
+
+.document-title {
+    text-align: center;
+    margin: 26px 0;
+}
+
+.document-title h1 {
+    color: var(--navy);
+    margin: 0 0 7px;
+    font-size: 25px;
+    letter-spacing: .4px;
+}
+
+.document-title p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.section {
+    margin-top: 22px;
+}
+
+.section-heading {
+    background: var(--light);
+    color: var(--navy);
+    border-left: 4px solid var(--blue);
+    padding: 9px 12px;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 16px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px 16px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.inline-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+}
+
+.inline-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+}
+
+th,
+td {
+    border: 1px solid var(--border);
+    padding: 7px;
+    vertical-align: middle;
+}
+
+th {
+    background: #f2f5f9;
+    color: #33445c;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+}
+
+td input,
+td select {
+    border: 1px solid #d9dfe7;
+    border-radius: 3px;
+    width: 100%;
+    min-width: 0;
+    padding: 6px;
+    font-size: 12px;
+    height: 32px;
+}
+
+td input[type="number"] {
+    text-align: right;
+}
+
+.table-actions {
+    margin-top: 10px;
+}
+
+.totals-box {
+    max-width: 420px;
+    margin: 14px 0 0 auto;
+    border: 1px solid var(--border);
+    padding: 12px;
+    background: #fafbfd;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 7px 0;
+    border-bottom: 1px solid #e6eaf0;
+}
+
+.total-row:last-child {
+    border-bottom: none;
+}
+
+.total-row strong {
+    color: var(--navy);
+}
+
+.total-row input {
+    max-width: 160px;
+    text-align: right;
+    font-weight: 600;
+}
+
+.total-highlight {
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.info-note {
+    padding: 10px;
+    background: #f6f9fc;
+    border: 1px solid #e2e9f1;
+    border-radius: 4px;
+    color: #526175;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    margin-top: 20px;
+}
+
+.signature-box {
+    margin-top: 18px;
+}
+
+.signature-line {
+    border-bottom: 1px solid #374151;
+    height: 55px;
+    margin-bottom: 8px;
+}
+
+.signature-label {
+    font-size: 11px;
+    color: #536174;
+}
+
+.small-note {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.error-message {
+    color: #b42318;
+    font-size: 12px;
+    display: none;
+    margin-top: 8px;
+}
+
+.invalid {
+    border-color: #c62828 !important;
+    background: #fff7f7 !important;
+}
+
+.footer-note {
+    border-top: 1px solid #dce2e9;
+    padding-top: 12px;
+    margin-top: 25px;
+    color: #718096;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+@media(max-width: 700px) {
+    body {
+        padding: 10px;
+    }
+
+    .form-container {
+        padding: 18px;
+    }
+
+    .document-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .company-info {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4,
+    .signature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .document-title h1 {
+        font-size: 21px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .payment-table {
+        min-width: 700px;
+    }
+
+    .totals-box {
+        max-width: 100%;
+    }
+}
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #fff !important;
+        font-size: 10pt;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .document-header {
+        gap: 12px;
+    }
+
+    .logo-area {
+        width: 130px;
+        min-width: 100px;
+    }
+
+    .logo-area img {
+        max-width: 125px;
+        max-height: 85px;
+    }
+
+    input,
+    select,
+    textarea {
+        color: #000 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border: 1px solid #999 !important;
+        font-size: 9pt !important;
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        -webkit-appearance: checkbox;
+        appearance: checkbox;
+        width: 12px;
+        height: 12px;
+    }
+
+    select {
+        background-image: none !important;
+    }
+
+    .section-heading {
+        background: #f1f1f1 !important;
+        color: #000 !important;
+        border-left: 3px solid #333 !important;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #eee !important;
+        color: #000 !important;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    .section,
+    .signature-grid,
+    .totals-box,
+    .info-note {
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .signature-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .footer-note {
+        color: #444 !important;
+    }
+
+    button {
+        display: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="toolbar no-print">
+    <button class="print-btn" type="button" onclick="printForm()">PRINT FORM</button>
+    <button class="reset-btn" type="button" onclick="resetForm()">Reset Form</button>
+</div>
+
+<div class="form-container" id="formContainer">
+
+    <!-- HEADER -->
+    <header class="document-header">
+
+        <div class="logo-area">
+            <div class="logo-placeholder" id="logoPlaceholder">
+                Company Logo
+            </div>
+            <img id="logoPreview" alt="Company Logo" style="display:none;">
+
+            <div class="no-print" style="margin-top:8px;">
+                <input type="file" id="logoUpload"
+                       accept=".jpg,.jpeg,.png,.svg,.webp"
+                       style="display:none;">
+                <button type="button" class="add-btn"
+                        onclick="document.getElementById('logoUpload').click()">
+                    Upload Logo
+                </button>
+                <button type="button" class="remove-btn"
+                        id="removeLogoBtn" style="display:none;"
+                        onclick="removeLogo()">
+                    Remove Logo
+                </button>
+            </div>
+        </div>
+
+        <div class="company-info">
+            <div class="field">
+                <label>Company Name</label>
+                <input type="text" id="companyName" placeholder="Company / Business Name">
+            </div>
+
+            <div class="field">
+                <label>Business Registration Number</label>
+                <input type="text" id="companyRegistration" placeholder="Registration number">
+            </div>
+
+            <div class="field">
+                <label>Business Address</label>
+                <input type="text" id="companyAddress" placeholder="Street, City, State">
+            </div>
+
+            <div class="field">
+                <label>Phone Number</label>
+                <input type="tel" id="companyPhone" placeholder="Phone number">
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" id="companyEmail" placeholder="Email address">
+            </div>
+
+            <div class="field">
+                <label>Website</label>
+                <input type="text" id="companyWebsite" placeholder="www.example.com">
+            </div>
+        </div>
+    </header>
+
+    <!-- TITLE -->
+    <div class="document-title">
+        <h1>PAYMENT PLAN AGREEMENT</h1>
+        <p>Installment Payment Arrangement &amp; Agreement</p>
+    </div>
+
+    <!-- AGREEMENT INFORMATION -->
+    <section class="section">
+        <div class="section-heading">Agreement Information</div>
+
+        <div class="grid-3">
+            <div class="field">
+                <label>Agreement Number *</label>
+                <input type="text" id="agreementNumber" required>
+            </div>
+
+            <div class="field">
+                <label>Agreement Date *</label>
+                <input type="date" id="agreementDate" required>
+            </div>
+
+            <div class="field">
+                <label>Payment Plan Start Date *</label>
+                <input type="date" id="planStartDate" required>
+            </div>
+
+            <div class="field">
+                <label>Payment Plan End Date</label>
+                <input type="date" id="planEndDate">
+            </div>
+
+            <div class="field">
+                <label>Agreement Status</label>
+                <select id="agreementStatus">
+                    <option value="Draft">Draft</option>
+                    <option value="Pending Approval">Pending Approval</option>
+                    <option value="Active">Active</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Currency</label>
+                <select id="currency">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="PKR">PKR - Pakistani Rupee</option>
+                    <option value="AED">AED - UAE Dirham</option>
+                    <option value="SAR">SAR - Saudi Riyal</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER DETAILS -->
+    <section class="section">
+        <div class="section-heading">Customer / Debtor Information</div>
+
+        <div class="grid-2">
+            <div class="field">
+                <label>Customer Full Name *</label>
+                <input type="text" id="customerName" required>
+            </div>
+
+            <div class="field">
+                <label>Customer / Account ID</label>
+                <input type="text" id="customerId">
+            </div>
+
+            <div class="field">
+                <label>Company / Organization</label>
+                <input type="text" id="customerCompany">
+            </div>
+
+            <div class="field">
+                <label>Phone Number *</label>
+                <input type="tel" id="customerPhone" required>
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" id="customerEmail">
+            </div>
+
+            <div class="field">
+                <label>Alternative Contact Number</label>
+                <input type="tel" id="customerAltPhone">
+            </div>
+
+            <div class="field full-width">
+                <label>Billing / Mailing Address</label>
+                <textarea id="customerAddress" rows="2"></textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAYMENT REASON -->
+    <section class="section">
+        <div class="section-heading">Payment / Debt Details</div>
+
+        <div class="grid-2">
+            <div class="field">
+                <label>Invoice / Reference Number</label>
+                <input type="text" id="invoiceReference">
+            </div>
+
+            <div class="field">
+                <label>Original Invoice / Debt Date</label>
+                <input type="date" id="debtDate">
+            </div>
+
+            <div class="field">
+                <label>Payment Plan Reason</label>
+                <select id="planReason">
+                    <option value="">Select Reason</option>
+                    <option>Outstanding Invoice</option>
+                    <option>Goods / Products Purchased</option>
+                    <option>Services Provided</option>
+                    <option>Loan Repayment</option>
+                    <option>Medical Expenses</option>
+                    <option>Rent / Property Charges</option>
+                    <option>Tuition / Education Fees</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Debt / Invoice Description</label>
+                <input type="text" id="debtDescription"
+                       placeholder="Description of amount owed">
+            </div>
+
+            <div class="field">
+                <label>Original Amount *</label>
+                <input type="number" id="originalAmount" min="0" step="0.01" required>
+            </div>
+
+            <div class="field">
+                <label>Additional Charges</label>
+                <input type="number" id="additionalCharges" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="field">
+                <label>Discount / Credit</label>
+                <input type="number" id="discountAmount" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="field">
+                <label>Down Payment / Initial Payment</label>
+                <input type="number" id="downPayment" min="0" step="0.01" value="0">
+            </div>
+        </div>
+
+        <div class="totals-box">
+            <div class="total-row">
+                <span>Original Amount</span>
+                <strong id="originalDisplay">0.00</strong>
+            </div>
+
+            <div class="total-row">
+                <span>Additional Charges</span>
+                <strong id="chargesDisplay">0.00</strong>
+            </div>
+
+            <div class="total-row">
+                <span>Less: Discount / Credit</span>
+                <strong id="discountDisplay">0.00</strong>
+            </div>
+
+            <div class="total-row">
+                <span>Agreement Total</span>
+                <strong id="agreementTotalDisplay">0.00</strong>
+            </div>
+
+            <div class="total-row">
+                <span>Down Payment</span>
+                <strong id="downPaymentDisplay">0.00</strong>
+            </div>
+
+            <div class="total-row total-highlight">
+                <span>Remaining Balance</span>
+                <strong id="remainingBalanceDisplay">0.00</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAYMENT TERMS -->
+    <section class="section">
+        <div class="section-heading">Payment Terms</div>
+
+        <div class="grid-3">
+            <div class="field">
+                <label>Payment Frequency *</label>
+                <select id="paymentFrequency" required>
+                    <option value="">Select Frequency</option>
+                    <option>Weekly</option>
+                    <option>Biweekly</option>
+                    <option>Monthly</option>
+                    <option>Quarterly</option>
+                    <option>Custom</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Number of Installments</label>
+                <input type="number" id="installmentCount" min="1" step="1">
+            </div>
+
+            <div class="field">
+                <label>Preferred Payment Day</label>
+                <select id="paymentDay">
+                    <option value="">Select Day</option>
+                    <option>1st of the month</option>
+                    <option>5th of the month</option>
+                    <option>10th of the month</option>
+                    <option>15th of the month</option>
+                    <option>20th of the month</option>
+                    <option>25th of the month</option>
+                    <option>Last day of the month</option>
+                    <option>As scheduled below</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Payment Method</label>
+                <select id="paymentMethod">
+                    <option value="">Select Method</option>
+                    <option>Cash</option>
+                    <option>Bank Transfer</option>
+                    <option>Credit Card</option>
+                    <option>Debit Card</option>
+                    <option>Cheque</option>
+                    <option>Online Payment</option>
+                    <option>Mobile Wallet</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Late Payment Fee</label>
+                <input type="number" id="lateFee" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="field">
+                <label>Grace Period (Days)</label>
+                <input type="number" id="gracePeriod" min="0" step="1" value="0">
+            </div>
+        </div>
+    </section>
+
+    <!-- PAYMENT SCHEDULE -->
+    <section class="section">
+        <div class="section-heading">Installment Payment Schedule</div>
+
+        <div class="table-wrapper">
+            <table class="payment-table" id="paymentTable">
+                <thead>
+                    <tr>
+                        <th style="width:45px;">No.</th>
+                        <th style="width:140px;">Due Date</th>
+                        <th>Installment Description</th>
+                        <th style="width:160px;">Amount</th>
+                        <th style="width:135px;">Payment Status</th>
+                        <th class="no-print" style="width:70px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentRows"></tbody>
+            </table>
+        </div>
+
+        <div class="table-actions no-print">
+            <button type="button" class="add-btn" onclick="addPaymentRow()">
+                + Add Installment
+            </button>
+        </div>
+
+        <div class="totals-box">
+            <div class="total-row">
+                <span>Total Scheduled Installments</span>
+                <strong id="scheduledTotalDisplay">0.00</strong>
+            </div>
+
+            <div class="total-row">
+                <span>Remaining Balance to Schedule</span>
+                <strong id="unscheduledBalanceDisplay">0.00</strong>
+            </div>
+
+            <div class="total-row">
+                <span>Total Amount Paid (Scheduled)</span>
+                <strong id="paidScheduledDisplay">0.00</strong>
+            </div>
+
+            <div class="total-row total-highlight">
+                <span>Balance After Scheduled Payments</span>
+                <strong id="balanceAfterScheduleDisplay">0.00</strong>
+            </div>
+        </div>
+
+        <div class="info-note">
+            Enter installment due dates and amounts in the schedule above.
+            The scheduled total and remaining unscheduled balance update automatically.
+            Scheduled amounts are not automatically assumed to have been paid.
+        </div>
+    </section>
+
+    <!-- PAYMENT INSTRUCTIONS -->
+    <section class="section">
+        <div class="section-heading">Payment Instructions</div>
+
+        <div class="grid-2">
+            <div class="field">
+                <label>Bank / Payment Provider</label>
+                <input type="text" id="paymentProvider">
+            </div>
+
+            <div class="field">
+                <label>Account Name</label>
+                <input type="text" id="paymentAccountName">
+            </div>
+
+            <div class="field">
+                <label>Account / IBAN Number</label>
+                <input type="text" id="paymentAccountNumber">
+            </div>
+
+            <div class="field">
+                <label>Branch / Payment Reference</label>
+                <input type="text" id="paymentBranch">
+            </div>
+
+            <div class="field full-width">
+                <label>Payment Instructions</label>
+                <textarea id="paymentInstructions"
+                          placeholder="Provide instructions for making payments and submitting receipts."></textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- AGREEMENT CONDITIONS -->
+    <section class="section">
+        <div class="section-heading">Agreement Terms &amp; Conditions</div>
+
+        <div class="field">
+            <label>Agreement Conditions</label>
+            <textarea id="agreementTerms" rows="7">1. The customer acknowledges the outstanding amount stated in this agreement.
+2. The customer agrees to make payments according to the installment schedule.
+3. Payments must be made on or before the specified due dates.
+4. The customer should retain payment receipts and provide proof of payment when requested.
+5. Any changes to this payment arrangement must be agreed upon in writing by both parties.
+6. If a scheduled payment is missed, the parties will communicate promptly to discuss the matter and applicable agreement terms.
+7. This agreement is subject to applicable laws and regulations.
+8. Both parties confirm that they have read, understood, and voluntarily accepted the terms of this agreement.</textarea>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+            <label>Additional Terms / Special Conditions</label>
+            <textarea id="additionalTerms" rows="4"
+                      placeholder="Enter any additional conditions or special arrangements."></textarea>
+        </div>
+
+        <div class="inline-options" style="margin-top:14px;">
+            <label>
+                <input type="checkbox" id="customerAcknowledgment">
+                Customer acknowledges the payment obligation and installment arrangement.
+            </label>
+        </div>
+
+        <div class="inline-options" style="margin-top:8px;">
+            <label>
+                <input type="checkbox" id="termsAccepted">
+                Both parties agree to the terms and conditions above.
+            </label>
+        </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="section">
+        <div class="section-heading">Notes &amp; Remarks</div>
+
+        <div class="field">
+            <label>Additional Notes</label>
+            <textarea id="agreementNotes" rows="4"
+                      placeholder="Enter any additional notes related to this payment plan."></textarea>
+        </div>
+    </section>
+
+    <!-- SIGNATURES -->
+    <section class="section">
+        <div class="section-heading">Acknowledgment &amp; Signatures</div>
+
+        <p style="font-size:12px; line-height:1.7;">
+            By signing below, both parties acknowledge that they have reviewed
+            this payment plan agreement and agree to the installment
+            arrangement and applicable terms stated in this document.
+        </p>
+
+        <div class="signature-grid">
+
+            <div class="signature-box">
+                <div class="field">
+                    <label>Customer / Debtor Name</label>
+                    <input type="text" id="signCustomerName">
+                </div>
+
+                <div class="signature-line"></div>
+                <div class="signature-label">Customer Signature</div>
+
+                <div class="field" style="margin-top:18px;">
+                    <label>Customer Signature Date</label>
+                    <input type="date" id="customerSignatureDate">
+                </div>
+            </div>
+
+            <div class="signature-box">
+                <div class="field">
+                    <label>Company Representative</label>
+                    <input type="text" id="companyRepresentative">
+                </div>
+
+                <div class="signature-line"></div>
+                <div class="signature-label">Authorized Company Signature</div>
+
+                <div class="field" style="margin-top:18px;">
+                    <label>Company Signature Date</label>
+                    <input type="date" id="companySignatureDate">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="signature-grid">
+
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-label">Witness Name &amp; Signature</div>
+
+                <div class="field" style="margin-top:18px;">
+                    <label>Witness Name</label>
+                    <input type="text" id="witnessName">
+                </div>
+
+                <div class="field" style="margin-top:12px;">
+                    <label>Witness Date</label>
+                    <input type="date" id="witnessDate">
+                </div>
+            </div>
+
+            <div class="signature-box">
+                <div class="field">
+                    <label>Additional Authorized Person</label>
+                    <input type="text" id="additionalSigner">
+                </div>
+
+                <div class="signature-line"></div>
+                <div class="signature-label">Additional Signature (Optional)</div>
+
+                <div class="field" style="margin-top:18px;">
+                    <label>Signature Date</label>
+                    <input type="date" id="additionalSignerDate">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="footer-note">
+        This document records the agreed payment arrangement between the parties.
+        Each party should retain a signed copy for their records.
+    </div>
+
+    <div id="errorMessage" class="error-message"></div>
+
+</div>
+
+<script>
+"use strict";
+
+/* -----------------------------------
+   LOGO UPLOAD
+----------------------------------- */
+
+const logoUpload = document.getElementById("logoUpload");
+const logoPreview = document.getElementById("logoPreview");
+const logoPlaceholder = document.getElementById("logoPlaceholder");
+const removeLogoBtn = document.getElementById("removeLogoBtn");
+
+logoUpload.addEventListener("change", function () {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/svg+xml",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please upload a JPG, PNG, SVG, or WebP image.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+        logoPreview.src = event.target.result;
+        logoPreview.style.display = "block";
+        logoPlaceholder.style.display = "none";
+        removeLogoBtn.style.display = "inline-block";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+function removeLogo() {
+    logoUpload.value = "";
+    logoPreview.src = "";
+    logoPreview.style.display = "none";
+    logoPlaceholder.style.display = "flex";
+    removeLogoBtn.style.display = "none";
+}
+
+/* -----------------------------------
+   PAYMENT SCHEDULE
+----------------------------------- */
+
+let paymentRowCounter = 0;
+
+function addPaymentRow(date = "", description = "", amount = "", status = "Pending") {
+    const tbody = document.getElementById("paymentRows");
+    const row = document.createElement("tr");
+
+    paymentRowCounter++;
+
+    row.innerHTML = `
+        <td class="row-number" style="text-align:center;"></td>
+
+        <td>
+            <input type="date" class="installment-date"
+                   value="${escapeHTML(date)}">
+        </td>
+
+        <td>
+            <input type="text" class="installment-description"
+                   value="${escapeHTML(description)}"
+                   placeholder="Installment description">
+        </td>
+
+        <td>
+            <input type="number" class="installment-amount"
+                   min="0" step="0.01"
+                   value="${escapeHTML(amount)}"
+                   placeholder="0.00">
+        </td>
+
+        <td>
+            <select class="installment-status">
+                <option ${status === "Pending" ? "selected" : ""}>Pending</option>
+                <option ${status === "Paid" ? "selected" : ""}>Paid</option>
+                <option ${status === "Partially Paid" ? "selected" : ""}>Partially Paid</option>
+                <option ${status === "Overdue" ? "selected" : ""}>Overdue</option>
+                <option ${status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+            </select>
+        </td>
+
+        <td class="no-print" style="text-align:center;">
+            <button type="button" class="remove-btn"
+                    onclick="removePaymentRow(this)">
+                Remove
+            </button>
+        </td>
+    `;
+
+    tbody.appendChild(row);
+
+    row.querySelectorAll("input, select").forEach(element => {
+        element.addEventListener("input", updateCalculations);
+        element.addEventListener("change", updateCalculations);
+    });
+
+    updateRowNumbers();
+    updateCalculations();
+}
+
+function removePaymentRow(button) {
+    const row = button.closest("tr");
+    if (row) {
+        row.remove();
+        updateRowNumbers();
+        updateCalculations();
+    }
+}
+
+function updateRowNumbers() {
+    document.querySelectorAll("#paymentRows tr").forEach((row, index) => {
+        row.querySelector(".row-number").textContent = index + 1;
+    });
+}
+
+/* -----------------------------------
+   CALCULATIONS
+----------------------------------- */
+
+function getNumber(id) {
+    const element = document.getElementById(id);
+    const value = parseFloat(element.value);
+    return Number.isFinite(value) ? value : 0;
+}
+
+function safeMoney(value) {
+    return Number.isFinite(value) ? value : 0;
+}
+
+function getCurrencyCode() {
+    const currency = document.getElementById("currency").value;
+    return currency === "Other" ? "" : currency;
+}
+
+function formatMoney(value) {
+    const currency = getCurrencyCode();
+    const number = safeMoney(value);
+
+    try {
+        if (currency) {
+            return new Intl.NumberFormat(undefined, {
+                style: "currency",
+                currency: currency,
+                maximumFractionDigits: 2,
+                minimumFractionDigits: 2
+            }).format(number);
+        }
+    } catch (e) {}
+
+    return number.toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function updateCalculations() {
+    const original = Math.max(0, getNumber("originalAmount"));
+    const charges = Math.max(0, getNumber("additionalCharges"));
+    const discount = Math.max(0, getNumber("discountAmount"));
+    const downPayment = Math.max(0, getNumber("downPayment"));
+
+    const agreementTotal = Math.max(0, original + charges - discount);
+    const validDownPayment = Math.min(downPayment, agreementTotal);
+    const remainingBalance = Math.max(0, agreementTotal - validDownPayment);
+
+    const scheduledTotal = [...document.querySelectorAll(".installment-amount")]
+        .reduce((sum, input) => {
+            const value = parseFloat(input.value);
+            return sum + (Number.isFinite(value) && value > 0 ? value : 0);
+        }, 0);
+
+    const paidScheduled = [...document.querySelectorAll("#paymentRows tr")]
+        .reduce((sum, row) => {
+            const status = row.querySelector(".installment-status").value;
+            const amount = parseFloat(row.querySelector(".installment-amount").value);
+
+            if (status === "Paid" && Number.isFinite(amount) && amount > 0) {
+                return sum + amount;
+            }
+
+            return sum;
+        }, 0);
+
+    const unscheduledBalance = remainingBalance - scheduledTotal;
+    const balanceAfterSchedule = remainingBalance - paidScheduled;
+
+    document.getElementById("originalDisplay").textContent = formatMoney(original);
+    document.getElementById("chargesDisplay").textContent = formatMoney(charges);
+    document.getElementById("discountDisplay").textContent = formatMoney(discount);
+    document.getElementById("agreementTotalDisplay").textContent = formatMoney(agreementTotal);
+    document.getElementById("downPaymentDisplay").textContent = formatMoney(validDownPayment);
+    document.getElementById("remainingBalanceDisplay").textContent = formatMoney(remainingBalance);
+
+    document.getElementById("scheduledTotalDisplay").textContent = formatMoney(scheduledTotal);
+    document.getElementById("unscheduledBalanceDisplay").textContent = formatMoney(unscheduledBalance);
+    document.getElementById("paidScheduledDisplay").textContent = formatMoney(paidScheduled);
+    document.getElementById("balanceAfterScheduleDisplay").textContent = formatMoney(balanceAfterSchedule);
+
+    // Update installment count based on number of schedule rows.
+    document.getElementById("installmentCount").value =
+        document.querySelectorAll("#paymentRows tr").length;
+
+    validateAmounts();
+}
+
+/* -----------------------------------
+   VALIDATION
+----------------------------------- */
+
+function validateAmounts() {
+    const original = getNumber("originalAmount");
+    const charges = getNumber("additionalCharges");
+    const discount = getNumber("discountAmount");
+    const downPayment = getNumber("downPayment");
+
+    const agreementTotal = original + charges - discount;
+
+    const downPaymentField = document.getElementById("downPayment");
+    const discountField = document.getElementById("discountAmount");
+
+    downPaymentField.classList.remove("invalid");
+    discountField.classList.remove("invalid");
+
+    if (discount > original + charges) {
+        discountField.classList.add("invalid");
+    }
+
+    if (downPayment > Math.max(0, agreementTotal)) {
+        downPaymentField.classList.add("invalid");
+    }
+}
+
+/* -----------------------------------
+   INPUT LISTENERS
+----------------------------------- */
+
+[
+    "originalAmount",
+    "additionalCharges",
+    "discountAmount",
+    "downPayment",
+    "currency"
+].forEach(id => {
+    const element = document.getElementById(id);
+    element.addEventListener("input", updateCalculations);
+    element.addEventListener("change", updateCalculations);
+});
+
+/* -----------------------------------
+   PRINT
+----------------------------------- */
+
+function printForm() {
+    const error = document.getElementById("errorMessage");
+    error.style.display = "none";
+    error.textContent = "";
+
+    const requiredFields = [
+        "agreementNumber",
+        "agreementDate",
+        "planStartDate",
+        "customerName",
+        "customerPhone",
+        "originalAmount",
+        "paymentFrequency"
+    ];
+
+    let firstInvalid = null;
+
+    requiredFields.forEach(id => {
+        const field = document.getElementById(id);
+        field.classList.remove("invalid");
+
+        if (!field.value.trim()) {
+            field.classList.add("invalid");
+            if (!firstInvalid) firstInvalid = field;
+        }
+    });
+
+    const emailFields = [
+        "companyEmail",
+        "customerEmail"
+    ];
+
+    emailFields.forEach(id => {
+        const field = document.getElementById(id);
+        field.classList.remove("invalid");
+
+        if (field.value.trim() && !field.checkValidity()) {
+            field.classList.add("invalid");
+            if (!firstInvalid) firstInvalid = field;
+        }
+    });
+
+    const original = getNumber("originalAmount");
+    const charges = getNumber("additionalCharges");
+    const discount = getNumber("discountAmount");
+    const downPayment = getNumber("downPayment");
+
+    const agreementTotal = original + charges - discount;
+
+    if (original < 0 || charges < 0 || discount < 0 || downPayment < 0) {
+        error.textContent = "Financial amounts cannot be negative.";
+        error.style.display = "block";
+        return;
+    }
+
+    if (discount > original + charges) {
+        error.textContent = "Discount cannot exceed the original amount plus additional charges.";
+        error.style.display = "block";
+        document.getElementById("discountAmount").classList.add("invalid");
+        return;
+    }
+
+    if (downPayment > agreementTotal) {
+        error.textContent = "Down payment cannot exceed the agreement total.";
+        error.style.display = "block";
+        document.getElementById("downPayment").classList.add("invalid");
+        return;
+    }
+
+    const planStart = document.getElementById("planStartDate").value;
+    const planEnd = document.getElementById("planEndDate").value;
+
+    if (planEnd && planStart && planEnd < planStart) {
+        error.textContent = "Payment plan end date cannot be before the start date.";
+        error.style.display = "block";
+        document.getElementById("planEndDate").classList.add("invalid");
+        return;
+    }
+
+    if (firstInvalid) {
+        error.textContent = "Please complete all required fields and correct any invalid entries before printing.";
+        error.style.display = "block";
+        firstInvalid.focus();
+        return;
+    }
+
+    // Print directly using the browser's print dialog.
+    window.print();
+}
+
+/* -----------------------------------
+   RESET
+----------------------------------- */
+
+function resetForm() {
+    const confirmed = confirm(
+        "Are you sure you want to reset this form? All entered information will be cleared."
+    );
+
+    if (!confirmed) return;
+
+    document.querySelectorAll(
+        "#formContainer input, #formContainer textarea, #formContainer select"
+    ).forEach(element => {
+        if (element.type === "file") {
+            element.value = "";
+        } else if (element.type === "checkbox" || element.type === "radio") {
+            element.checked = false;
+        } else {
+            element.value = "";
+        }
+
+        element.classList.remove("invalid");
+    });
+
+    removeLogo();
+
+    document.getElementById("paymentRows").innerHTML = "";
+
+    document.getElementById("agreementTerms").value =
+`1. The customer acknowledges the outstanding amount stated in this agreement.
+2. The customer agrees to make payments according to the installment schedule.
+3. Payments must be made on or before the specified due dates.
+4. The customer should retain payment receipts and provide proof of payment when requested.
+5. Any changes to this payment arrangement must be agreed upon in writing.
+6. If a scheduled payment is missed, both parties will communicate promptly.
+7. This agreement is subject to applicable laws and regulations.
+8. Both parties confirm that they have read and voluntarily accepted this agreement.`;
+
+    updateCalculations();
+}
+
+/* -----------------------------------
+   HTML SAFETY
+----------------------------------- */
+
+function escapeHTML(value) {
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+/* -----------------------------------
+   INITIALIZE
+----------------------------------- */
+
+document.getElementById("agreementDate").value =
+    new Date().toISOString().slice(0, 10);
+
+document.getElementById("planStartDate").value =
+    new Date().toISOString().slice(0, 10);
+
+document.getElementById("signCustomerName").addEventListener("input", function () {
+    document.getElementById("customerName").value = this.value;
+});
+
+document.getElementById("customerName").addEventListener("input", function () {
+    document.getElementById("signCustomerName").value = this.value;
+});
+
+// Start with two installment rows.
+addPaymentRow("", "Installment 1", "", "Pending");
+addPaymentRow("", "Installment 2", "", "Pending");
+
+updateCalculations();
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>

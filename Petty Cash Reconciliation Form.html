@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petty Cash Reconciliation Form</title>
+<style>
+/* STARTIS STUDIO WEBSITE HEADER */
+.brand-header {
+    max-width: 1000px;
+    margin: 0 auto 22px;
+    padding: 17px 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #183653;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 105px;
+    height: 3px;
+    margin: 9px auto 7px;
+    background: linear-gradient(to right, #183653, #c6a15b, #183653);
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #758291;
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .brand-header {
+        margin-bottom: 14px;
+        padding: 15px 8px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+:root{--navy:#17365d;--blue:#245b91;--line:#cbd5e1;--muted:#64748b;--light:#f1f5f9}
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f7;color:#1f2937;font:14px/1.45 Arial,Helvetica,sans-serif}
+.actions{max-width:1000px;margin:18px auto 10px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:0 14px}
+button{border:0;border-radius:5px;padding:10px 15px;font-weight:700;cursor:pointer}
+.print-btn{background:var(--navy);color:white}.reset-btn{background:#e2e8f0;color:#24364b}.add-btn{background:var(--blue);color:white;padding:7px 11px}
+.page{max-width:1000px;margin:0 auto 28px;background:#fff;padding:30px 38px;box-shadow:0 5px 22px #0001}
+.header{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:start;border-bottom:3px solid var(--navy);padding-bottom:20px}
+.logo-box{min-height:115px;border:1px dashed #94a3b8;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#64748b;text-align:center;padding:10px}
+.logo-box img{max-width:100%;max-height:110px;object-fit:contain;display:none}
+.company h2{margin:0 0 10px;color:var(--navy);font-size:20px}
+.company-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+label{display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;color:#1f2937;border:1px solid #cbd5e1;border-radius:4px;padding:7px 8px;background:#fff;min-width:0}
+input[type=checkbox]{width:auto;vertical-align:middle}
+input[type=number]{text-align:right}
+textarea{min-height:65px;resize:vertical}
+.title{text-align:center;margin:22px 0 16px}
+.title h1{font-size:22px;color:var(--navy);margin:0;text-transform:uppercase;letter-spacing:.5px}
+.title p{margin:4px 0;color:var(--muted)}
+.section{margin:18px 0}
+.section-heading{font-size:13px;color:var(--navy);text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid #cbd5e1;padding-bottom:6px;margin:0 0 12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.field{min-width:0}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #cbd5e1;padding:6px 7px;vertical-align:middle}
+th{background:#eef3f8;color:#334155;font-size:11px;text-align:left}
+td input,td select{border:0;padding:5px 3px;border-radius:0}
+td .rownum{text-align:center;font-weight:700;color:#475569}
+td .money{text-align:right}
+.remove-row{background:#fee2e2;color:#991b1b;padding:5px 8px;font-size:11px}
+.table-wrap{overflow-x:auto}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.summary-card{border:1px solid var(--line);border-radius:6px;padding:12px}
+.summary-card h3{font-size:12px;margin:0 0 9px;color:var(--navy)}
+.summary-line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e2e8f0;padding:6px 0}
+.summary-line:last-child{border-bottom:0;font-weight:700}
+.status-box{padding:12px;border:1px solid #94a3b8;border-radius:5px;background:#f8fafc;margin-top:12px}
+.status-box strong{color:var(--navy)}
+.signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.signature{border-top:1px solid #475569;padding-top:7px;margin-top:36px;color:#475569;font-size:12px}
+.small{font-size:11px;color:var(--muted)}
+@media(max-width:700px){.page{padding:18px;margin:0 8px 18px}.header{grid-template-columns:1fr}.company-grid,.grid,.grid.two,.summary,.signatures{grid-template-columns:1fr}.actions{justify-content:center}.title h1{font-size:19px}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+/* HIDE STARTIS STUDIO HEADER WHEN PRINTING */
+.brand-header {
+    display: none !important;
+}
+
+ body{background:white;font-size:10.5pt;margin:0}
+ .actions,.no-print{display:none!important}
+ .page{width:100%;max-width:none;margin:0;padding:0;box-shadow:none;border:0}
+ .header{grid-template-columns:150px 1fr;gap:16px}
+ .logo-box{min-height:85px}.logo-box img{max-height:85px}
+ input,textarea,select{border:0;border-bottom:1px solid #9ca3af;border-radius:0;padding:3px 2px;background:transparent!important;color:#000!important;font-size:10pt}
+ input[type=checkbox]{border:1px solid #000}
+ th{background:#e9eef4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ tr{break-inside:avoid;page-break-inside:avoid}
+ .section-heading{break-after:avoid;page-break-after:avoid}
+ .table-wrap{overflow:visible}
+ .remove-cell{display:none}
+ .signature{margin-top:32px}
+}
+</style>
+</head>
+<body>
+<!-- STARTIS STUDIO BRAND HEADER -->
+<div class="brand-header no-print">
+    <h2 class="brand-name">STARTIS STUDIO</h2>
+    <div class="brand-line"></div>
+    <p class="brand-tagline">Professional Business Forms & Templates</p>
+</div>
+
+<div class="actions no-print">
+  <button class="print-btn" type="button" onclick="window.print()">PRINT FORM / SAVE PDF</button>
+  <button class="reset-btn" type="button" onclick="resetForm()">RESET FORM</button>
+</div>
+<main class="page form-container" id="formContainer">
+<header class="header">
+  <div>
+    <div class="logo-box" id="logoBox"><span id="logoPlaceholder">Company Logo</span><img id="logoPreview" alt="Uploaded company logo"></div>
+    <div class="no-print" style="text-align:center;margin-top:8px">
+      <input id="logoUpload" type="file" accept="image/jpeg,image/png,image/svg+xml,image/webp" style="display:none" onchange="previewLogo(event)">
+      <button type="button" class="add-btn" onclick="document.getElementById('logoUpload').click()">UPLOAD LOGO</button>
+    </div>
+  </div>
+  <div class="company">
+    <h2>Company Information</h2>
+    <div class="company-grid">
+      <div><label>Company Name</label><input type="text" placeholder="Company / Business Name"></div>
+      <div><label>Business Address</label><input type="text" placeholder="Street, City, State, ZIP"></div>
+      <div><label>Phone Number</label><input type="tel" placeholder="Phone"></div>
+      <div><label>Email Address</label><input type="email" placeholder="Email"></div>
+      <div><label>Website</label><input type="url" placeholder="Website URL"></div>
+      <div><label>Business Registration No. (optional)</label><input type="text" placeholder="Registration number"></div>
+    </div>
+  </div>
+</header>
+<div class="title">
+  <h1>Petty Cash Reconciliation Form</h1>
+  <p>Cash fund verification, expense review and balance reconciliation</p>
+</div>
+<section class="section">
+<h2 class="section-heading">Reconciliation Details</h2>
+<div class="grid">
+ <div class="field"><label>Reconciliation No.</label><input type="text" placeholder="PCR-0001"></div>
+ <div class="field"><label>Reconciliation Date</label><input type="date"></div>
+ <div class="field"><label>Period Covered (From)</label><input type="date"></div>
+ <div class="field"><label>Period Covered (To)</label><input type="date"></div>
+ <div class="field"><label>Petty Cash Custodian</label><input type="text" placeholder="Full name"></div>
+ <div class="field"><label>Department / Location</label><input type="text" placeholder="Department or office"></div>
+</div>
+</section>
+<section class="section">
+<h2 class="section-heading">Petty Cash Fund Summary</h2>
+<div class="grid two">
+<div class="field"><label>Authorized Petty Cash Fund Amount</label><input type="number" min="0" step="0.01" id="fundAmount" value="0"></div>
+<div class="field"><label>Currency</label><select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>PKR</option><option>AED</option><option>CAD</option><option>AUD</option><option>Other</option></select></div>
+</div>
+</section>
+<section class="section">
+<h2 class="section-heading">Cash Count</h2>
+<div class="grid two">
+<div class="field"><label>Cash on Hand (Counted)</label><input type="number" id="cashCount" min="0" step="0.01" value="0"></div>
+<div class="field"><label>Cash Counted By</label><input type="text" placeholder="Name of person counting cash"></div>
+</div>
+</section>
+<section class="section">
+<h2 class="section-heading">Petty Cash Receipts / Vouchers</h2>
+<div class="table-wrap">
+<table id="voucherTable">
+<thead><tr><th style="width:38px">#</th><th style="width:110px">Voucher Date</th><th style="width:120px">Voucher / Receipt No.</th><th>Expense Description / Vendor</th><th style="width:130px">Expense Category</th><th style="width:110px">Amount</th><th class="remove-cell no-print" style="width:65px">Remove</th></tr></thead>
+<tbody id="voucherBody"></tbody>
+</table>
+</div>
+<div class="no-print" style="margin-top:9px;display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+  <button type="button" class="add-btn" onclick="addVoucherRow()">+ ADD VOUCHER ROW</button>
+</div>
+<div class="category-manager no-print" style="margin-top:12px;border:1px solid #cbd5e1;border-radius:6px;padding:12px;background:#f8fafc">
+  <strong style="display:block;color:var(--navy);margin-bottom:8px">Manage Expense Categories</strong>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <input type="text" id="newCategoryInput" placeholder="Enter a new expense category" style="flex:1;min-width:190px">
+    <button type="button" class="add-btn" onclick="addExpenseCategory()">+ ADD CATEGORY</button>
+    <select id="categoryDeleteSelect" style="min-width:180px;max-width:100%" aria-label="Choose category to delete"></select>
+    <button type="button" class="remove-row" onclick="deleteExpenseCategory()">DELETE CATEGORY</button>
+  </div>
+  <p class="small" style="margin:8px 0 0">Add a category to update all voucher dropdowns, or select a category and delete it.</p>
+</div>
+<div class="summary">
+<div class="summary-card">
+<h3>Reconciliation Calculation</h3>
+<div class="summary-line"><span>Cash on Hand</span><strong id="cashSummary">0.00</strong></div>
+<div class="summary-line"><span>Receipts / Vouchers Total</span><strong id="voucherSummary">0.00</strong></div>
+<div class="summary-line"><span>Total Accounted For</span><strong id="accountedSummary">0.00</strong></div>
+<div class="summary-line"><span>Authorized Fund</span><strong id="fundSummary">0.00</strong></div>
+<div class="summary-line"><span>Over / (Short)</span><strong id="varianceSummary">0.00</strong></div>
+</div>
+<div class="summary-card">
+<h3>Replenishment Request</h3>
+<div class="field"><label>Amount Requested for Replenishment</label><input id="replenishAmount" type="number" min="0" step="0.01" value="0"></div>
+<div class="field" style="margin-top:10px"><label>Replenishment Reference / Check No.</label><input type="text"></div>
+<div class="field" style="margin-top:10px"><label>Replenishment Date</label><input type="date"></div>
+</div>
+</div>
+<div class="status-box" id="reconcileStatus"><strong>Reconciliation Status:</strong> Enter the fund, cash counted and voucher amounts to calculate the difference.</div>
+</section>
+<section class="section">
+<h2 class="section-heading">Notes & Explanation</h2>
+<textarea placeholder="Explain missing receipts, unusual expenses, cash differences, corrections or other notes..."></textarea>
+<div class="grid two" style="margin-top:12px">
+<div class="field"><label>Cash Count / Verification Notes</label><textarea placeholder="Verification details"></textarea></div>
+<div class="field"><label>Follow-up Action (if any)</label><textarea placeholder="Action required, responsible person, deadline"></textarea></div>
+</div>
+</section>
+<section class="section">
+<h2 class="section-heading">Review & Approval</h2>
+<div class="grid">
+<div class="field"><label>Prepared By</label><input type="text"></div>
+<div class="field"><label>Reviewed By</label><input type="text"></div>
+<div class="field"><label>Approved By</label><input type="text"></div>
+</div>
+<div class="signatures">
+<div class="signature">Petty Cash Custodian Signature / Date</div>
+<div class="signature">Reviewer Signature / Date</div>
+<div class="signature">Approver Signature / Date</div>
+</div>
+</section>
+<footer class="small" style="border-top:1px solid #cbd5e1;padding-top:10px;margin-top:24px">Please attach supporting receipts and vouchers. Verify that cash on hand plus documented expenses agrees with the authorized petty cash fund.</footer>
+</main>
+<script>
+const voucherBody=document.getElementById('voucherBody');
+let expenseCategories=['Office Supplies','Travel / Transport','Meals','Postage / Delivery','Repairs / Maintenance','Utilities','Miscellaneous','Other'];
+function categoryOptions(selected=''){
+ return '<option value="">Select</option>'+expenseCategories.map(c=>`<option value="${escapeHtml(c)}" ${c===selected?'selected':''}>${escapeHtml(c)}</option>`).join('');
+}
+function escapeHtml(value){
+ return String(value).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function refreshCategoryDropdowns(){
+ document.querySelectorAll('.expense-category-select').forEach(select=>{
+   const current=select.value;
+   select.innerHTML=categoryOptions(expenseCategories.includes(current)?current:'');
+ });
+ const deleteSelect=document.getElementById('categoryDeleteSelect');
+ if(deleteSelect){
+   deleteSelect.innerHTML=expenseCategories.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+   deleteSelect.disabled=expenseCategories.length===0;
+ }
+}
+function addExpenseCategory(){
+ const input=document.getElementById('newCategoryInput');
+ const value=input.value.trim();
+ if(!value){alert('Please enter a category name.');input.focus();return;}
+ if(expenseCategories.some(c=>c.toLowerCase()===value.toLowerCase())){
+   alert('This category already exists.');input.focus();return;
+ }
+ expenseCategories.push(value);
+ refreshCategoryDropdowns();
+ input.value='';
+}
+function deleteExpenseCategory(){
+ const select=document.getElementById('categoryDeleteSelect');
+ const value=select.value;
+ if(!value)return;
+ if(!confirm(`Delete the expense category "${value}" from all voucher dropdowns?`))return;
+ expenseCategories=expenseCategories.filter(c=>c!==value);
+ document.querySelectorAll('.expense-category-select').forEach(dropdown=>{
+   if(dropdown.value===value)dropdown.value='';
+ });
+ refreshCategoryDropdowns();
+}
+function addVoucherRow(){
+ const row=document.createElement('tr');
+ row.innerHTML=`<td class="rownum"></td><td><input type="date" aria-label="Voucher date"></td><td><input type="text" aria-label="Voucher number"></td><td><input type="text" aria-label="Expense description or vendor"></td><td><select class="expense-category-select" aria-label="Expense category">${categoryOptions()}</select></td><td><input type="number" class="voucher-amount money" min="0" step="0.01" value="0" aria-label="Voucher amount"></td><td class="remove-cell no-print"><button class="remove-row" type="button" onclick="this.closest('tr').remove();updateTotals()">Remove</button></td>`;
+ voucherBody.appendChild(row);
+ row.querySelector('.voucher-amount').addEventListener('input',updateTotals);
+ refreshCategoryDropdowns();
+ updateTotals();
+}
+function updateTotals(){
+ let vouchers=0;
+ voucherBody.querySelectorAll('.voucher-amount').forEach(i=>{const v=parseFloat(i.value);if(Number.isFinite(v)&&v>=0)vouchers+=v;});
+ const cash=Math.max(0,parseFloat(document.getElementById('cashCount').value)||0);
+ const fund=Math.max(0,parseFloat(document.getElementById('fundAmount').value)||0);
+ const accounted=cash+vouchers, variance=accounted-fund;
+ const currency=document.getElementById('currency').value;
+ const fmt=n=>new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+ document.getElementById('cashSummary').textContent=fmt(cash);
+ document.getElementById('voucherSummary').textContent=fmt(vouchers);
+ document.getElementById('accountedSummary').textContent=fmt(accounted);
+ document.getElementById('fundSummary').textContent=fmt(fund);
+ document.getElementById('varianceSummary').textContent=(variance>0?'+':'')+fmt(variance);
+ document.getElementById('replenishAmount').value=fmt(Math.max(0,fund-accounted)).replace(/,/g,'');
+ let status=document.getElementById('reconcileStatus');
+ if(fund===0){status.innerHTML='<strong>Reconciliation Status:</strong> Enter the authorized petty cash fund amount to compare.';}
+ else if(Math.abs(variance)<0.005){status.innerHTML='<strong>Reconciliation Status:</strong> Reconciled — cash and receipts equal the authorized fund.';}
+ else if(variance>0){status.innerHTML='<strong>Reconciliation Status:</strong> Over — accounted cash and vouchers exceed the authorized fund by '+fmt(variance)+' '+currency+'.';}
+ else {status.innerHTML='<strong>Reconciliation Status:</strong> Short — accounted cash and vouchers are below the authorized fund by '+fmt(Math.abs(variance))+' '+currency+'.';}
+}
+document.getElementById('fundAmount').addEventListener('input',updateTotals);
+document.getElementById('cashCount').addEventListener('input',updateTotals);
+document.getElementById('currency').addEventListener('change',updateTotals);
+function previewLogo(event){
+ const file=event.target.files[0]; if(!file)return;
+ if(!['image/jpeg','image/png','image/svg+xml','image/webp'].includes(file.type)){alert('Please upload a JPG, PNG, SVG or WebP image.');event.target.value='';return;}
+ const img=document.getElementById('logoPreview'),placeholder=document.getElementById('logoPlaceholder');
+ img.src=URL.createObjectURL(file);img.style.display='block';placeholder.style.display='none';
+}
+function resetForm(){
+ if(!confirm('Reset all entered information and voucher rows?'))return;
+ document.querySelectorAll('.page input:not([type=file]),.page textarea').forEach(el=>el.value='');
+ document.querySelectorAll('.page select').forEach(el=>el.selectedIndex=0);
+ document.getElementById('fundAmount').value='0';document.getElementById('cashCount').value='0';
+ document.getElementById('replenishAmount').value='0';voucherBody.innerHTML='';
+ document.getElementById('logoPreview').src='';document.getElementById('logoPreview').style.display='none';
+ document.getElementById('logoPlaceholder').style.display='block';document.getElementById('logoUpload').value='';
+ addVoucherRow();updateTotals();
+}
+refreshCategoryDropdowns();addVoucherRow();addVoucherRow();addVoucherRow();updateTotals();
+</script>
+<script>
+(function () {
+    "use strict";
+
+    // 1. Disable Right Click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // 2. Disable Keyboard Shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+
+        // F12
+        if (e.key === "F12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (e.ctrlKey && key === "u") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + I (Inspect)
+        if (e.ctrlKey && e.shiftKey && key === "i") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + J (Developer Console)
+        if (e.ctrlKey && e.shiftKey && key === "j") {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl + Shift + C (Inspect Element)
+        if (e.ctrlKey && e.shiftKey && key === "c") {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    // 3. Disable Text Selection
+    const style = document.createElement("style");
+
+    style.textContent = `
+        body {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea,
+        select,
+        option,
+        [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>
